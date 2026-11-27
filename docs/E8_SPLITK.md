@@ -1,24 +1,53 @@
 # Batched sealed E8 decode and NPU measurements
 
 The packet ABI and label/dequantization arithmetic remain sealed. The reader
-accepts `split_k=1..8`, divides context on 64/128-token page boundaries, and
-handles empty, single-tile and odd-tile slices. Each slice supports at most
-256 tiles of 64 tokens. A 64K context with eight splits uses 128 tiles per
-slice. `--split-k` overrides the selected profile's default.
+accepts any positive 32-bit `split_k` that fits available memory, divides
+context on 64/128/256/512/1024-token page boundaries, and handles empty,
+single-tile and odd-tile slices. A refillable 256-entry UB offset cache streams
+arbitrary numbers of 64-token strips; it does not limit slice length.
+Strip counters, task indices and GM byte offsets use 64-bit arithmetic.
+`--split-k` and `--context` override the selected profile's defaults; context
+accepts integers or binary K/M suffixes (32K, 256K, 1M).
 
 One MIX reader launch has `Block Dim = batch * kv_heads * split_k` logical
-blocks. Each block handles its query groups of six heads internally. For
+blocks. Physical grids are capped at 65,535 and stride over logical tasks when
+needed. Each block handles its query groups of six heads internally. For
 `qwen35-gqa6` and `split8` at eight splits, the reader grid is 128. For
 `deepseek-v4-flash-64k` it is 32, with two query groups per block. Logical
 block count is not a measurement of physical core utilization.
 
-With one split, output is written directly and no workspace is allocated or
-accessed. With multiple splits, each padded head writes 256 FP32 accumulated
+With one split or `--single-pass`, output is written directly and no workspace is allocated or
+accessed. With multiple splits in normal mode, each padded head writes 256 FP32 accumulated
 values, an eight-lane max block and an eight-lane sum block. A separate AIV
 kernel uses LM4's `NativeMergeEngine` / `vector_merge_partials` routine, then
 normalizes and rounds to BF16. Kernel ordering on the same stream publishes
 the partials before reduction. Workspace bytes are
 `lanes * query_groups * 6 * split_k * 272 * sizeof(float)`.
+The vector merge streams one partial at a time, so its UB allocation is
+independent of split count. Single-pass mode normalizes each split locally
+into its own BF16 slice and skips the reducer; only split-k 1 produces complete
+attention in this mode. See the [long-context handoff matrix](../benchmarks/README.md#long-context-e8-handoff-on-ascend950pr_9599)
+for exact event-timed comparisons and packet compression accounting.
+
+## Wave-v11 planner alignment
+
+The canonical page/strip calculation is `decode_page_slice` in
+`turboquant_tiling.h`, shared by the native tiling builder and E8's adapter.
+It uses the ceil-width page partition from Wave-v11
+`b3d60583514687fdc70683255bf6489c0b364aa4`, through the widened
+`turboquant_splitk::Partition` helper. This replaces the earlier E8
+floor-balanced partition in `fe91ba525dedd31df4399ebae87cdc7e0b0cdd60`.
+The host gate compares both codecs' descriptors with the frozen Wave-v11
+formula, including full, ragged and empty slices. Native descriptor size,
+field offsets and fused-short-context behavior are preserved.
+
+E8's partial-record offset delegates to `gemm_reduce::kPartialRowOffset`;
+its 272-float stride and max/sum lane positions match the existing native
+layout and the statistics-preservation fix in
+`3a64beabe9a6ae11de05c078a236301a737ef0f3`. No Cube reducer split limit
+is applied to E8's streaming vector merge. The E8 launch/task metadata widened
+to 64-bit counters must be rebuilt together with its host glue and runners;
+the sealed packet ABI and native LM4 descriptor ABI remain unchanged.
 
 ## Local WSL gates
 
@@ -28,13 +57,13 @@ need no physical NPU:
 ```bash
 bash scripts/wsl_docker.sh cmake -S /workspace/turboquant-core -B build-host \
   -DTQ_BUILD_KERNELS=OFF -DTQ_BUILD_E8_KERNELS=OFF
-bash scripts/wsl_docker.sh cmake --build build-host --target tq_host_tests tq_generate_goldens -j12
+bash scripts/wsl_docker.sh cmake --build build-host --target tq_host_tests tq_generate_goldens -j4
 bash scripts/wsl_docker.sh ctest --test-dir build-host -L host --output-on-failure
 
 bash scripts/wsl_docker.sh cmake -S /workspace/turboquant-core -B build-sim \
   -DRUN_MODE=sim -DSOC_VERSION=Ascend950PR_9599 \
   -DTQ_BUILD_KERNELS=ON -DTQ_BUILD_E8_KERNELS=ON
-bash scripts/wsl_docker.sh cmake --build build-sim --target tq_sim_tests tq_benchmarks -j8
+bash scripts/wsl_docker.sh cmake --build build-sim --target tq_sim_tests tq_benchmarks -j4
 bash scripts/wsl_docker.sh ./build-sim/bin/test_turboquant_production_sim \
   --list --mode e8 --stage decode --split-k 8
 ```
@@ -60,7 +89,7 @@ unset ASCEND_TOOLKIT_LATEST_HOME TOOLCHAIN_HOME CMAKE_PREFIX_PATH SOC_VERSION
 source /usr/local/Ascend/cann-9.2.1/set_env.sh
 cmake -S . -B build-npu -DRUN_MODE=npu -DSOC_VERSION=Ascend950PR_9599 \
   -DTQ_BUILD_KERNELS=ON -DTQ_BUILD_E8_KERNELS=ON
-cmake --build build-npu --target tq_npu_tests tq_benchmarks -j8
+cmake --build build-npu --target tq_npu_tests tq_benchmarks -j4
 
 ./build-npu/bin/test_turboquant_production_npu --device 0 --mode e8 --stage decode \
   --profile qwen35-gqa6 --split-k 8 --block-size 128
@@ -87,8 +116,8 @@ an error. Raw logs and CSV paths/row numbers are retained.
 
 To compare qwen at one and eight splits, repeat the accuracy and timing
 commands with `--split-k 1` and `--split-k 8`, keeping all other arguments
-fixed. A 64K unsplit context exceeds the sealed per-slice capacity; compare
-four versus eight splits for that profile.
+fixed. Unsplit 64K and 1M contexts use the same bounded offset cache and
+stream without a per-slice strip ceiling.
 
 ## What the measurements mean
 

@@ -66,27 +66,26 @@ constexpr Profile kProfiles[] = {
     {"deepseek-v4-flash-64k", 4, 65536, 1, 8, 8, true},
     {"deepseek-v4-flash-128k", 1, 131072, 4, 16, 8, true},
 };
-constexpr std::array<std::uint32_t, 2> kBlocks{64, 128};
+constexpr std::array<std::uint32_t, 5> kBlocks{64, 128, 256, 512, 1024};
 
-constexpr std::size_t max_tiling_words()
-{
-    std::size_t words = 0;
-    for (const auto& profile : kProfiles)
-        words = std::max(words, tiling::decode_tiling_words(profile.sequences, profile.splits, kNpuGrid));
-    return words;
-}
-
-using TilingWords = std::array<std::uint32_t, max_tiling_words()>;
+// C++17 vector allocation honors the tiling record's extended alignment.
+struct TilingWords {
+    std::vector<tiling::TurboQuantDecodeTilingData> storage;
+    explicit TilingWords(std::size_t words)
+        : storage((words * sizeof(std::uint32_t) + sizeof(tiling::TurboQuantDecodeTilingData) - 1) /
+                  sizeof(tiling::TurboQuantDecodeTilingData)) {}
+    std::uint32_t* data() { return reinterpret_cast<std::uint32_t*>(storage.data()); }
+};
 
 constexpr std::uint32_t ceil_div(std::uint32_t a, std::uint32_t b)
 {
     return a / b + (a % b != 0);
 }
 
-constexpr std::uint64_t packet_offset(unsigned page, unsigned tile, unsigned kv,
+constexpr std::uint64_t packet_offset(std::uint64_t page, std::uint64_t tile, unsigned kv,
     unsigned tiles_per_page, unsigned kv_heads)
 {
-    return ((std::uint64_t{page} * tiles_per_page + tile) * kv_heads + kv) * packet::kPacketBytes;
+    return ((page * tiles_per_page + tile) * kv_heads + kv) * packet::kPacketBytes;
 }
 
 static_assert(packet_offset(1u << 20, 1, 7, 2, 8) > UINT32_MAX);
@@ -103,12 +102,20 @@ struct Plan {
     std::vector<std::int32_t> lengths, table;
     std::uint64_t live_rows = 0, read_tiles = 0;
 
+    static Profile checked_profile(Profile profile, std::uint32_t block_size)
+    {
+        require(e8_decode::valid_block_size(block_size), "block-size must be 64, 128, 256, 512 or 1024");
+        require(profile.context && profile.context <= INT32_MAX, "context must fit the signed context-length ABI");
+        require(profile.splits != 0, "split-k must be positive");
+        return profile;
+    }
+
     explicit Plan(Profile profile, std::uint32_t block_size)
-        : p(profile), block(block_size), max_pages(ceil_div(p.context, block)),
+        : p(checked_profile(profile, block_size)), block(block_size), max_pages(ceil_div(p.context, block)),
           lengths(p.sequences), table(std::uint64_t{p.sequences} * max_pages, -1)
     {
         for (std::uint32_t seq = 0; seq < p.sequences; ++seq) {
-            const auto trim = p.ragged ? 1 + (seq * 13 + 7) % 63 : 0;
+            const auto trim = p.ragged ? std::min(p.context - 1, 1 + (seq * 13 + 7) % 63) : 0;
             lengths[seq] = static_cast<std::int32_t>(p.context - trim);
             pages += ceil_div(lengths[seq], block);
             live_rows += lengths[seq];
@@ -126,7 +133,10 @@ struct Plan {
 
     std::uint32_t physical(std::uint32_t seq, std::uint32_t logical_page) const
     {
-        return static_cast<std::uint32_t>(table[std::uint64_t{seq} * max_pages + logical_page]);
+        require(seq < p.sequences && logical_page < max_pages, "logical page is outside the block table");
+        const auto page = table[std::uint64_t{seq} * max_pages + logical_page];
+        require(page >= 0 && static_cast<std::uint32_t>(page) < pages, "unmapped or out-of-range physical page");
+        return static_cast<std::uint32_t>(page);
     }
 
     std::uint32_t pattern_row(std::uint32_t seq, std::uint32_t row) const
@@ -168,11 +178,9 @@ struct Plan {
                 return "native fused launch requires at most 4 KV heads and 8 splits";
             return nullptr;
         }
-        if (!p.splits || p.splits > e8_decode::kMaxSplits) return "sealed E8 reader requires split_k in [1, 8]";
-        for (const auto length : lengths)
-            for (unsigned split = 0; split < p.splits; ++split)
-                if (e8_decode::split_range(length, block, p.splits, split).tiles > e8_decode::kMaxTiles)
-                    return "sealed E8 reader requires at most 256 tiles per split";
+        if (!e8_decode::valid_workspace(p.sequences * p.kv_heads,
+                ceil_div(p.group, e8_decode::kHeads), p.splits))
+            return "sealed E8 workspace size overflows 64-bit addressing";
         return nullptr;
     }
 
@@ -183,6 +191,56 @@ struct Plan {
         const auto packed = mode == Mode::lm4 ? kDim / 2 : 3 * kDim / 8;
         return tiles * kTileRows * (std::uint64_t{2} * p.kv_heads * packed +
             std::uint64_t{layout::NzScaleSlotFloats(p.kv_heads)} * sizeof(float));
+    }
+};
+
+// Host metadata shared by the runner and the long-context planning gate.
+// Each page contributes block/64 sealed packets per KV head, without repacking.
+struct E8Schedule {
+    e8_decode::Launch launch;
+    std::uint64_t stride = 0;
+    std::vector<e8_decode::Task> tasks;
+    std::vector<std::uint64_t> offsets;
+
+    explicit E8Schedule(const Plan& plan, bool single_pass = false)
+    {
+        launch.lanes = plan.p.sequences * plan.p.kv_heads;
+        launch.groups = ceil_div(plan.p.group, e8_decode::kHeads);
+        launch.splits = plan.p.splits;
+        launch.single_pass = single_pass;
+        launch.context_tiles = ceil_div(plan.p.context, kTileRows);
+        launch.last_rows = kTileRows;
+        launch.attention_scale = kAttentionScale;
+        launch.tiles = 0;
+        require(e8_decode::valid_workspace(launch.lanes, launch.groups, launch.splits),
+                "E8 workspace exceeds 64-bit address space");
+        for (const auto length : plan.lengths)
+            for (unsigned split = 0; split < launch.splits; ++split)
+                launch.tiles = std::max(launch.tiles,
+                    e8_decode::split_range(length, plan.block, launch.splits, split).tiles);
+        stride = (launch.tiles + 3) / 4 * 4;
+        const auto count = e8_decode::task_count(launch);
+        require(stride && count <= offsets.max_size() / stride, "E8 offset map exceeds host address space");
+        tasks.resize(count);
+        offsets.resize(count * stride);
+        const auto tiles_per_page = plan.block / kTileRows;
+        for (unsigned seq = 0; seq < plan.p.sequences; ++seq)
+            for (unsigned kv = 0; kv < plan.p.kv_heads; ++kv) {
+                const auto lane = seq * plan.p.kv_heads + kv;
+                for (unsigned split = 0; split < launch.splits; ++split) {
+                    const auto range = e8_decode::split_range(plan.lengths[seq], plan.block, launch.splits, split);
+                    const auto task = std::uint64_t{lane} * launch.splits + split;
+                    tasks[task] = {task * stride, std::uint64_t{lane} * launch.context_tiles + range.first_tile,
+                        std::uint64_t{lane} * launch.groups * launch.context_tiles + range.first_tile,
+                        range.tiles, range.last_rows, lane, 0};
+                    for (std::uint64_t tile = 0; tile < range.tiles; ++tile) {
+                        const auto logical_tile = range.first_tile + tile;
+                        const auto page = plan.physical(seq, static_cast<unsigned>(logical_tile / tiles_per_page));
+                        offsets[task * stride + tile] = packet_offset(page, logical_tile % tiles_per_page,
+                            kv, tiles_per_page, plan.p.kv_heads);
+                    }
+                }
+            }
     }
 };
 
@@ -323,7 +381,8 @@ struct Attention {
     double weight = 0;
 };
 
-inline std::vector<double> attention_reference(const Plan& plan, Mode mode, bool split)
+inline std::vector<double> attention_reference(const Plan& plan, Mode mode, bool split,
+                                                unsigned selected_split = UINT32_MAX)
 {
     std::vector<double> result(std::uint64_t{plan.p.sequences} * plan.heads() * kDim);
     const auto pattern_rows = std::uint64_t{kPatternPages} * plan.block;
@@ -337,10 +396,15 @@ inline std::vector<double> attention_reference(const Plan& plan, Mode mode, bool
         for (unsigned seq = 0; seq < plan.p.sequences; ++seq) {
             const auto pages = ceil_div(plan.lengths[seq], plan.block);
             std::vector<std::vector<std::uint32_t>> counts;
-            for (unsigned s = 0; s < splits; ++s) {
-                const auto first = std::min(pages, s * ceil_div(pages, splits));
-                const auto end = std::min(pages, (s + 1) * ceil_div(pages, splits));
-                counts.push_back(pattern_counts(plan, seq, first, end - first));
+            if (selected_split != UINT32_MAX) {
+                const auto r = e8_decode::split_range(plan.lengths[seq], plan.block, plan.p.splits, selected_split);
+                const auto first = static_cast<unsigned>(r.first_tile / (plan.block / kTileRows));
+                const auto last = static_cast<unsigned>(ceil_div(static_cast<unsigned>(r.tiles), plan.block / kTileRows));
+                counts.push_back(pattern_counts(plan, seq, first, last));
+            } else for (unsigned s = 0; s < splits; ++s) {
+                const auto range = turboquant_splitk::Partition(pages, splits, s);
+                counts.push_back(pattern_counts(plan, seq, static_cast<unsigned>(range.begin),
+                    static_cast<unsigned>(range.count)));
             }
             for (unsigned group = 0; group < plan.p.group; ++group) {
                 const auto head = kv * plan.p.group + group;
@@ -360,9 +424,8 @@ inline std::vector<double> attention_reference(const Plan& plan, Mode mode, bool
                     merged.weight += partial.weight;
                     for (unsigned c = 0; c < kDim; ++c) merged.context[c] += partial.context[c];
                 }
-                require(merged.weight > 0, "empty CPU softmax");
                 auto* out = result.data() + (std::uint64_t{seq} * plan.heads() + head) * kDim;
-                for (unsigned c = 0; c < kDim; ++c) out[c] = merged.context[c] / merged.weight;
+                for (unsigned c = 0; c < kDim; ++c) out[c] = merged.weight ? merged.context[c] / merged.weight : 0;
             }
         }
     }
@@ -396,11 +459,32 @@ inline Metrics metrics(const std::vector<std::uint16_t>& actual, const std::vect
     return {std::sqrt(sum_error / actual.size()), cosine, std::sqrt(sum_error / std::max(1e-40, sum_b)), max_ulp};
 }
 
+inline std::uint32_t parse_integer(std::string_view value, bool context = false)
+{
+    std::uint64_t multiplier = 1;
+    if (context && !value.empty()) {
+        if (value.back() == 'K' || value.back() == 'k') { multiplier = 1024; value.remove_suffix(1); }
+        else if (value.back() == 'M' || value.back() == 'm') { multiplier = 1024 * 1024; value.remove_suffix(1); }
+    }
+    require(!value.empty(), "invalid integer filter");
+    const std::uint64_t limit = (context ? INT32_MAX : UINT32_MAX) / multiplier;
+    std::uint64_t number = 0;
+    for (const auto c : value) {
+        require(c >= '0' && c <= '9', "invalid integer filter");
+        const auto digit = static_cast<unsigned>(c - '0');
+        require(number <= limit / 10 && (number < limit / 10 || digit <= limit % 10),
+                "integer filter out of range");
+        number = number * 10 + digit;
+    }
+    require(!context || number > 0, "--context must be positive");
+    return static_cast<std::uint32_t>(number * multiplier);
+}
+
 struct Filters {
     std::string_view mode = "all", stage = "all", profile = "all";
-    unsigned block = 0, device = 0, warmup = 10, iterations = 50, splits = 0;
+    unsigned block = 0, device = 0, warmup = 10, iterations = 50, splits = 0, context = 0;
     std::string_view timing = "graph";
-    bool list = false, help = false, verify = false, samples = false;
+    bool list = false, help = false, verify = false, samples = false, single_pass = false;
 
     Filters(int argc, char** argv)
     {
@@ -410,6 +494,7 @@ struct Filters {
             if (flag == "--list") { list = true; continue; }
             if (flag == "--verify") { verify = true; continue; }
             if (flag == "--samples") { samples = true; continue; }
+            if (flag == "--single-pass") { single_pass = true; continue; }
             require(i + 1 < argc, "missing filter value (see --help)");
             const std::string_view value(argv[++i]);
             if (flag == "--mode") mode = value;
@@ -417,15 +502,13 @@ struct Filters {
             else if (flag == "--profile") profile = value;
             else if (flag == "--timing") timing = value;
             else {
-                require(!value.empty() && value.size() <= 5 &&
-                        value.find_first_not_of("0123456789") == std::string_view::npos,
-                    "invalid integer filter");
-                const auto number = static_cast<unsigned>(std::stoul(std::string(value)));
+                const auto number = parse_integer(value, flag == "--context");
                 if (flag == "--block-size") block = number;
+                else if (flag == "--context") context = number;
                 else if (flag == "--device") device = number;
                 else if (flag == "--warmup") warmup = number;
                 else if (flag == "--iterations") iterations = number;
-                else if (flag == "--split-k") { require(number >= 1, "--split-k must be in [1, 8]"); splits = number; }
+                else if (flag == "--split-k") { require(number >= 1, "--split-k must be positive"); splits = number; }
                 else throw std::invalid_argument("unknown option (see --help)");
             }
         }
@@ -433,8 +516,8 @@ struct Filters {
         require(stage == "all" || stage == "ingress" || stage == "dequant" || stage == "decode", "invalid --stage");
         require(profile == "all" || std::any_of(std::begin(kProfiles), std::end(kProfiles),
             [&](const auto& p) { return p.name == profile; }), "unknown --profile (see --list)");
-        require(block == 0 || block == 64 || block == 128, "block-size must be 64 or 128");
-        require(splits <= e8_decode::kMaxSplits, "--split-k must be in [1, 8]");
+        require(block == 0 || e8_decode::valid_block_size(block), "block-size must be 64, 128, 256, 512 or 1024");
+        require(!single_pass || (mode == "e8" && stage == "decode"), "--single-pass requires --mode e8 --stage decode");
         require(timing == "graph" || timing == "events", "--timing must be graph or events");
         require(iterations > 0 && iterations <= 512, "iterations must be in [1, 512]");
     }
@@ -443,8 +526,8 @@ struct Filters {
     {
         std::printf("Usage: %s [--list] [--mode all|lm4|lm3|e8]"
                     " [--stage all|ingress|dequant|decode] [--profile NAME]"
-                    " [--block-size 64|128] [--verify] [--device ID]"
-                    " [--warmup N] [--iterations N] [--split-k 1..8] [--samples] [--timing graph|events]\n", program);
+                    " [--block-size 64|128|256|512|1024] [--context N|32K|256K|1M] [--verify] [--device ID]"
+                    " [--warmup N] [--iterations N] [--split-k N] [--single-pass] [--samples] [--timing graph|events]\n", program);
     }
 
     template<class Visitor>
@@ -456,6 +539,7 @@ struct Filters {
                 if (block && block != size) continue;
                 auto selected = candidate;
                 if (splits) selected.splits = splits;
+                if (context) selected.context = context;
                 const Plan plan(selected, size);
                 for (const auto codec : kModes) {
                     if (mode != "all" && mode != name(codec)) continue;
@@ -474,6 +558,13 @@ inline void print_case(const Plan& plan, Mode mode, std::string_view stage)
         name(mode), static_cast<int>(stage.size()), stage.data(), plan.p.name, kDim,
         plan.block, plan.p.sequences, plan.p.context, plan.p.kv_heads, plan.p.group,
         plan.p.splits, static_cast<unsigned>(plan.p.ragged));
+    if (mode == Mode::e8) {
+        constexpr double bytes_per_plane_token = double(packet::kPacketBytes) / kTileRows;
+        constexpr double bits_per_element = bytes_per_plane_token * 8 / kDim;
+        std::printf(" kv_bits_per_elem=%.3f kv_bytes_per_token=%.0f kv_bytes_per_plane_token=%.0f compression_vs_bf16=%.2fx",
+            bits_per_element, 2 * bytes_per_plane_token, bytes_per_plane_token,
+            double(kDim * sizeof(std::uint16_t)) / bytes_per_plane_token);
+    }
 }
 
 inline void print_accuracy(const Metrics& m)

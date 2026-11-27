@@ -156,6 +156,7 @@ struct VectorBuffers {
     AscendC::LocalTensor<float> scores, context, accumulator, probabilities, maximum, sum;
     AscendC::LocalTensor<bfloat16_t> output;
     AscendC::LocalTensor<std::uint64_t> offsets;
+    AscendC::GlobalTensor<std::uint64_t> offset_map;
 };
 template <unsigned Slot, unsigned Plane>
 __aicore__ inline void BindPlane(std::uint32_t base, VectorBuffers& b) {
@@ -177,7 +178,7 @@ __aicore__ inline void BindBuffers(std::uint32_t base, VectorBuffers& b) {
     b.maximum = Ub<float>(base + kUbMaximum, (96 + kPad) / 4);
     b.sum = Ub<float>(base + kUbSum, (96 + kPad) / 4);
     b.output = Ub<bfloat16_t>(base + kUbOutput, (1536 + kPad) / 2);
-    b.offsets = Ub<std::uint64_t>(base + kUbOffsets, (kMaxTiles * 8 + kPad) / 8);
+    b.offsets = Ub<std::uint64_t>(base + kUbOffsets, (kOffsetCacheTiles * 8 + kPad) / 8);
 }
 template <unsigned Head>
 __aicore__ inline void PackProbabilities(VectorBuffers& b) {
@@ -216,9 +217,19 @@ __aicore__ inline void StagePlane(VectorBuffers& b, __gm__ std::uint8_t* packets
 }
 template <unsigned Slot>
 __aicore__ inline void StageTile(VectorBuffers& b, __gm__ std::uint8_t* keys, __gm__ std::uint8_t* values,
-                                 unsigned tile, unsigned tiles, unsigned last, unsigned owner,
+                                 std::uint64_t tile, std::uint64_t tiles, unsigned last, unsigned owner,
                                  __gm__ bfloat16_t* key_witness, __gm__ bfloat16_t* value_witness) {
-    const std::uint64_t offset = b.offsets.GetValue(tile);
+    // Offsets are consumed sequentially, including the two prefetched strips.
+    // Refill only after all scalar reads from the preceding chunk have finished.
+    if (tile % kOffsetCacheTiles == 0) {
+        const auto remaining = tiles - tile;
+        const auto count = static_cast<std::uint32_t>(
+            remaining < kOffsetCacheTiles ? remaining : kOffsetCacheTiles);
+        Sync<AscendC::HardEvent::S_MTE2>();
+        AscendC::DataCopy(b.offsets, b.offset_map[tile], (count + 3u) & ~3u);
+        Sync<AscendC::HardEvent::MTE2_S>();
+    }
+    const std::uint64_t offset = b.offsets.GetValue(static_cast<std::uint32_t>(tile % kOffsetCacheTiles));
     const unsigned valid = tile + 1 == tiles ? last : 64;
     StagePlane<Slot, 0>(b, keys, offset, owner, valid, key_witness ? key_witness + tile * 64 * 256 : nullptr);
     StagePlane<Slot, 1>(b, values, offset, owner, valid, value_witness ? value_witness + tile * 64 * 256 : nullptr);
@@ -242,7 +253,7 @@ __aicore__ inline void StageQuery(VectorBuffers& b, __gm__ float* query, unsigne
 
 template <unsigned Slot, bool Refill>
 __aicore__ inline void VectorTile(VectorBuffers& b, __gm__ std::uint8_t* keys, __gm__ std::uint8_t* values,
-                                  unsigned tile, unsigned tiles, unsigned last, unsigned owner, float scale,
+                                  std::uint64_t tile, std::uint64_t tiles, unsigned last, unsigned owner, float scale,
                                   __gm__ bfloat16_t* key_witness, __gm__ bfloat16_t* value_witness,
                                   __gm__ float* score_witness) {
     AscendC::CrossCoreWaitFlag<2, PIPE_V>(4);
@@ -323,7 +334,7 @@ __aicore__ inline void CubeTile(__ca__ float* l0a, __cb__ float* l0b, __cc__ flo
 }
 __aicore__ inline void ReaderTask(GM_ADDR gm_keys, GM_ADDR gm_values, GM_ADDR gm_offsets,
     GM_ADDR gm_query, GM_ADDR gm_output, GM_ADDR gm_key_witness, GM_ADDR gm_value_witness,
-    GM_ADDR gm_score_witness, GM_ADDR gm_workspace, unsigned tiles, unsigned last_rows,
+    GM_ADDR gm_score_witness, GM_ADDR gm_workspace, std::uint64_t tiles, unsigned last_rows,
     float scale, unsigned split, unsigned splits, std::uint64_t first_head, std::uint32_t ub_base) {
     if ASCEND_IS_AIC {
         if (!tiles) return;
@@ -337,7 +348,7 @@ __aicore__ inline void ReaderTask(GM_ADDR gm_keys, GM_ADDR gm_values, GM_ADDR gm
         zeros.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(gm_query) + 6 * 256);
         AscendC::DataCopy(e8_decode::L1<float>(kL1Probabilities, 16 * 64), zeros, 16 * 64);
         Sync<AscendC::HardEvent::MTE2_MTE1>();
-        for (unsigned tile = 0; tile < tiles; ++tile) {
+        for (std::uint64_t tile = 0; tile < tiles; ++tile) {
             if (tile % 2 == 0) {
                 if (tile + 2 < tiles) CubeTile<0, true>(l0a, l0b, l0c, ub_base);
                 else CubeTile<0, false>(l0a, l0b, l0c, ub_base);
@@ -354,10 +365,7 @@ __aicore__ inline void ReaderTask(GM_ADDR gm_keys, GM_ADDR gm_values, GM_ADDR gm
         VectorBuffers b;
         BindBuffers(ub_base, b);
         const unsigned owner = AscendC::GetSubBlockIdx();
-        AscendC::GlobalTensor<std::uint64_t> map;
-        map.SetGlobalBuffer(reinterpret_cast<__gm__ std::uint64_t*>(gm_offsets));
-        if (tiles) AscendC::DataCopy(b.offsets, map, ((tiles * 8 + 31u) & ~31u) / 8);
-        Sync<AscendC::HardEvent::MTE2_S>();
+        b.offset_map.SetGlobalBuffer(reinterpret_cast<__gm__ std::uint64_t*>(gm_offsets));
         AscendC::Duplicate(b.maximum, -3.4028235e38f, 24);
         AscendC::Duplicate(b.sum, 0.0f, 24);
         AscendC::Duplicate(b.accumulator, 0.0f, 3 * 256);
@@ -367,7 +375,7 @@ __aicore__ inline void ReaderTask(GM_ADDR gm_keys, GM_ADDR gm_values, GM_ADDR gm
             StageQuery(b, reinterpret_cast<__gm__ float*>(gm_query), owner);
             StageTile<0>(b, gm_keys, gm_values, 0, tiles, last_rows, owner, kw, vw);
             if (tiles > 1) StageTile<1>(b, gm_keys, gm_values, 1, tiles, last_rows, owner, kw, vw);
-            for (unsigned tile = 0; tile < tiles; ++tile) {
+            for (std::uint64_t tile = 0; tile < tiles; ++tile) {
                 if (tile % 2 == 0) {
                     if (tile + 2 < tiles) VectorTile<0, true>(b, gm_keys, gm_values, tile, tiles, last_rows, owner, scale, kw, vw, reinterpret_cast<__gm__ float*>(gm_score_witness));
                     else VectorTile<0, false>(b, gm_keys, gm_values, tile, tiles, last_rows, owner, scale, kw, vw, reinterpret_cast<__gm__ float*>(gm_score_witness));
@@ -378,7 +386,7 @@ __aicore__ inline void ReaderTask(GM_ADDR gm_keys, GM_ADDR gm_values, GM_ADDR gm
             }
             AscendC::CrossCoreWaitFlag<2, PIPE_V>(7);
         }
-        if (splits > 1) {
+        if (splits > 1 && gm_workspace) {
             AscendC::GlobalTensor<float> partial;
             partial.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(gm_workspace));
             Sync<AscendC::HardEvent::V_MTE3>();
@@ -414,46 +422,48 @@ __aicore__ inline void ReaderTask(GM_ADDR gm_keys, GM_ADDR gm_values, GM_ADDR gm
 extern "C" __global__ __aicore__ void e8_fused_decode_fp32(
     GM_ADDR keys, GM_ADDR values, GM_ADDR offsets, GM_ADDR query, GM_ADDR output,
     GM_ADDR key_witness, GM_ADDR value_witness, GM_ADDR score_witness, GM_ADDR tasks, GM_ADDR workspace,
-    uint32_t tiles, uint32_t last_rows, uint32_t groups, uint32_t splits, uint32_t context_tiles, float scale) {
+    uint64_t tiles, uint32_t last_rows, uint32_t groups, uint32_t splits, uint64_t context_tiles,
+    uint64_t task_count, uint32_t grid, uint32_t single_pass, float scale) {
     KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIC_1_2);
     AscendC::InitSocState();
     using namespace e8_decode;
     const auto block = static_cast<std::uint32_t>(AscendC::GetBlockIdx() / AscendC::GetSubBlockNum());
-    const auto split = block % splits;
-    const auto lane = block / splits;
-    Task task{0, 0, 0, tiles, last_rows, 0, 0};
-    if (tasks) {
-        const auto* descriptor = reinterpret_cast<__gm__ const Task*>(tasks) + block;
-        task.offsets_index = descriptor->offsets_index;
-        task.witness_tile = descriptor->witness_tile;
-        task.score_tile = descriptor->score_tile;
-        task.tiles = descriptor->tiles;
-        task.last_rows = descriptor->last_rows;
-        task.lane = descriptor->lane;
-    }
-    if (task.tiles > tiles || task.tiles > kMaxTiles || task.last_rows > kRows ||
-        (task.tiles && !task.last_rows) || task.lane != lane) return;
     __ubuf__ std::uint8_t arena[kUbStorageBytes] __attribute__((aligned(32)));
     const auto ub_base = static_cast<std::uint32_t>(reinterpret_cast<std::uint64_t>(arena));
-    for (unsigned group = 0; group < groups; ++group) {
-        const std::uint64_t job = std::uint64_t{lane} * groups + group;
-        ReaderTask(keys, values, offsets + task.offsets_index * sizeof(std::uint64_t),
-            query + job * kPaddedHeads * kChannels * sizeof(float),
-            output + job * kHeads * kChannels * sizeof(bfloat16_t),
-            key_witness ? key_witness + task.witness_tile * kRows * kChannels * sizeof(bfloat16_t) : nullptr,
-            value_witness ? value_witness + task.witness_tile * kRows * kChannels * sizeof(bfloat16_t) : nullptr,
-            score_witness ? score_witness + (task.score_tile + std::uint64_t{group} * context_tiles) * kHeads * kRows * sizeof(float) : nullptr,
-            workspace, task.tiles, task.last_rows, scale, split, splits, job * kHeads, ub_base);
+    for (std::uint64_t index = block; index < task_count; index += grid) {
+        const auto split = static_cast<std::uint32_t>(index % splits);
+        const auto lane = static_cast<std::uint32_t>(index / splits);
+        Task task{0, 0, 0, tiles, last_rows, 0, 0};
+        if (tasks) {
+            const auto* descriptor = reinterpret_cast<__gm__ const Task*>(tasks) + index;
+            task.offsets_index = descriptor->offsets_index;
+            task.witness_tile = descriptor->witness_tile;
+            task.score_tile = descriptor->score_tile;
+            task.tiles = descriptor->tiles;
+            task.last_rows = descriptor->last_rows;
+            task.lane = descriptor->lane;
+        }
+        if (task.tiles > tiles || task.last_rows > kRows ||
+            (task.tiles && !task.last_rows) || task.lane != lane) continue;
+        for (unsigned group = 0; group < groups; ++group) {
+            const std::uint64_t job = std::uint64_t{lane} * groups + group;
+            ReaderTask(keys, values, offsets + task.offsets_index * sizeof(std::uint64_t),
+                query + job * kPaddedHeads * kChannels * sizeof(float),
+                output + (single_pass ? job * splits + split : job) * kHeads * kChannels * sizeof(bfloat16_t),
+                key_witness ? key_witness + task.witness_tile * kRows * kChannels * sizeof(bfloat16_t) : nullptr,
+                value_witness ? value_witness + task.witness_tile * kRows * kChannels * sizeof(bfloat16_t) : nullptr,
+                score_witness ? score_witness + (task.score_tile + std::uint64_t{group} * context_tiles) * kHeads * kRows * sizeof(float) : nullptr,
+                single_pass ? nullptr : workspace, task.tiles, task.last_rows, scale, split, splits, job * kHeads, ub_base);
+        }
     }
 }
 
 extern "C" __global__ __aicore__ void e8_splitk_reduce_fp32(GM_ADDR workspace, GM_ADDR output,
-                                                            uint32_t heads, uint32_t splits) {
+                                                            uint64_t heads, uint32_t splits, uint32_t grid) {
     KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_AIV_ONLY);
     AscendC::InitSocState();
     using namespace e8_decode;
-    const auto head = static_cast<std::uint32_t>(AscendC::GetBlockIdx());
-    if (head >= heads) return;
+    const auto block = static_cast<std::uint32_t>(AscendC::GetBlockIdx());
     __ubuf__ float arena[1024] __attribute__((aligned(32)));
     const auto base = static_cast<std::uint32_t>(reinterpret_cast<std::uint64_t>(arena));
     auto acc = Ub<float>(base, 256);
@@ -465,26 +475,28 @@ extern "C" __global__ __aicore__ void e8_splitk_reduce_fp32(GM_ADDR workspace, G
     partial.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(workspace));
     ascend_micro::NativeMergeEngine merge{acc, part, state, state[8], part[256], part[264],
                                           state[16], state[24], state[32], blocks, blocks[64], 256};
-    AscendC::Duplicate(acc, 0.0f, 256);
-    AscendC::Duplicate(state, 0.0f, 40);
-    AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Duplicate(state, -3.4028235e38f, 1);
-    for (unsigned split = 0; split < splits; ++split) {
-        Sync<AscendC::HardEvent::V_MTE2>();
-        AscendC::DataCopy(part, partial[partial_offset(head, split, splits)], kPartialStride);
-        Sync<AscendC::HardEvent::MTE2_V>();
-        ascend_micro::vector_merge_partials(merge);
+    for (std::uint64_t head = block; head < heads; head += grid) {
+        AscendC::Duplicate(acc, 0.0f, 256);
+        AscendC::Duplicate(state, 0.0f, 40);
+        AscendC::PipeBarrier<PIPE_V>();
+        AscendC::Duplicate(state, -3.4028235e38f, 1);
+        for (unsigned split = 0; split < splits; ++split) {
+            Sync<AscendC::HardEvent::V_MTE2>();
+            AscendC::DataCopy(part, partial[partial_offset(head, split, splits)], kPartialStride);
+            Sync<AscendC::HardEvent::MTE2_V>();
+            ascend_micro::vector_merge_partials(merge);
+        }
+        AscendC::Brcb(blocks, state[8], 1, {1, 8});
+        AscendC::PipeBarrier<PIPE_V>();
+        NormalizeOne(reinterpret_cast<__ubuf__ float*>(acc.GetPhyAddr()), reinterpret_cast<__ubuf__ float*>(blocks.GetPhyAddr()));
+        AscendC::PipeBarrier<PIPE_V>();
+        AscendC::Cast(result, acc, AscendC::RoundMode::CAST_RINT, 256);
+        Sync<AscendC::HardEvent::V_MTE3>();
+        AscendC::GlobalTensor<bfloat16_t> destination;
+        destination.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(output) + std::uint64_t{head} * 256);
+        AscendC::DataCopy(destination, result, 256);
+        Sync<AscendC::HardEvent::MTE3_S>();
     }
-    AscendC::Brcb(blocks, state[8], 1, {1, 8});
-    AscendC::PipeBarrier<PIPE_V>();
-    NormalizeOne(reinterpret_cast<__ubuf__ float*>(acc.GetPhyAddr()), reinterpret_cast<__ubuf__ float*>(blocks.GetPhyAddr()));
-    AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Cast(result, acc, AscendC::RoundMode::CAST_RINT, 256);
-    Sync<AscendC::HardEvent::V_MTE3>();
-    AscendC::GlobalTensor<bfloat16_t> destination;
-    destination.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(output) + std::uint64_t{head} * 256);
-    AscendC::DataCopy(destination, result, 256);
-    Sync<AscendC::HardEvent::MTE3_S>();
 }
 
 #elif defined(ASCEND_MICRO_CANN_LAUNCH)
@@ -492,22 +504,27 @@ extern "C" __global__ __aicore__ void e8_splitk_reduce_fp32(GM_ADDR workspace, G
 #include <stdexcept>
 extern "C" __global__ __aicore__ void e8_fused_decode_fp32(
     GM_ADDR, GM_ADDR, GM_ADDR, GM_ADDR, GM_ADDR, GM_ADDR, GM_ADDR, GM_ADDR, GM_ADDR, GM_ADDR,
-    uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, float);
-extern "C" __global__ __aicore__ void e8_splitk_reduce_fp32(GM_ADDR, GM_ADDR, uint32_t, uint32_t);
+    uint64_t, uint32_t, uint32_t, uint32_t, uint64_t, uint64_t, uint32_t, uint32_t, float);
+extern "C" __global__ __aicore__ void e8_splitk_reduce_fp32(GM_ADDR, GM_ADDR, uint64_t, uint32_t, uint32_t);
 extern "C" void launch_e8_fused_decode_fp32(void* stream, const e8_decode::Launch* c,
                                             const e8_decode::Buffers* b) {
     if (!c || !b || !e8_decode::valid_launch(*c, *b))
         throw std::invalid_argument("invalid E8 batched Split-K launch");
-    e8_fused_decode_fp32<<<c->lanes * c->splits, nullptr, stream>>>(
+    const auto reader_grid = e8_decode::launch_grid(e8_decode::task_count(*c));
+    e8_fused_decode_fp32<<<reader_grid, nullptr, stream>>>(
         static_cast<std::uint8_t*>(b->key_packets), static_cast<std::uint8_t*>(b->value_packets),
         static_cast<std::uint8_t*>(b->packet_offsets), static_cast<std::uint8_t*>(b->query_padded),
         static_cast<std::uint8_t*>(b->output), static_cast<std::uint8_t*>(b->key_witness),
         static_cast<std::uint8_t*>(b->value_witness), static_cast<std::uint8_t*>(b->score_witness),
         static_cast<std::uint8_t*>(b->tasks), static_cast<std::uint8_t*>(b->workspace),
-        c->tiles, c->last_rows, c->groups, c->splits, c->context_tiles, c->attention_scale);
-    if (c->splits > 1)
-        e8_splitk_reduce_fp32<<<c->lanes * c->groups * e8_decode::kHeads, nullptr, stream>>>(
+        c->tiles, c->last_rows, c->groups, c->splits, c->context_tiles,
+        e8_decode::task_count(*c), reader_grid, static_cast<uint32_t>(c->single_pass), c->attention_scale);
+    if (c->splits > 1 && !c->single_pass) {
+        const auto heads = e8_decode::head_count(*c);
+        const auto grid = e8_decode::launch_grid(heads);
+        e8_splitk_reduce_fp32<<<grid, nullptr, stream>>>(
             static_cast<std::uint8_t*>(b->workspace), static_cast<std::uint8_t*>(b->output),
-            c->lanes * c->groups * e8_decode::kHeads, c->splits);
+            heads, c->splits, grid);
+    }
 }
 #endif

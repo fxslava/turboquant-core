@@ -21,6 +21,17 @@ class ExecutableSelectionTest(unittest.TestCase):
         self.assertEqual(options[options.index("--timing") + 1], "graph")
         self.assertIn("--samples", options)
 
+    def test_forwards_long_context_and_single_pass(self):
+        args = CLI["cli_parser"]().parse_args([
+            "--mode", "e8", "--stage", "decode", "--block-size", "1024",
+            "--context", "1M", "--split-k", "64", "--single-pass",
+        ])
+        options = CLI["command_options"](args)
+        self.assertEqual(options[options.index("--context") + 1], "1048576")
+        self.assertEqual(options[options.index("--split-k") + 1], "64")
+        self.assertEqual(options[options.index("--block-size") + 1], "1024")
+        self.assertIn("--single-pass", options)
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)

@@ -12,7 +12,7 @@ using namespace tq_production;
 std::uint64_t verify_tiling(const Plan& plan)
 {
     auto request = tiling::decode_tiling_request(plan.native_launch());
-    alignas(tiling::TurboQuantDecodeTilingData) TilingWords words;
+    TilingWords words(tiling::decode_tiling_words(request.tokens, request.splits, request.grid));
     require(tiling::build_decode_tiling(request, plan.lengths.data(), plan.table.data(), words.data()) ==
         tiling::DecodeTilingStatus::kOk, "host tiling builder rejected the profile");
     std::uint64_t live_tiles = 0;

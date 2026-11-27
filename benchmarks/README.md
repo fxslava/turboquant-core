@@ -19,7 +19,7 @@ cmake -S . -B build-npu -DCMAKE_BUILD_TYPE=Release -DRUN_MODE=npu \
   -DASCEND_HOME_PATH=/usr/local/Ascend/cann-9.2.1 \
   -DTQ_BUILD_KERNELS=ON -DTQ_BUILD_E8_KERNELS=ON
 cmake --build build-npu --target tq_help
-cmake --build build-npu --target tq_benchmarks test_turboquant_production_npu -j6
+cmake --build build-npu --target tq_benchmarks test_turboquant_production_npu -j4
 ```
 
 | Binary | Purpose |
@@ -67,7 +67,7 @@ set -o pipefail
   --warmup 20 --iterations 100 | tee results/e8-decode.log
 ```
 
-`--iterations` accepts 1–512. Omitting `--block-size` selects both 64 and 128.
+`--iterations` accepts 1–512. Omitting `--block-size` selects 64, 128, 256, 512 and 1024.
 `--profile all --mode all --stage all` enumerates the complete matrix, including
 unsupported rows. `--list` gives all 12 profile names and exact geometry.
 GLM/DeepSeek profile labels describe workload shapes, not model accuracy.
@@ -80,7 +80,10 @@ The native runner's ACL stream events after warmup report `device_p50_us`,
 are outside the timed launch. E8 decode uses one batched reader grid across
 sequences, KV heads and splits, followed by one reduction launch when split_k
 is greater than one. Query groups of six are processed inside each block.
-`--split-k 1..8` overrides a profile's split count. Default `--timing graph`
+`--split-k N` accepts any positive 32-bit split count for E8, subject to
+available memory. `--context N` overrides context length in both production
+executables; integers and binary K/M suffixes such as 32K, 256K and 1M are accepted.
+The signed context-length ABI bounds this option to 2,147,483,647 tokens. Default `--timing graph`
 captures all start/reader/reduction/stop tasks before replay; `--samples`
 prints every ACL-event sample. Witness writes are disabled in timing runs.
 See [E8 Split-K and profiling](../docs/E8_SPLITK.md) for physical-server
@@ -109,11 +112,69 @@ msprof --application="./build-npu/bin/bench_turboquant_production_npu --device 0
 | --- | --- | --- | --- |
 | LM4 | Scatter writer, including ragged writes | No standalone kernel | At most 4 KV heads and 8 splits, subject to launch validation |
 | LM3 | Unsupported | Unsupported | Unsupported |
-| E8 | Raw device encoder remains gated | Sealed packet component | Prepared packets; 1–8 splits, at most 256 tiles per slice; odd/empty slices supported |
+| E8 | Raw device encoder remains gated | Sealed packet component | Prepared packets; positive split counts and streaming strip counts bounded by memory; odd/empty slices supported |
 
 E8 uses D256, 4,352-byte packets per 64-token K or V plane and host-prepared
 labels/scales. Native ingress writes up to two pages per sequence.
 `--list` is authoritative for a particular profile/shape.
+
+## Long-context E8 handoff on Ascend950PR_9599
+
+After building `build-npu` with the commands above, compare every requested
+block size and context with eager ACL event timing. The qwen35-gqa6 profile
+uses four sequences, four KV heads and six query heads per KV head. Its ragged
+tails remain enabled when context is overridden.
+
+```bash
+for block in 64 256 1024; do
+  for context in 32768 262144 1048576; do
+    ./build-npu/bin/bench_turboquant_production_npu \
+      --mode e8 --stage decode --profile qwen35-gqa6 --device 0 \
+      --block-size "$block" --context "$context" \
+      --split-k 1 --single-pass --timing events --warmup 20 --iterations 100
+    for split in 8 32 64; do
+      ./build-npu/bin/bench_turboquant_production_npu \
+        --mode e8 --stage decode --profile qwen35-gqa6 --device 0 \
+        --block-size "$block" --context "$context" \
+        --split-k "$split" --timing events --warmup 20 --iterations 100
+    done
+  done
+done
+```
+
+For a reader-only marginal-cost comparison at the same split geometry, repeat
+each multi-split command with `--single-pass`. This disables workspace allocation,
+partial writes and the reduction launch. Every split normalizes its local online
+softmax accumulator directly to a separate BF16 output slice, ordered
+`[lane, query_group, split, head_in_group, channel]`. Only split-k 1 is the
+complete attention output; multi-split single-pass outputs are independent
+slice attentions. The accuracy runner verifies each slice against its CPU
+reference, including empty slices. Start with a small witness run:
+
+```bash
+./build-npu/bin/test_turboquant_production_npu \
+  --mode e8 --stage decode --profile h1 --block-size 1024 \
+  --context 32K --split-k 1
+./build-npu/bin/test_turboquant_production_npu \
+  --mode e8 --stage decode --profile h1 --block-size 1024 \
+  --context 32K --split-k 32 --single-pass
+```
+
+The 32K unsplit case crosses the offset-cache refill boundary. Accuracy runs
+allocate full dequantization/score witnesses, so their HBM requirements are
+substantially larger than timing runs. A 1M qwen35-gqa6 timing case uses about
+2.125 GiB for K+V packets, plus metadata/output/workspace.
+
+Each E8 line reports `kv_bits_per_elem=2.125`,
+`kv_bytes_per_token=136`, `kv_bytes_per_plane_token=68` and
+`compression_vs_bf16=7.53x`, derived from the sealed D256 packet ABI:
+4,352 bytes per 64-token strip **per K or V plane**. A two-plane strip uses
+8,704 bytes. The 68-byte value applies to one plane; 2,176 bytes is half a
+plane packet, not a complete 64-token packet. The ABI is unchanged.
+
+Single-pass lines report `reduce_launches=0 workspace_bytes=0`.
+Compare device-event latencies at fixed geometry to assess reduction/dispatch
+cost. The reported effective GB/s remains a logical compressed K+V byte rate.
 
 ## Staged PyTorch comparison and CPU checks
 
@@ -122,7 +183,7 @@ merge on one stream. It is a different workload from the fused native kernel.
 LM4 uses 128-byte packed rows, LM3 96-byte rows, and E8 sealed packets.
 
 ```bash
-cmake --build build-npu --target test_turboquant_production_host -j6
+cmake --build build-npu --target test_turboquant_production_host -j4
 python3 benchmarks/benchmark_turboquant_production.py --backend torch-npu \
   --build-dir build-npu --device 0 --mode all --stage decode \
   --profile qwen35-gqa6 --block-size 128 --verify

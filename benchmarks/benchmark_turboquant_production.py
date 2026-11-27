@@ -43,6 +43,21 @@ MODES = ("lm4", "lm3", "e8")
 STAGES = ("ingress", "dequant", "decode")
 
 
+def positive_integer(value):
+    if not value.isascii() or not value.isdecimal() or not 1 <= int(value) <= 0xFFFFFFFF:
+        raise argparse.ArgumentTypeError("expected an integer in [1, 4294967295]")
+    return int(value)
+
+
+def context_size(value):
+    suffix = value[-1:].upper()
+    multiplier = {"K": 1024, "M": 1024 * 1024}.get(suffix, 1)
+    result = positive_integer(value[:-1] if multiplier > 1 else value) * multiplier
+    if result > 0x7FFFFFFF:
+        raise argparse.ArgumentTypeError("context exceeds the signed context-length ABI")
+    return result
+
+
 def cli_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -57,9 +72,11 @@ def cli_parser():
     parser.add_argument(
         "--profile", default="all", help="Profile name from --backend host --list"
     )
-    parser.add_argument("--block-size", type=int, choices=(64, 128))
+    parser.add_argument("--block-size", type=int, choices=(64, 128, 256, 512, 1024))
     parser.add_argument("--device", type=int, default=0)
-    parser.add_argument("--split-k", type=int, choices=range(1, 9))
+    parser.add_argument("--split-k", type=positive_integer)
+    parser.add_argument("--context", type=context_size)
+    parser.add_argument("--single-pass", action="store_true")
     parser.add_argument("--timing", choices=("graph", "events"), default="graph")
     parser.add_argument("--samples", action="store_true")
     parser.add_argument("--warmup", type=int, default=10)
@@ -114,7 +131,11 @@ def command_options(args):
         options += ["--split-k", str(args.split_k)]
     if args.block_size is not None:
         options += ["--block-size", str(args.block_size)]
+    if args.context is not None:
+        options += ["--context", str(args.context)]
     options += ["--timing", args.timing]
+    if args.single_pass:
+        options.append("--single-pass")
     if args.samples:
         options.append("--samples")
     if args.list:
@@ -138,6 +159,8 @@ def catalog(args):
         options += ["--split-k", str(args.split_k)]
     if args.block_size is not None:
         options += ["--block-size", str(args.block_size)]
+    if args.context is not None:
+        options += ["--context", str(args.context)]
     host = executable(args.host_build_dir or args.build_dir, "host")
     result = subprocess.run(
         [host, *options], check=True, capture_output=True, text=True
@@ -575,6 +598,8 @@ def main():
         parser.error(
             "warmup and device must be nonnegative and iterations must be in [1, 512]"
         )
+    if args.single_pass and args.backend not in EXECUTABLES:
+        parser.error("--single-pass requires a native E8 decode runner")
     try:
         if args.backend in EXECUTABLES:
             return subprocess.run(

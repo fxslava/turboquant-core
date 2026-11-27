@@ -211,9 +211,10 @@ void time_case(const Session& session, const Filters& f, std::uint64_t bytes, La
     }
 }
 
-void verify_attention(const Plan& plan, Mode mode, const std::vector<std::uint16_t>& actual)
+void verify_attention(const Plan& plan, Mode mode, const std::vector<std::uint16_t>& actual,
+                      unsigned split = UINT32_MAX)
 {
-    const auto m = metrics(actual, attention_reference(plan, mode, false));
+    const auto m = metrics(actual, attention_reference(plan, mode, false, split));
     print_accuracy(m);
     const double limit = mode == Mode::e8 ? 0.025 : 0.075;
     require(m.relative_l2 < limit && m.cosine > 1 - limit * limit,
@@ -280,8 +281,8 @@ void lm4_decode(const Session& session, const Filters& f, const Plan& plan)
     for (unsigned row = 0; row < c.tokens; ++row)
         for (unsigned head = 0; head < c.heads; ++head)
             query[(std::uint64_t{row} * c.heads + head) * kDim + query_channel(row, head)] = query_value(row, head);
-    alignas(tiling::TurboQuantDecodeTilingData) TilingWords words;
     const auto word_count = tiling::decode_tiling_words(c.tokens, c.splits, c.grid);
+    TilingWords words(word_count);
     const auto status = tiling::build_decode_tiling(tiling::decode_tiling_request(c),
         plan.lengths.data(), plan.table.data(), words.data());
     require(status == tiling::DecodeTilingStatus::kOk, "LM4 native tiling rejected");
@@ -350,7 +351,7 @@ void verify_e8_witness(const Plan& plan, const Gm& witness, unsigned seq, unsign
     std::vector<std::uint16_t> reconstructed(std::uint64_t{tiles} * kTileRows * kDim);
     witness.download(reconstructed.data(), reconstructed.size(), offset);
     std::array<float, kDim> expected{};
-    for (unsigned row = 0; row < tiles * kTileRows; ++row) {
+    for (std::uint64_t row = 0; row < std::uint64_t{tiles} * kTileRows; ++row) {
         if (row < static_cast<unsigned>(plan.lengths[seq])) reconstruct(Mode::e8, plan.pattern_row(seq, row), kv, plane, expected.data());
         else expected.fill(0);
         for (unsigned c = 0; c < kDim; ++c)
@@ -361,48 +362,30 @@ void verify_e8_witness(const Plan& plan, const Gm& witness, unsigned seq, unsign
 
 void e8_decode_case(const Session& session, const Filters& f, const Plan& plan)
 {
-    const auto tiles_per_page = plan.block / kTileRows;
     const auto packet_bytes = plan.slots() / kTileRows * plan.p.kv_heads * sizeof(Packet);
     Gm key(packet_bytes), value(packet_bytes);
     upload_e8(plan, key, value, f.verify);
-    const auto max_tiles = ceil_div(plan.p.context, kTileRows);
-    const auto groups = ceil_div(plan.p.group, e8_decode::kHeads);
-    const auto lanes = plan.p.sequences * plan.p.kv_heads;
+    const E8Schedule schedule(plan, f.single_pass);
+    const auto& params = schedule.launch;
+    const auto max_tiles = params.context_tiles;
+    const auto groups = params.groups;
+    const auto lanes = params.lanes;
     const auto jobs = std::uint64_t{lanes} * groups;
-    const auto grid = lanes * plan.p.splits;
-    unsigned max_split_tiles = 0;
-    for (auto length : plan.lengths)
-        for (unsigned split = 0; split < plan.p.splits; ++split)
-            max_split_tiles = std::max(max_split_tiles, e8_decode::split_range(length, plan.block, plan.p.splits, split).tiles);
-    const auto stride = std::uint64_t{ceil_div(max_split_tiles, 4)} * 4;
-    std::vector<std::uint64_t> offset_map(grid * stride);
-    std::vector<e8_decode::Task> task_map(grid);
+    const auto grid = e8_decode::launch_grid(e8_decode::task_count(params));
     std::vector<float> query(jobs * kE8QueryFloats);
     for (unsigned seq = 0; seq < plan.p.sequences; ++seq)
         for (unsigned kv = 0; kv < plan.p.kv_heads; ++kv) {
             const auto lane = seq * plan.p.kv_heads + kv;
-            for (unsigned split = 0; split < plan.p.splits; ++split) {
-                const auto range = e8_decode::split_range(plan.lengths[seq], plan.block, plan.p.splits, split);
-                const auto task = lane * plan.p.splits + split;
-                task_map[task] = {task * stride, std::uint64_t{lane} * max_tiles + range.first_tile,
-                                  std::uint64_t{lane} * groups * max_tiles + range.first_tile,
-                                  range.tiles, range.last_rows, lane, 0};
-                for (unsigned tile = 0; tile < range.tiles; ++tile) {
-                    const auto logical_tile = range.first_tile + tile;
-                    const auto page = plan.physical(seq, logical_tile / tiles_per_page);
-                    offset_map[task * stride + tile] = packet_offset(page, logical_tile % tiles_per_page,
-                                                                     kv, tiles_per_page, plan.p.kv_heads);
-                }
-            }
             for (unsigned gh = 0; gh < plan.p.group; ++gh) {
                 const auto job = std::uint64_t{lane} * groups + gh / e8_decode::kHeads;
                 const auto head = kv * plan.p.group + gh;
                 query[job * kE8QueryFloats + std::uint64_t{gh % e8_decode::kHeads} * kDim + query_channel(seq, head)] = query_value(seq, head);
             }
         }
-    Gm offsets(offset_map.size() * sizeof(std::uint64_t)), tasks(task_map.size() * sizeof(e8_decode::Task));
-    Gm q(query.size() * sizeof(float)), output(jobs * kE8OutputElements * sizeof(std::uint16_t));
-    const auto workspace_bytes = e8_decode::workspace_floats(lanes, groups, plan.p.splits) * sizeof(float);
+    Gm offsets(schedule.offsets.size() * sizeof(std::uint64_t)), tasks(schedule.tasks.size() * sizeof(e8_decode::Task));
+    const auto output_splits = f.single_pass ? plan.p.splits : 1;
+    Gm q(query.size() * sizeof(float)), output(jobs * output_splits * kE8OutputElements * sizeof(std::uint16_t));
+    const auto workspace_bytes = e8_decode::workspace_floats(lanes, groups, plan.p.splits, f.single_pass) * sizeof(float);
     std::unique_ptr<Gm> work, kw, vw, sw;
     if (workspace_bytes) work = std::make_unique<Gm>(workspace_bytes);
     if (f.verify) {
@@ -411,17 +394,17 @@ void e8_decode_case(const Session& session, const Filters& f, const Plan& plan)
         vw = std::make_unique<Gm>(witness_bytes);
         sw = std::make_unique<Gm>(jobs * max_tiles * kTileRows * e8_decode::kHeads * sizeof(float));
     }
-    offsets.upload(offset_map);
-    tasks.upload(task_map);
+    offsets.upload(schedule.offsets);
+    tasks.upload(schedule.tasks);
     q.upload(query);
     output.reset(0xff);
-    const e8_decode::Launch params{max_split_tiles, 64, kAttentionScale, lanes, groups, plan.p.splits, max_tiles};
     const e8_decode::Buffers buffers{key.ptr(), value.ptr(), offsets.ptr(), q.ptr(), output.ptr(),
         kw ? kw->ptr() : nullptr, vw ? vw->ptr() : nullptr, sw ? sw->ptr() : nullptr,
         tasks.ptr(), work ? work->ptr() : nullptr};
     const auto launch = [&] { launch_e8_fused_decode_fp32(session.stream, &params, &buffers); };
-    std::printf(" launches=%u reader_launches=1 reduce_launches=%u grid=%u query_groups=%u workspace_bytes=%llu witnesses=%s physical_query_heads=%llu",
-        1 + unsigned(plan.p.splits > 1), unsigned(plan.p.splits > 1), grid, groups,
+    const auto reduce_launches = unsigned(plan.p.splits > 1 && !f.single_pass);
+    std::printf(" single_pass=%u output_splits=%u launches=%u reader_launches=1 reduce_launches=%u grid=%u query_groups=%u workspace_bytes=%llu witnesses=%s physical_query_heads=%llu",
+        unsigned(f.single_pass), output_splits, 1 + reduce_launches, reduce_launches, grid, groups,
         static_cast<unsigned long long>(workspace_bytes), f.verify ? "on" : "off",
         static_cast<unsigned long long>(jobs * e8_decode::kHeads));
     if (f.verify) {
@@ -434,15 +417,20 @@ void e8_decode_case(const Session& session, const Filters& f, const Plan& plan)
                 verify_e8_witness(plan, *kw, seq, kv, 0, offset);
                 verify_e8_witness(plan, *vw, seq, kv, 1, offset);
             }
-        std::vector<std::uint16_t> padded(jobs * kE8OutputElements);
+        std::vector<std::uint16_t> padded(jobs * output_splits * kE8OutputElements);
         output.download(padded);
         std::vector<std::uint16_t> actual(std::uint64_t{plan.p.sequences} * plan.heads() * kDim);
-        for (unsigned lane = 0; lane < lanes; ++lane)
-            for (unsigned h = 0; h < plan.p.group; ++h) {
-                const auto source = (std::uint64_t{lane} * groups + h / e8_decode::kHeads) * kE8OutputElements + std::uint64_t{h % e8_decode::kHeads} * kDim;
-                std::copy_n(padded.data() + source, kDim, actual.data() + (std::uint64_t{lane} * plan.p.group + h) * kDim);
-            }
-        verify_attention(plan, Mode::e8, actual);
+        for (unsigned split = 0; split < output_splits; ++split) {
+            for (unsigned lane = 0; lane < lanes; ++lane)
+                for (unsigned h = 0; h < plan.p.group; ++h) {
+                    const auto job = std::uint64_t{lane} * groups + h / e8_decode::kHeads;
+                    const auto source = (job * output_splits + split) * kE8OutputElements +
+                        std::uint64_t{h % e8_decode::kHeads} * kDim;
+                    std::copy_n(padded.data() + source, kDim,
+                        actual.data() + (std::uint64_t{lane} * plan.p.group + h) * kDim);
+                }
+            verify_attention(plan, Mode::e8, actual, f.single_pass ? split : UINT32_MAX);
+        }
     } else time_case(session, f, plan.kv_bytes(Mode::e8, false), launch);
     verify_all({&key, &value, &offsets, &tasks, &q, &output, work.get(), kw.get(), vw.get(), sw.get()});
 }
