@@ -219,8 +219,8 @@ template <unsigned Slot>
 __aicore__ inline void StageTile(VectorBuffers& b, __gm__ std::uint8_t* keys, __gm__ std::uint8_t* values,
                                  std::uint64_t tile, std::uint64_t tiles, unsigned last, unsigned owner,
                                  __gm__ bfloat16_t* key_witness, __gm__ bfloat16_t* value_witness) {
-    // Offsets are consumed sequentially, including the two prefetched strips.
-    // Refill only after all scalar reads from the preceding chunk have finished.
+
+
     if (tile % kOffsetCacheTiles == 0) {
         const auto remaining = tiles - tile;
         const auto count = static_cast<std::uint32_t>(

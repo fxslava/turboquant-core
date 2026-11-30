@@ -12,9 +12,9 @@ constexpr std::uint32_t kDecodeTileRowsShift = 6;
 static_assert(kDecodeTileRows == (1u << kDecodeTileRowsShift));
 
 #if !defined(__CCE_AICORE__)
-// One host page/strip calculation for native LM4 and sealed E8 planning.
-// Descriptor ABIs stay codec-specific; a full native tail is zero, while E8
-// translates it to 64 valid rows at its reader boundary.
+
+
+
 struct DecodePageSlice {
     std::uint64_t first_page, pages, first_tile, tiles;
     std::uint32_t tail_rows;

@@ -16,11 +16,11 @@ function(tq_add_ascend_kernel)
   endforeach()
   ascendc_library(${K_TARGET} SHARED ${sources})
   ascendc_compile_definitions(${K_TARGET} PRIVATE ASCEND_MICRO_CANN_LAUNCH ${K_DEFS})
-  # Device SDK warnings stay warnings. Host-owned launch code keeps strict warnings.
+  # Both compiler legs keep strict warnings; SDK headers are SYSTEM includes.
   # Group host options so CMake cannot deduplicate them against device options.
   string(JOIN " " host_options -Wall -Wextra -Werror ${K_HOST_OPTIONS})
   ascendc_compile_options(${K_TARGET} PRIVATE
-      -std=c++17 -Wall -Wextra ${K_DEVICE_OPTIONS}
+      -std=c++17 -Wall -Wextra -Werror ${K_DEVICE_OPTIONS}
       -forward-options-to-host-compiler "SHELL:${host_options}")
   target_include_directories(${K_TARGET} SYSTEM PRIVATE ${TQ_CANN_SYSTEM_DIRS})
   target_include_directories(${K_TARGET} PRIVATE ${K_INCLUDES})

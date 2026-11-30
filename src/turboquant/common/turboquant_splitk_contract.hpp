@@ -76,7 +76,7 @@ constexpr PageRange Partition(std::uint64_t pages, std::uint32_t splits,
 {
     if (!splits || split >= splits) return {pages, 0};
     const auto width = pages / splits + (pages % splits != 0);
-    // Wave-v11 ceil-width partitions; clamp dead workers before multiplication.
+
     const auto begin = width && split <= pages / width ? split * width : pages;
     const auto remaining = pages - begin;
     return {begin, remaining < width ? remaining : width};

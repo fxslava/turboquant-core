@@ -3,7 +3,7 @@
 
 set(ASCEND_HOME_PATH "/usr/local/Ascend/cann-9.2.1" CACHE PATH "CANN toolkit root")
 set(ASCEND_CANN_PACKAGE_PATH "${ASCEND_HOME_PATH}")
-set(TQ_CANN_SYSTEM_DIRS "${ASCEND_HOME_PATH}/include")
+set(TQ_CANN_SYSTEM_DIRS "${ASCEND_HOME_PATH}/include" "${ASCEND_HOME_PATH}/x86_64-linux/include")
 foreach(path IN ITEMS asc asc/include asc/include/basic_api asc/include/simt_api
     asc/impl/basic_api asc/impl/simt_api tikcpp/tikcfw tikcpp/tikcfw/interface tikcpp/tikcfw/impl)
   list(APPEND TQ_CANN_SYSTEM_DIRS "${ASCEND_HOME_PATH}/x86_64-linux/${path}")
