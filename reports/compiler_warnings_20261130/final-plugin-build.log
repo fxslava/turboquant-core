@@ -1,0 +1,1225 @@
+[ 20%] Building ASC object CMakeFiles/vllm_ascend_turboquant.dir/csrc/attention/turboquant/ingress/native/turboquant_reshape_batch.cpp.o
+[ 40%] Building ASC object CMakeFiles/vllm_ascend_turboquant.dir/csrc/attention/turboquant/ingress/native/turboquant_reshape_batch_wide.cpp.o
+[ 60%] Building ASC object CMakeFiles/vllm_ascend_turboquant.dir/csrc/attention/turboquant/decode/native/turboquant_fused_decode.cpp.o
+[ 80%] Building ASC object CMakeFiles/vllm_ascend_turboquant.dir/csrc/attention/turboquant/ingress/native/turboquant_reshape_scatter.cpp.o
+[100%] Linking ASC shared library libvllm_ascend_turboquant.so
+[100%] Built target vllm_ascend_turboquant
+[ 33%] Building ASC object CMakeFiles/vllm_ascend_turboquant_e8.dir/csrc/attention/turboquant/bindings/asc_e8_reader.cpp.o
+[ 66%] Building ASC object CMakeFiles/vllm_ascend_turboquant_e8.dir/csrc/attention/turboquant/bindings/asc_e8_component.cpp.o
+[100%] Linking ASC shared library libvllm_ascend_turboquant_e8.so
+[100%] Built target vllm_ascend_turboquant_e8
+[ 16%] Built target vllm_ascend_turboquant_e8
+[ 44%] Built target vllm_ascend_turboquant
+[ 50%] Building CXX object CMakeFiles/vllm_ascend_C.dir/csrc/aclnn_torch_adapter/NPUBridge.cpp.o
+[ 55%] Building CXX object CMakeFiles/vllm_ascend_C.dir/csrc/aclnn_torch_adapter/NPUStorageImpl.cpp.o
+[ 61%] Building CXX object CMakeFiles/vllm_ascend_C.dir/csrc/camem_allocator.cpp.o
+[ 66%] Building CXX object CMakeFiles/vllm_ascend_C.dir/csrc/torch_binding.cpp.o
+[ 72%] Building CXX object CMakeFiles/vllm_ascend_C.dir/csrc/torch_binding_meta.cpp.o
+[ 77%] Building CXX object CMakeFiles/vllm_ascend_C.dir/csrc/attention/turboquant/bindings/torch_bindings.cpp.o
+[ 83%] Building CXX object CMakeFiles/vllm_ascend_C.dir/csrc/attention/turboquant/bindings/torch_ingress.cpp.o
+[ 88%] Building CXX object CMakeFiles/vllm_ascend_C.dir/csrc/attention/turboquant/bindings/torch_decode.cpp.o
+[ 94%] Building CXX object CMakeFiles/vllm_ascend_C.dir/csrc/attention/turboquant/common/turboquant_tiling.cpp.o
+/mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::meta::moe_gating_top_k_meta(const at::Tensor&, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, bool, double, double, const std::optional<at::Tensor>&)’:
+/mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp:559:48: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::meta::moe_gating_top_k_meta(const at::Tensor&, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, bool, double, double, const std::optional<at::Tensor>&)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+  559 |     const at::Tensor &bias = c10::value_or_else(bias_opt, [] { return at::Tensor(); });
+      |                              ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp:1:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::meta::chunk_gated_delta_rule_fwd_h_vllm_meta(const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<bool>, std::optional<long int>, std::optional<bool>, std::optional<c10::ArrayRef<long int> >, std::optional<c10::ArrayRef<long int> >, std::optional<bool>, std::optional<bool>)’:
+/mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp:1514:58: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::meta::chunk_gated_delta_rule_fwd_h_vllm_meta(const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<bool>, std::optional<long int>, std::optional<bool>, std::optional<c10::ArrayRef<long int> >, std::optional<c10::ArrayRef<long int> >, std::optional<bool>, std::optional<bool>)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1514 |     const at::Tensor &initial_state_ = c10::value_or_else(initial_state, [] { return at::Tensor(); });
+      |                                        ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp:1:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp:1516:46: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::meta::chunk_gated_delta_rule_fwd_h_vllm_meta(const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<bool>, std::optional<long int>, std::optional<bool>, std::optional<c10::ArrayRef<long int> >, std::optional<c10::ArrayRef<long int> >, std::optional<bool>, std::optional<bool>)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1516 |     const at::Tensor &g_ = c10::value_or_else(g, [] { return at::Tensor(); });
+      |                            ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp:1:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp:1517:47: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::meta::chunk_gated_delta_rule_fwd_h_vllm_meta(const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<bool>, std::optional<long int>, std::optional<bool>, std::optional<c10::ArrayRef<long int> >, std::optional<c10::ArrayRef<long int> >, std::optional<bool>, std::optional<bool>)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1517 |     const at::Tensor &gk_ = c10::value_or_else(gk, [] { return at::Tensor(); });
+      |                             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp:1:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp: In function ‘at::Tensor vllm_ascend::meta::chunk_fwd_o_vllm_meta(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, double, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<c10::ArrayRef<long int> >, std::optional<c10::ArrayRef<long int> >, std::optional<long int>, std::optional<bool>)’:
+/mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp:1571:46: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::meta::chunk_fwd_o_vllm_meta(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, double, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<c10::ArrayRef<long int> >, std::optional<c10::ArrayRef<long int> >, std::optional<long int>, std::optional<bool>)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1571 |     const at::Tensor &g_ = c10::value_or_else(g, [] { return at::Tensor(); });
+      |                            ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding_meta.cpp:1:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+In file included from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:33:
+/mnt/c/vllm-ascend/csrc/moe/add_rms_norm_bias/add_rms_norm_bias_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::npu_add_rms_norm_bias(const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, double)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/moe/rms_norm_cast/rms_norm_cast_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor> vllm_ascend::npu_rms_norm_cast(const at::Tensor&, const at::Tensor&, double)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/mc2/dispatch_ffn_combine/dispatch_ffn_combine_torch_adpt.h: In function ‘std::tuple<at::Tensor&, at::Tensor&> vllm_ascend::dispatch_ffn_combine(const at::Tensor&, const TensorList&, const TensorList&, const at::Tensor&, const TensorList&, const TensorList&, const TensorList&, const TensorList&, const at::Tensor&, c10::string_view, int64_t, at::Tensor&, at::Tensor&, const std::optional<at::Tensor>&, double, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant_weight_nz_tensor_list/grouped_matmul_swiglu_quant_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::grouped_matmul_swiglu_quant_weight_nz(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, double)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant_weight_nz_tensor_list/grouped_matmul_swiglu_quant_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::grouped_matmul_swiglu_quant_weight_nz_tensor_list(const at::Tensor&, const TensorList&, const TensorList&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, double)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant_v2/grouped_matmul_swiglu_quant_v2_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor> vllm_ascend::grouped_matmul_swiglu_quant_v2(const at::Tensor&, const TensorList&, const TensorList&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, std::optional<c10::ArrayRef<at::Tensor> >, const std::optional<at::Tensor>&, std::optional<long int>, std::optional<long int>, std::optional<long int>, std::optional<long int>, bool, int64_t, at::IntArrayRef, double)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+In file included from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:42:
+/mnt/c/vllm-ascend/csrc/moe/moe_gating_top_k/moe_gating_top_k_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::moe_gating_top_k(const at::Tensor&, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, bool, double, double, const std::optional<at::Tensor>&)’:
+/mnt/c/vllm-ascend/csrc/moe/moe_gating_top_k/moe_gating_top_k_torch_adpt.h:42:48: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::moe_gating_top_k(const at::Tensor&, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, bool, double, double, const std::optional<at::Tensor>&)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+   42 |     const at::Tensor &bias = c10::value_or_else(bias_opt, [] { return at::Tensor(); });
+      |                              ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+In file included from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:33:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/sparse_flash_attention/sparse_flash_attention_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::npu_sparse_flash_attention(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, double, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, c10::string_view, c10::string_view, int64_t, int64_t, int64_t, int64_t, bool)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/sparse_flash_mla/sparse_flash_mla_torch_adpt.h: In function ‘at::Tensor vllm_ascend::npu_sparse_flash_mla_metadata(int64_t, int64_t, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, c10::string_view, c10::string_view, bool, bool)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/sparse_flash_mla/sparse_flash_mla_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor> vllm_ascend::npu_sparse_flash_mla(const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, double, int64_t, int64_t, int64_t, int64_t, int64_t, c10::string_view, c10::string_view, int64_t, bool)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/kv_compress_epilog_v2/kv_compress_epilog_v2_torch_adpt.h: In function ‘void vllm_ascend::kv_compress_v2::KvCompressEpilogV2Npu(at::Tensor&, const at::Tensor&, const at::Tensor&, int64_t, std::string, bool, double)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/quant_lightning_indexer_v2/quant_lightning_indexer_v2_torch_adpt.h: In function ‘at::Tensor vllm_ascend::qli_v2::QuantLightningIndexerMetadata(int64_t, int64_t, int64_t, int64_t, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, int64_t, c10::string_view, c10::string_view, int64_t, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/quant_lightning_indexer_v2/quant_lightning_indexer_v2_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::qli_v2::QuantLightningIndexerCandidate(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, int64_t, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, c10::string_view, c10::string_view, int64_t, int64_t, int64_t, int64_t, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/kv_quant_sparse_flash_attention_vllm/kv_quant_sparse_flash_attention_vllm_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::npu_kv_quant_sparse_flash_attention_vllm(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, double, int64_t, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, c10::string_view, c10::string_view, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, bool)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/fused_sparse_attention_overlap/fused_sparse_attention_overlap_torch_adpt.h: In function ‘at::Tensor vllm_ascend::RunFusedSparseAttentionOverlapSideEffectImpl(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, double, int64_t, int64_t, const string&, const string&, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/fused_lightning_indexer_manage/fused_lightning_indexer_manage_torch_adpt.h: In function ‘void vllm_ascend::npu_fused_lightning_indexer_manage(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/fused_scatter_copy_sparse_flash_attention/fused_scatter_copy_sparse_flash_attention_torch_adpt.h: In function ‘void vllm_ascend::npu_fused_scatter_copy_sparse_flash_attention(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, at::Tensor, at::Tensor, const at::Tensor&, const at::Tensor&, double, at::Tensor)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/lightning_indexer_quant/lightning_indexer_quant_torch_adpt.h: In function ‘at::Tensor vllm_ascend::npu_lightning_indexer_quant(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, c10::string_view, c10::string_view, int64_t, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/fused_quant_lightning_indexer_manage/fused_quant_lightning_indexer_manage_torch_adpt.h: In function ‘void vllm_ascend::npu_fused_quant_lightning_indexer_manage(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/moe/causal_conv1d_v310/causal_conv1d_310_torch_adpt.h: In function ‘at::Tensor vllm_ascend::npu_causal_conv1d_310(const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/attn_res_fwd/attn_res_fwd_common.h: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::detail::attn_res_fwd_impl(const at::Tensor&, const std::optional<at::Tensor>&, at::Tensor, const at::Tensor&, const at::Tensor&, double, int64_t, const std::optional<at::Tensor>&, double, int64_t, bool, bool, bool)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/kda_gate_cumsum_vllm/kda_gate_cumsum_vllm_torch_adpt.h: In function ‘at::Tensor vllm_ascend::kda_gate_cumsum_vllm(const at::Tensor&, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<c10::ArrayRef<long int> >, std::optional<bool>, std::optional<bool>, std::optional<double>, c10::string_view)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/kda_layout_swap12/kda_layout_swap12_torch_adpt.h: In function ‘at::Tensor vllm_ascend::kda_layout_swap12(const at::Tensor&, const std::optional<at::Tensor>&)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/recurrent_gated_delta_rule_v310/recurrent_gated_delta_rule_310_torch_adpt.h: In function ‘at::Tensor vllm_ascend::npu_recurrent_gated_delta_rule_310(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, double)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/k2q_csr/k2q_csr_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::npu_k2q_csr(const at::Tensor&, const at::Tensor&, const at::Tensor&, int64_t, int64_t, int64_t, int64_t, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/msa_index_score/msa_index_score_torch_adpt.h: In function ‘at::Tensor vllm_ascend::npu_msa_index_score(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, c10::string_view, int64_t, int64_t, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/attention/sparse_attention_score/sparse_attention_score_torch_adpt.h: In function ‘at::Tensor vllm_ascend::npu_sparse_attention_score(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, c10::string_view, c10::string_view, int64_t, double, int64_t, int64_t, int64_t, const std::optional<c10::ScalarType>&)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/moe/dequant_situ_quant/dequant_situ_quant_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor> vllm_ascend::dequant_situ_quant(const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, double, double, bool, c10::string_view)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/moe/situ_mx_quant/situ_mx_quant_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor> vllm_ascend::situ_mx_quant(const at::Tensor&, double, double, bool, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/moe/grouped_matmul_situ_quant/grouped_matmul_situ_quant_torch_adpt.h: In function ‘std::tuple<at::Tensor, at::Tensor> ascend_kernel::{anonymous}::RunV2Core(const at::Tensor&, const at::Tensor&, const std::vector<at::Tensor>&, const std::vector<at::Tensor>&, const at::Tensor&, int64_t, int64_t, double, double, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘at::Tensor vllm_ascend::npu_sign_bits_pack(const at::Tensor&, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor> vllm_ascend::npu_gemma_rms_norm(const at::Tensor&, const at::Tensor&, double)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘void vllm_ascend::transpose_kv_cache_by_block(const TensorList&, const TensorList&, const at::Tensor&, int64_t, int64_t, int64_t, int64_t, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘void vllm_ascend::npu_scatter_pa_kv_cache(const at::Tensor&, const at::Tensor&, at::Tensor&, at::Tensor&, const at::Tensor&, c10::string_view, c10::string_view)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor> vllm_ascend::npu_copy_and_expand_eagle_inputs(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, int64_t, int64_t, int64_t, bool, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::moe_gating_top_k_hash(const at::Tensor&, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, double, double, int64_t, int64_t, int64_t, bool, const std::optional<at::Tensor>&, int64_t, int64_t)’:
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:886:48: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::moe_gating_top_k_hash(const at::Tensor&, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, double, double, int64_t, int64_t, int64_t, bool, const std::optional<at::Tensor>&, int64_t, int64_t)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+  886 |     const at::Tensor& bias = c10::value_or_else(bias_opt, [] { return at::Tensor(); });
+      |                              ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:887:53: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::moe_gating_top_k_hash(const at::Tensor&, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, double, double, int64_t, int64_t, int64_t, bool, const std::optional<at::Tensor>&, int64_t, int64_t)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+  887 |     const at::Tensor& input_ids = c10::value_or_else(input_ids_opt, [] { return at::Tensor(); });
+      |                                   ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:888:51: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::moe_gating_top_k_hash(const at::Tensor&, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, double, double, int64_t, int64_t, int64_t, bool, const std::optional<at::Tensor>&, int64_t, int64_t)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+  888 |     const at::Tensor& tid2eid = c10::value_or_else(tid2eid_opt, [] { return at::Tensor(); });
+      |                                 ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:889:51: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::moe_gating_top_k_hash(const at::Tensor&, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, double, double, int64_t, int64_t, int64_t, bool, const std::optional<at::Tensor>&, int64_t, int64_t)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+  889 |     const at::Tensor& bias_vl = c10::value_or_else(bias_vl_opt, [] { return at::Tensor(); });
+      |                                 ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+In file included from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:33:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor> vllm_ascend::compressor(const at::Tensor&, const at::Tensor&, const at::Tensor&, at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, int64_t, double, int64_t, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::compressor_metadata(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, int64_t, int64_t, int64_t, int64_t, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::compressor_metadata_out(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, int64_t, int64_t, int64_t, int64_t, at::Tensor&, at::Tensor&, at::Tensor&)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor> vllm_ascend::npu_quant_lightning_indexer_v2_npu(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, int64_t, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, c10::string_view, c10::string_view, int64_t, int64_t, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor> vllm_ascend::npu_sparse_attn_sharedkv_npu(const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, double, int64_t, int64_t, int64_t, int64_t, int64_t, c10::string_view, c10::string_view, bool)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘at::Tensor vllm_ascend::npu_sparse_attn_sharedkv_metadata_npu(int64_t, int64_t, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, c10::string_view, c10::string_view, bool, bool, c10::string_view)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘at::Tensor vllm_ascend::npu_quant_lightning_indexer_v2_metadata_npu(int64_t, int64_t, int64_t, int64_t, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, int64_t, c10::string_view, c10::string_view, int64_t, int64_t, c10::string_view)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘at::Tensor vllm_ascend::npu_hc_post_npu(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor, at::Tensor> vllm_ascend::run_hc_pre_fusion(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, int64_t, int64_t, double, double)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘void vllm_ascend::inplace_partial_rotary_mul_npu(at::Tensor&, const at::Tensor&, const at::Tensor&, c10::string_view, at::IntArrayRef, bool)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor> vllm_ascend::npu_rms_norm_dynamic_quant_npu(const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, double)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor> vllm_ascend::npu_kv_quant_sparse_attn_sharedkv_npu(const at::Tensor&, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, double, int64_t, int64_t, int64_t, int64_t, int64_t, c10::string_view, c10::string_view, bool)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘at::Tensor vllm_ascend::npu_kv_quant_sparse_attn_sharedkv_metadata_npu(int64_t, int64_t, int64_t, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, c10::string_view, c10::string_view, bool, bool, c10::string_view)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::npu_swiglu_group_quant_npu(const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, c10::ScalarType, int64_t, int64_t, bool, bool, bool, int64_t, double)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘void vllm_ascend::indexer_compress_epilog_v2_npu(at::Tensor&, const at::Tensor&, const at::Tensor&, int64_t)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor> vllm_ascend::npu_dequant_swiglu_quant(const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, bool, int64_t, int64_t, double, double, double)’:
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:1892:62: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::npu_dequant_swiglu_quant(const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, bool, int64_t, int64_t, double, double, double)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1892 |     const at::Tensor& weight_scale_value = c10::value_or_else(weight_scale, [] { return at::Tensor(); });
+      |                                            ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:1893:64: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::npu_dequant_swiglu_quant(const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, bool, int64_t, int64_t, double, double, double)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1893 |     const at::Tensor& activation_scale_opt = c10::value_or_else(activation_scale, [] { return at::Tensor(); });
+      |                                              ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:1894:52: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::npu_dequant_swiglu_quant(const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, bool, int64_t, int64_t, double, double, double)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1894 |     const at::Tensor& bias_opt = c10::value_or_else(bias, [] { return at::Tensor(); });
+      |                                  ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:1895:59: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::npu_dequant_swiglu_quant(const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, bool, int64_t, int64_t, double, double, double)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1895 |     const at::Tensor& quant_scale_opt = c10::value_or_else(quant_scale, [] { return at::Tensor(); });
+      |                                         ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:1896:60: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::npu_dequant_swiglu_quant(const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, bool, int64_t, int64_t, double, double, double)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1896 |     const at::Tensor& quant_offset_opt = c10::value_or_else(quant_offset, [] { return at::Tensor(); });
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:1897:59: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::npu_dequant_swiglu_quant(const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, bool, int64_t, int64_t, double, double, double)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1897 |     const at::Tensor& group_index_opt = c10::value_or_else(group_index, [] { return at::Tensor(); });
+      |                                         ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+In file included from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:33:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘void vllm_ascend::npu_scatter_nd_update_sk(at::Tensor&, const at::Tensor&, const at::Tensor&)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘std::tuple<at::Tensor, at::Tensor, at::Tensor> vllm_ascend::chunk_gated_delta_rule_fwd_h_vllm(const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<bool>, std::optional<long int>, std::optional<bool>, std::optional<c10::ArrayRef<long int> >, std::optional<c10::ArrayRef<long int> >, std::optional<bool>, std::optional<bool>)’:
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:1945:58: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::chunk_gated_delta_rule_fwd_h_vllm(const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<bool>, std::optional<long int>, std::optional<bool>, std::optional<c10::ArrayRef<long int> >, std::optional<c10::ArrayRef<long int> >, std::optional<bool>, std::optional<bool>)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1945 |     const at::Tensor &initial_state_ = c10::value_or_else(initial_state, [] { return at::Tensor(); });
+      |                                        ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:1947:46: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::chunk_gated_delta_rule_fwd_h_vllm(const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<bool>, std::optional<long int>, std::optional<bool>, std::optional<c10::ArrayRef<long int> >, std::optional<c10::ArrayRef<long int> >, std::optional<bool>, std::optional<bool>)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1947 |     const at::Tensor &g_ = c10::value_or_else(g, [] { return at::Tensor(); });
+      |                            ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:1948:47: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::chunk_gated_delta_rule_fwd_h_vllm(const at::Tensor&, const at::Tensor&, const at::Tensor&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<bool>, std::optional<long int>, std::optional<bool>, std::optional<c10::ArrayRef<long int> >, std::optional<c10::ArrayRef<long int> >, std::optional<bool>, std::optional<bool>)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 1948 |     const at::Tensor &gk_ = c10::value_or_else(gk, [] { return at::Tensor(); });
+      |                             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+In file included from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:33:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘at::Tensor vllm_ascend::chunk_fwd_o_vllm(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, double, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<c10::ArrayRef<long int> >, std::optional<c10::ArrayRef<long int> >, std::optional<long int>, std::optional<bool>)’:
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp:2011:46: warning: ‘constexpr T c10::value_or_else(const std::optional<_Tp>&, F&&) [with T = at::Tensor; F = vllm_ascend::chunk_fwd_o_vllm(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, double, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&, std::optional<c10::ArrayRef<long int> >, std::optional<c10::ArrayRef<long int> >, std::optional<long int>, std::optional<bool>)::<lambda()>]’ is deprecated: Please use std::optional::value_or instead of c10::value_or_else [-Wdeprecated-declarations]
+ 2011 |     const at::Tensor &g_ = c10::value_or_else(g, [] { return at::Tensor(); });
+      |                            ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:9,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8,
+                 from /usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:18:
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/c10/util/Optional.h:40:1: note: declared here
+   40 | value_or_else(const std::optional<T>& v, F&& func) {
+      | ^~~~~~~~~~~~~
+In file included from /mnt/c/vllm-ascend/csrc/torch_binding.cpp:33:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/torch_binding.cpp: In function ‘at::Tensor vllm_ascend::npu_sparse_attention_score_prefill(const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, const at::Tensor&, int64_t, double, int64_t, int64_t, int64_t, const std::optional<at::Tensor>&, const std::optional<at::Tensor>&)’:
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: warning: narrowing conversion of ‘workspace_size’ from ‘uint64_t’ {aka ‘long unsigned int’} to ‘long int’ [-Wnarrowing]
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+/mnt/c/vllm-ascend/csrc/aclnn_torch_adapter/op_api_common.h:743:22: note: in definition of macro ‘EXEC_NPU_CMD’
+  743 |           at::empty({workspace_size}, options.dtype(kByte));                  \
+      |                      ^~~~~~~~~~~~~~
+[100%] Linking CXX shared module vllm_ascend_C.cpython-312-x86_64-linux-gnu.so
+[100%] Built target vllm_ascend_C

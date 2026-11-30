@@ -1,0 +1,4 @@
+[ 33%] Building ASC object CMakeFiles/vllm_ascend_turboquant_e8.dir/csrc/attention/turboquant/bindings/asc_e8_reader.cpp.o
+[ 66%] Building ASC object CMakeFiles/vllm_ascend_turboquant_e8.dir/csrc/attention/turboquant/bindings/asc_e8_component.cpp.o
+[100%] Linking ASC shared library libvllm_ascend_turboquant_e8.so
+[100%] Built target vllm_ascend_turboquant_e8

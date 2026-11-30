@@ -1,0 +1,8 @@
+Compiling /mnt/c/vllm-ascend/csrc/attention/turboquant/bindings/torch_bindings.cpp
+PASS torch_bindings.cpp
+Compiling /mnt/c/vllm-ascend/csrc/attention/turboquant/bindings/torch_ingress.cpp
+PASS torch_ingress.cpp
+Compiling /mnt/c/vllm-ascend/csrc/attention/turboquant/bindings/torch_decode.cpp
+PASS torch_decode.cpp
+Compiling /mnt/c/vllm-ascend/csrc/attention/turboquant/common/turboquant_tiling.cpp
+PASS turboquant_tiling.cpp

@@ -1,0 +1,96 @@
+[  6%] Building ASC object cmake/device/CMakeFiles/tq_decode_npu.dir/__/__/src/turboquant/decode/native/turboquant_fused_decode.cpp.o
+[ 12%] Building ASC object cmake/device/CMakeFiles/tq_e8_dequant.dir/__/__/src/host/asc_e8_component.cpp.o
+[ 25%] Building ASC object cmake/device/CMakeFiles/tq_e8_reader.dir/__/__/src/host/asc_e8_reader.cpp.o
+[ 25%] Building ASC object cmake/device/CMakeFiles/tq_prefill_npu.dir/__/__/src/turboquant/ingress/native/turboquant_reshape_batch.cpp.o
+[ 31%] Linking ASC shared library ../../lib/libtq_e8_dequant.so
+[ 31%] Built target tq_e8_dequant
+[ 37%] Building ASC object cmake/device/CMakeFiles/tq_scatter_npu.dir/__/__/src/turboquant/ingress/native/turboquant_reshape_scatter.cpp.o
+[ 43%] Linking ASC shared library ../../lib/libtq_scatter_npu.so
+[ 43%] Built target tq_scatter_npu
+[ 50%] Building ASC object cmake/device/CMakeFiles/tq_prefill_nz_npu.dir/__/__/src/turboquant/ingress/native/turboquant_reshape_batch.cpp.o
+[ 56%] Linking ASC shared library ../../lib/libtq_e8_reader.so
+[ 56%] Built target tq_e8_reader
+[ 62%] Building ASC object cmake/device/CMakeFiles/tq_scatter_nz_npu.dir/__/__/src/turboquant/ingress/native/turboquant_reshape_scatter.cpp.o
+[ 68%] Linking ASC shared library ../../lib/libtq_scatter_nz_npu.so
+[ 68%] Built target tq_scatter_nz_npu
+[ 75%] Building ASC object cmake/device/CMakeFiles/tq_prefill_nz_npu.dir/__/__/src/turboquant/ingress/native/turboquant_reshape_batch_wide.cpp.o
+[ 81%] Building ASC object cmake/device/CMakeFiles/tq_prefill_npu.dir/__/__/src/turboquant/ingress/native/turboquant_reshape_batch_wide.cpp.o
+[ 81%] Built target tq_e8_kernels
+[ 87%] Linking ASC shared library ../../lib/libtq_prefill_nz_npu.so
+[ 87%] Built target tq_prefill_nz_npu
+[ 93%] Linking ASC shared library ../../lib/libtq_prefill_npu.so
+[ 93%] Built target tq_prefill_npu
+Linking ASC shared library ../../lib/libtq_decode_npu.so
+Built target tq_decode_npu
+Built target tq_npu_kernels
+[  4%] Building CXX object tests/cpu/e8/CMakeFiles/e8_decode_cpu_check.dir/decode_cpu_check.cpp.o
+[  8%] Building CXX object tests/cpu/e8/CMakeFiles/e8_layout_check.dir/layout_check.cpp.o
+[ 20%] Built target turboquant_host
+[ 24%] Building CXX object CMakeFiles/test_contract_gates.dir/tests/cpu/test_contract_gates.cpp.o
+[ 28%] Building CXX object CMakeFiles/test_layout_bridge.dir/tests/cpu/test_layout_bridge.cpp.o
+[ 32%] Linking CXX executable ../../../bin/e8_layout_check
+[ 36%] Linking CXX executable bin/test_layout_bridge
+[ 36%] Built target e8_layout_check
+[ 36%] Built target test_layout_bridge
+[ 40%] Building CXX object CMakeFiles/test_telemetry_dump.dir/tests/cpu/test_telemetry_dump.cpp.o
+[ 44%] Building CXX object CMakeFiles/test_qwen35_decode.dir/tests/cpu/test_qwen35_decode.cpp.o
+[ 48%] Linking CXX executable ../../../bin/e8_decode_cpu_check
+[ 52%] Linking CXX executable bin/test_contract_gates
+[ 52%] Built target e8_decode_cpu_check
+[ 52%] Built target test_contract_gates
+[ 56%] Building CXX object CMakeFiles/test_decode_reduce.dir/tests/cpu/test_decode_reduce.cpp.o
+[ 60%] Building CXX object CMakeFiles/test_e8_splitk.dir/tests/cpu/test_e8_splitk.cpp.o
+[ 64%] Linking CXX executable bin/test_decode_reduce
+[ 68%] Linking CXX executable bin/test_telemetry_dump
+[ 68%] Built target test_decode_reduce
+[ 72%] Built target test_telemetry_dump
+[ 72%] Building CXX object CMakeFiles/test_qwen35_telemetry.dir/tests/cpu/test_qwen35_telemetry.cpp.o
+[ 76%] Building CXX object CMakeFiles/test_golden_decode_oracle.dir/tests/cpu/test_golden_decode_oracle.cpp.o
+[ 80%] Linking CXX executable bin/test_qwen35_decode
+[ 80%] Built target test_qwen35_decode
+[ 84%] Building CXX object CMakeFiles/test_turboquant_production_host.dir/tests/cpu/test_turboquant_production.cpp.o
+[ 88%] Linking CXX executable bin/test_qwen35_telemetry
+[ 88%] Built target test_qwen35_telemetry
+[ 92%] Linking CXX executable bin/test_golden_decode_oracle
+[ 92%] Built target test_golden_decode_oracle
+[ 96%] Linking CXX executable bin/test_e8_splitk
+[ 96%] Built target test_e8_splitk
+[100%] Linking CXX executable bin/test_turboquant_production_host
+[100%] Built target test_turboquant_production_host
+[100%] Built target tq_host_tests
+[  7%] Built target turboquant_host
+[ 12%] Built target tq_e8_dequant
+[ 17%] Built target tq_e8_reader
+[ 23%] Built target tq_decode_npu
+[ 30%] Built target tq_scatter_nz_npu
+[ 33%] Built target tq_scatter_npu
+[ 41%] Built target tq_prefill_npu
+[ 48%] Built target tq_prefill_nz_npu
+[ 51%] Linking CXX executable ../../bin/test_dirty_data_canary_npu
+[ 53%] Linking CXX executable ../../bin/test_fused_decode_e2e_npu
+[ 56%] Linking CXX executable ../../bin/test_golden_scatter_npu
+[ 58%] Linking CXX executable ../../bin/test_golden_decode_npu
+[ 64%] Built target test_dirty_data_canary_npu
+[ 64%] Built target test_golden_scatter_npu
+[ 66%] Built target test_golden_decode_npu
+[ 69%] Built target test_fused_decode_e2e_npu
+[ 74%] Built target test_live_write_npu
+[ 79%] Built target test_nz_ingress_canary_npu
+[ 84%] Built target test_live_write_nz_npu
+[ 87%] Linking CXX executable ../../bin/test_turboquant_production_npu
+[ 89%] Linking CXX executable ../../bin/test_golden_prefill_strip_npu
+[ 92%] Linking CXX executable ../../bin/test_golden_prefill_nz_npu
+[ 94%] Built target test_golden_prefill_strip_npu
+[ 97%] Built target test_turboquant_production_npu
+[100%] Built target test_golden_prefill_nz_npu
+[100%] Built target tq_npu_tests
+[ 20%] Built target turboquant_host
+[ 33%] Built target tq_e8_dequant
+[ 46%] Built target tq_e8_reader
+[ 60%] Built target tq_decode_npu
+[ 73%] Built target tq_scatter_nz_npu
+[ 80%] Linking CXX executable ../../bin/bench_qwen35_decode
+[ 86%] Linking CXX executable ../../bin/bench_turboquant_production_npu
+[ 93%] Built target bench_qwen35_decode
+[100%] Built target bench_turboquant_production_npu
+[100%] Built target tq_npu_benchmarks
