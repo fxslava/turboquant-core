@@ -179,3 +179,19 @@ for the CPU suite.
 
 See [the performance guide](../benchmarks/README.md) for timing commands,
 supported shapes, bandwidth definitions and A/B comparison procedure.
+
+## Page 1024 decode regression
+
+`test_decode_page1024_sim` checks production host tiling and native LM4 decode
+with GQA group 6, four KV heads, context 16 and 32 MIX groups. The
+`sim_decode_page1024_*` CTests cover raw and pre-rotated queries, empty requests,
+unsplit and forced reduction dispatch, and zero queries. Each case poisons
+outputs before two consecutive launches and checks a mean-value reference,
+query rotation, unchanged inputs and GM guards after each launch. The
+`sim_decode_page128_raw` control represents the native page geometry used when
+the engine expands an allocator page of size 1024 into pages of size 128.
+
+`sim_decode_page128_queued` additionally enqueues two launches with the same
+persistent buffers before one stream synchronization. It validates the final
+state; independent per-launch checks belong to the other cases. This queued
+launch stress test does not invoke ACLGraph capture/replay APIs.

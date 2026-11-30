@@ -146,3 +146,26 @@ launch stubs for the unchanged E8/canary device sources.
 
 See [test execution](../tests/README.md) and
 [performance measurement](../benchmarks/README.md) for numerical gates and timing.
+
+## Decode scheduling and page regression
+
+Native decode entry points use `__schedmode__(1)` so every group participating
+in `SyncAll` is dispatched together. The requested grid must still fit the
+available Cube and Vector core capacity. This covers raw query rotation and
+the optional split reduction without changing the launch ABI or adding host
+synchronization.
+
+The `test_decode_page1024_sim` runner uses production host tiling and launch
+functions for packed LM4 KV4_FP8, page size 1024, context 16, and GQA group 6.
+Its default four KV heads and eight splits produce 32 MIX groups. It checks
+nonzero raw query rotation, a pre-rotated control, empty requests, split
+reduction, poisoned outputs on consecutive launches, and guarded buffers.
+The `sim_decode_page128_queued` control queues two raw
+launches with persistent buffers before one stream synchronization and checks
+only their final state. This stresses queued launches without claiming an
+ACLGraph capture/replay test.
+After building the runner, execute its registered cases with:
+
+```bash
+ctest --test-dir build-sim -R '^sim_decode_page(1024|128)_' --output-on-failure
+```

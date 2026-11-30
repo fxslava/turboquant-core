@@ -19,7 +19,7 @@ function(add_turboquant_sim_targets)
   add_custom_target(tq_golden_sim DEPENDS test_golden_prefill_strip_sim
       test_golden_prefill_nz_sim test_golden_scatter_sim test_golden_decode_sim)
   add_custom_target(tq_sim_tests DEPENDS test_live_write_sim test_live_write_nz_sim
-      test_nz_ingress_canary_sim test_fused_decode_e2e_sim test_dirty_data_canary_sim
+      test_nz_ingress_canary_sim test_fused_decode_e2e_sim test_decode_page1024_sim test_dirty_data_canary_sim
       tq_golden_sim test_qwen35_reduce_canary_sim test_qwen35_tail_canary_sim
       bench_qwen35_decode_sim test_turboquant_production_sim)
   add_custom_target(tq_sim_benchmarks DEPENDS bench_qwen35_decode_sim bench_turboquant_production_sim)
@@ -35,6 +35,20 @@ function(add_turboquant_sim_targets)
   tq_register_device_test(sim_live_write_nz test_live_write_nz_sim ARGS --probe LABELS ingress)
   tq_register_device_test(sim_nz_ingress test_nz_ingress_canary_sim LABELS ingress)
   tq_register_device_test(sim_fused_decode test_fused_decode_e2e_sim ARGS --camodel-smoke LABELS decode)
+  tq_register_device_test(sim_decode_page1024_raw test_decode_page1024_sim ARGS 16 4 raw LABELS decode)
+  tq_register_device_test(sim_decode_page1024_rotated test_decode_page1024_sim ARGS 16 4 rotated LABELS decode)
+  tq_register_device_test(sim_decode_page1024_padded test_decode_page1024_sim ARGS 16 4 raw padded LABELS decode)
+  tq_register_device_test(sim_decode_page1024_unsplit test_decode_page1024_sim ARGS 16 4 raw unpadded 1 LABELS decode)
+  tq_register_device_test(sim_decode_page1024_zero test_decode_page1024_sim ARGS 16 4 raw unpadded 8 zero LABELS decode)
+  tq_register_device_test(sim_decode_page1024_reduce test_decode_page1024_sim ARGS 16 4 raw unpadded 8 nonzero 0 LABELS decode)
+  tq_register_device_test(sim_decode_page1024_rotated_reduce test_decode_page1024_sim ARGS 16 4 rotated unpadded 8 nonzero 0 LABELS decode)
+  tq_register_device_test(sim_decode_page128_raw test_decode_page1024_sim ARGS 16 4 raw unpadded 8 nonzero 4096 128 LABELS decode)
+  tq_register_device_test(sim_decode_page128_queued test_decode_page1024_sim ARGS 16 4 raw unpadded 8 nonzero 4096 128 queued LABELS decode)
+  if(TQ_REGISTER_DEVICE_TESTS)
+    set_tests_properties(sim_decode_page1024_raw sim_decode_page1024_rotated
+        sim_decode_page1024_padded sim_decode_page1024_unsplit sim_decode_page1024_zero
+        sim_decode_page1024_reduce sim_decode_page1024_rotated_reduce sim_decode_page128_raw sim_decode_page128_queued PROPERTIES TIMEOUT 900)
+  endif()
   tq_register_device_test(sim_qwen35_decode bench_qwen35_decode_sim ARGS --canary --device 0 LABELS canary)
   tq_register_device_test(sim_qwen35_reduce_s1 test_qwen35_reduce_canary_sim ARGS 1 LABELS canary)
   tq_register_device_test(sim_qwen35_reduce_s2 test_qwen35_reduce_canary_sim ARGS 2 LABELS canary)
