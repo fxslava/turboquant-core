@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-01",
+  "status": "local verification complete with documented limitations",
+  "source_checkpoints": {
+    "core": {
+      "commit": "cf73a291d0ab6beef6a007bc98682869f278f21a",
+      "remote_branch": "origin/codex/e8-splitk-batched-timing"
+    },
+    "plugin": {
+      "commit": "2e79a5fc0a570c1274baa87a449ab01d912fbb39",
+      "remote_branch": "origin/codex/swa-sink"
+    },
+    "checkpoint_test_scope": "Intermediate commits recorded10/15 cases before the second long case completed; this final receipt records the later full matrix."
+  },
+  "runtime_receipt": {
+    "published_path": "../decode_capacity_20261201/FINAL_RUNTIME_RECEIPT.json",
+    "published_lf_sha256": "38717c0d4ce5b5888bfa70591b489d67e2afeffd8273fe052fa952000d0a332d",
+    "local_sealed_path": "../decode_capacity_20261201/RESULTS.json",
+    "local_sealed_crlf_sha256": "d5fd5fe291226c20451dfdb15715731b46017ed6888137bcc13b5241cc66d528",
+    "publication_transformation": "CRLF to LF only; parsed JSON values verified identical"
+  },
+  "camodel": {
+    "registered_cases": 15,
+    "numerical_cases": 14,
+    "independently_validated_single_launches": 13,
+    "queued_launches_with_final_state_validation": 2,
+    "total_candidate_kernel_launches": 15,
+    "prelaunch_rejections": 1,
+    "host_ctests_passed": 11
+  },
+  "unexpected_candidate_timeouts": 0,
+  "expected_oversubscribed_control_timeouts": 2,
+  "post_integration_host_ctests": {
+    "passed": 11,
+    "exit_code": 0,
+    "seconds": 41.75
+  },
+  "plugin_host_gates": {
+    "passed": 21
+  },
+  "device_free_pytest": {
+    "passed": 873,
+    "skipped": 4
+  },
+  "torch_cpu_binding": {
+    "strict_translation_units": 5,
+    "actual_cpp_cpu_tiling_matrix_cases": 24,
+    "meta_fake_dynamo": "pass",
+    "device_launches": 0
+  },
+  "changed_python_ruff": {
+    "check": "pass",
+    "format_check": "pass",
+    "files": 17
+  },
+  "ssot": {
+    "shared_entries": 38,
+    "shared_cpp_files": 37,
+    "reader_layout_aka": 1,
+    "shared_cpp_comment_check": "pass",
+    "byte_equality_and_manifest_hashes": "pass",
+    "committed_git_blob_hashes": {
+      "core_inventory_entries": 40,
+      "plugin_inventory_entries": 44,
+      "status": "pass"
+    },
+    "compiled_product_source_files_equivalent_after_eol_normalization": 39
+  },
+  "compiler_warning_diagnostics": {
+    "candidate_device_build": 0,
+    "post_integration_host_build": 0
+  },
+  "full_repository_format_ci": {
+    "exit_code": 1,
+    "isolated_snapshot": "C:\\tmp\\tq-capacity-publish-x151nhad\\lint-plugin",
+    "log": "C:\\tmp\\tq-capacity-publish-x151nhad\\format-ci.log",
+    "live_source_changed_by_hooks": false,
+    "findings": [
+      "Ruff E501 and formatter findings in unchanged repository files",
+      "codespell, typos, markdownlint and forbidden-import findings",
+      "clang-format differences in two changed host fixtures; generated namespace comments were not copied into verified source",
+      "unavailable Windows /bin/bash, shellcheck and gitleaks hook executables"
+    ]
+  },
+  "physical_npu_execution": false,
+  "physical_aclgraph_capture_replay_verified": false,
+  "aka_execution": false,
+  "aka_diagnostic_count": null,
+  "unique_historical_first_bad_commit_proven": false,
+  "slot_released": true,
+  "numerical_scope": [
+    "Uniform keys and row-constant per-request/per-KV-head dyadic values permit an exact closed-form BF16 reference; this is not a general attention accuracy benchmark.",
+    "S28/page1024/context257 tests one live partial plus27empty, >8 vector-reducer dispatch and empty workspace handling; it does not establish sensitivity to dropped live partials.",
+    "Both KV8/context257 cases are S1 fused local output and do not claim split-reduction coverage.",
+    "Queued two-launch case validates only the final state after one synchronization.",
+    "Exact pending logical group IDs cannot be inferred solely from physical core log filenames.",
+    "The matched original S7 control predates official process quota28; actual model28 with default runtime physical/limit metadata32/64 is recorded separately."
+  ]
+}

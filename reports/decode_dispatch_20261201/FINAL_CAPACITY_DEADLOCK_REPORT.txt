@@ -1,0 +1,254 @@
+28-AIC DECODE BARRIER AUDIT AND INTEGRATION
+Date: 2026-12-01
+Status: all15 registered CAModel cases and11 post-integration host CTests PASS.
+Physical NPU/ACLGraph execution is outside the completed local verification.
+
+Scope
+Native MIX_AIC_1_2 decode, LM4/KV4_FP8, D=256, GQA=6, pages128/1024.
+KV8 cases use prepared cache inputs; native ingestion retains its exactKV4
+guards. The requested Qwen KV4 reshape/scatter/decode graph route is kept.
+No physical NPU, SSH, or analyzer execution. Prior signed/pushed commits
+e438035f (core) and8adcfc476 (plugin) are the starting revisions of this fix.
+Published source checkpoints:core cf73a291d0ab6beef6a007bc98682869f278f21a;
+plugin2e79a5fc0a570c1274baa87a449ab01d912fbb39. Product code is unchanged
+since those checkpoints; final verification results are recorded below.
+
+Historical attribution boundary
+The verified36af1b62a source already contains defaultS8 and maxGrid32 in
+turboquant_config.py, and kDecodeMaxGrid32 in its former monolithic
+csrc/attention/turboquant/torch_bindings.cpp. The unsafe32 assumption is
+therefore not newly attributable to a commit after36af1b62a. Reproducing
+this capacity condition does not invalidate the user's live verification
+of36af1b62a or establish one unique historical first-bad commit. The matched
+runtime controls isolate G>C under the explicitly configured model/quota.
+That baseline also already has the raw-query SyncAll<false>() in its former
+op_kernel/cube/turboquant_query_basis.h, and its decode_launch_split computes
+min(B*KV*S*chunks,maxGrid). No new post-baseline introduction of this global
+barrier or the unsafe32 cap was established by this capacity audit.
+
+Failure mechanism
+SyncAll<false>() requires all participating logical blocks to be resident.
+For G>C, at most C AIC groups can run. Resident groups wait for arrivals
+from queued groups; queued groups require a resident group to retire. Thus:
+ resident SyncAll completion -> queued arrival -> free AIC -> resident exit
+ -> resident SyncAll completion.
+With MIX_AIC_1_2, each complete group additionally needs two AIV resources.
+This applies to the raw-query prologue even when short-context attention
+does not enter the optional split-K reduction barrier.
+
+Primary specification:
+C:/PipeSim/docs/ascendc_api/SIMD-API/basic_api/sync_control/inter_core_sync/SyncAll.md
+Its common constraints prohibit logical numBlocks above the cores actually
+running the operator because multi-round scheduling can hang. Hardware
+MIX synchronization first joins local AIVs, then AICs globally, then releases
+local AIVs. It reserves flags11..14 and requires batchmode for concurrent
+inter-core synchronization operators. The existing __schedmode__(1) is kept;
+batchmode alone does not permit G>C.
+
+Verified SDK9.2.1 MIX1:2 hardware trace
+impl/basic_api/dav_3510/kernel_operator_sync_impl.h:98-105,161,178-190:
+ AIV0: MTE3 set_intra_block(12); scalar wait_intra_block(13).
+ AIV1: MTE3 set_intra_block(12) in its own bank; scalar wait(13).
+ AIC: scalar wait_intra_block(12), then(28=12+16);
+      FIX ffts_cross_core_sync(mode0,flag11,message0xB01);
+      scalar wait_flag_dev(11);
+      scalar set_intra_block(13), then(29=13+16).
+AIC0 stalled at global11 therefore passed its own two local arrival waits.
+AIV0 stalled at13 has posted its arrival and is waiting for the release that
+follows global11. Other groups with missing AIVs can stop at the earlier
+local join. Created physical-role logs alone do not identify which exact
+logical groups remain unscheduled, so no exact pending logical IDs are
+asserted. The G>C wait-for cycle follows regardless of those IDs.
+Retained exact SDK excerpts and detailed trace:
+reports/decode_dispatch_20261201/SDK_SYNCALL_FALSE_TRACE.txt
+SHA2561186c790494e0ef613d0b14c8a663d3f9d92e6c2f5260cbd8dfe00bc81dab494.
+
+Current global barriers
+src/turboquant/decode/native/cube/turboquant_query_basis.h:90
+src/turboquant/decode/native/turboquant_fused_decode.cpp:883,901
+All three are behind native host launch capacity validation.
+An internal Process() return returns to its caller, not from the kernel;
+the caller still reaches the global barrier. Empty task iterations drain
+the intra-block task handshake. All roles read the same context metadata
+when deciding whether the post-attention reduction barrier is required.
+
+Simulator qualification
+Compile target Ascend950PR_9599/dav-3510 is insufficient to select28 cores
+in the bundled CANN9.2.1 simulator. SKU directories share one model library;
+the HAL stub reports9589 and physical attributes32AIC/64AIV. Its packaged
+9599 platform ini also does not describe the requested28-core topology.
+The test wrapper therefore creates an isolated config_stars.json with
+model_top.num_aic=28 and num_aiv=56 and mounts that file read-only.
+The explicit test Session sets official device Cube/Vector quotas28/56
+before stream creation. Device/thread/stream getters then report28/56.
+Production decode_hardware_capacity(), without an injected capacity,
+discovers effectiveC28. No SDK library or property-query shim is replaced.
+Reported simulator timeout exits are watchdog124, not physical error507014.
+
+Scheduling invariant
+Let W=paddedB*KV and C=min(availableAIC,availableAIV/2), accounting for
+physical, device, thread, and stream limits. Unsupported quota APIs alone
+fall back to the remaining known limits; errors/zero capacity fail closed.
+For positiveW:
+ W>=C: S=1, G=C.
+ W<C: S=floor(C/W), G=W*S<=C.
+The static plan deliberately does not depend on device sequence lengths.
+The planner gives B0 a no-launch plan; Torch entrypoints reject zero tasks.
+Production capture inputs use positive paddedB, including allzero lengths.
+Native S>64 is rejected, not silently truncated.
+Explicit diagnostic splits use G=min(C,W*S) with the same dispatch planner.
+The native launch wrapper rejects an already prepared G>C descriptor;
+it never silently changes that descriptor's split/grid interpretation.
+
+28-core main matrix plan (both pages)
+ B1 KV4: W4  S7 G28
+ B1 KV8: W8  S3 G24
+ B4 KV4: W16 S1 G16
+ B4 KV8: W32 S1 G28
+These are scheduled groups, not a claim that empty short-context splits
+perform useful attention arithmetic. Fused short contexts may use split0
+and let the other splits execute their required drains.
+
+Persistent assignment
+For T=W*S*headChunks, group i owns:
+ begin=i*floor(T/G)+min(i,T%G)
+ count=floor(T/G)+(i<T%G).
+The uniform outer loop runs ceil(T/G) iterations, filling unused iterations
+with task drains. For T32/G28, four groups own2 tasks and24 own1. This
+fixes the ceil-contiguous partition that assigned32 tasks to only16 groups.
+Balanced dispatch is opt-in; legacy/E8 layouts retain their previous policy.
+
+Exact shared buffer contracts (Q=query heads,D256)
+ tiling uint32 words = B*S*16 + G*8
+ workspace float elements = B*Q*S*(D+16)
+ rotated query float elements = B*Q*D
+Descriptor, launch, reduction, allocation and Python slices consume one plan.
+Allocation bounds take the maximum over every padded graph bucket because
+B*S(B) is not monotonic. Per-bucket S/grid/slices remain static on replay.
+
+Device resource adjustments
+KV8 requires4KiB scale slots. Slots0/1 are widened; slot2 reuses the query
+scratch after StageQuery retires its vector users. Explicit pipe events
+protect subsequent refills. Asserted total UB196480<=196608 leaves128B.
+S>8 uses the existing vector partial reducer; optimized GEMM remains<=8.
+There are no new scalar per-element tensor-math loops or source comments.
+
+CPU and integration gates already completed
+ Core host CTests:11/11, strict C++17 Wall/Wextra/Werror.
+ Planner coverage:320 shapes plus edge/overflow/dispatch/dummy cases.
+ Plugin host gates:21 passed.
+ Actual Torch2.10 CPU binding gate:5 strict translation units, quota helper,
+ 24 actual C++ tiling matrix cases, Meta/Fake/Dynamo; zero device launches.
+ Final device-free Python suite:873 passed,4 skipped.
+ Python Ruff:16 changed files pass check and format-check.
+ SSOT:38 entries=37 sharedC++ files plus reader_layout.aka; hashes, byte
+ equality and comment-free checks pass. Both inventories are identical.
+ Strict Ascend candidate device build:exit0, zero warnings/errors.
+ Candidate loaded library SHA256:
+ 011ea7b40ad14b96804266c6ec93423fb1583c14bd5cb90950ae346cb7a53f3b
+ Extracted device ELF SHA256:
+ bb3759becd380cf8620f1068cd12575ceaa08a4a8dc68a13d354462d1d632e18
+ All8 extracted AIC/AIV entry metadata records carry ScheduleMode1.
+ Frozen CRLF to canonical LF source equivalence is retained in
+ reports/decode_capacity_20261201/EOL_NORMALIZATION.json; only line endings
+ differ in those shared sources, and the canonical files are byte-mirrored.
+ Full frozen-to-current product comparison:
+ reports/decode_capacity_20261201/COMPILED_SOURCE_EQUIVALENCE.json records
+ all39 product C++ files equal after CRLF-to-LF normalization.
+
+Capture boundary
+Capacity is queried during metadata setup; graph bucket plans and tensor
+storage remain stable. decode_tiling registration is preserved. No new
+device item(), host tensor copy, explicit stream/device synchronization,
+enforce-eager or no-async-scheduling workaround was introduced into the
+product decode path. The verification harness synchronizes to read results.
+Resource quotas must remain stable for the graph lifetime: native host
+validation runs at launch/capture and is not re-entered by graph replay.
+CPU graph contracts and SDK getter documentation do not establish physical
+ACLGraph capture/replay success. That remains an on-device validation item.
+
+CAModel results
+Official-quota28/model28 oversized controls completed:
+ B1/KV4/page1024 original normal-scheduling library, S8/G32:watchdog124.
+  Instruction records unchanged45/90/135s;56/84 roles executed.
+ B4/KV4/page1024 retained batchmode1 library:watchdog124, no validation.
+  Also56/84 executing roles;45/90/135s instruction snapshots unchanged.
+  Neither negative is described as having all84roles admitted.
+  B1 CCU: AIC0 repeatedly WAIT_FLAG_DEVI, PC0x10d2ca08, flag11;
+  AIV0 repeatedly WAIT_INTRA_BLOCKI, PC0x10e03908, buffer13.
+  B4 batchmode1 AIV0 likewise waits on buffer13. These are SyncAll's
+  reserved flag namespace, independent of attention task-join flag10.
+Earlier scheduling-only matched control, already completed before the
+official-quota fixture:the same original normal-mode library and same
+actual28-core model complete with S7/G28, two exact guarded raw launches,
+333060ms and84/84executing roles. That control retained the SDK HAL's
+default32/64 resource reports. It is supplementary to the final official
+quota28 tests and isolates the grid correction without a kernel-binary
+change. Its exact retained library/command/stdout are included by B.
+Fixed candidate rejects grid29 with effectiveC28 before device launch:PASS.
+ALL EIGHT REQUIRED MAIN ROWS PASS, exit0, no unexpected timeout:
+ B  KV  PAGE   S  GRID  MODEL_MS  EXACT_REFERENCE_AND_GUARDS
+ 1   4   128   7   28    170834  PASS
+ 1   4  1024   7   28    161220  PASS
+ 1   8   128   3   24    219642  PASS
+ 1   8  1024   3   24    203802  PASS
+ 4   4   128   1   16    286851  PASS
+ 4   4  1024   1   16    270043  PASS
+ 4   8   128   1   28    520219  PASS
+ 4   8  1024   1   28    523529  PASS
+Each row:context16,GQA6,raw-query LM4, independently poisoned buffers,
+one exact BF16/rotation/unchanged-input/GM-guard validated launch.
+B4/KV8 executes all32 tasks on28 persistent groups with uniform task drains;
+its7-vector prologue covers all192 query-head vectors. Active role counts
+are3*grid (84,72,48 as appropriate), with84physical model role logs created.
+The loaded candidate library was checked in
+/proc/maps and hashed (prefix011ea7b), not inferred from a search path alone.
+Additional registered cases:ALL PASS, exit0
+ kv8-long-page1024:model_ms=1.70697e+06;PASS
+ kv8-long-page128:model_ms=1.67795e+06;PASS
+ gemm-reduce:model_ms=372323;PASS
+ vector-reduce:model_ms=658077;PASS
+ dummy:model_ms=172328;PASS
+ queued:model_ms=462998;PASS
+ reject:model_ms=87.3357;PASS
+
+The two context257 KV8 cases use LM4's normal three-slot pipeline and
+exercise slot2 queryWork aliasing, tail rows, cross-page traversal and
+subsequent-task reuse on four groups. Their S1 output does not exercise
+split reduction. ForcedS7 exercises the GEMM reducer and its updated UB
+overlay; S28 exercises the existing vector reducer above8splits.
+The S28 case has one live partial plus27empty partials. Constant-row V does
+not establish sensitivity to dropped live partials or general accuracy.
+Dummy allzero query/context retains28groups and validateszero outputs.
+Queued two-launch stress submits both calls before one final synchronization
+and validates only the final state. It is not ACLGraph capture/replay.
+
+Final post-integration host verification:11/11CTests,exit0,41.75seconds;
+zero compiler warning diagnostics. Fresh pinned-image CPU build and goldens.
+All15registeredcases have zero unexpected timeouts or deadlocks. They
+comprise14numericalcases and one prelaunch rejection, with15actual candidate
+kernel launches (13single checks plus2queued launches/final-state check).
+The two intentionally oversubscribed control timeouts are separate.
+No owned runtime container remains; simulator slot01 is free/ownerNone.
+
+Publication and verification boundaries
+The full repository format.sh ci check was run in an isolated snapshot and
+returned1:repository lint findings, host-fixture formatting differences and
+unavailable Windows hook executables remain. No automatic hook edits were
+copied into the verified source. All17changed Python files pass Ruff check
+and format-check. Committed Git blobs match all40core and44plugin inventory
+entries, including the38shared entries; fresh-checkout line endings are sound.
+This is not a claim of green full-repository CI or physical NPU validation.
+
+Final artifacts
+ reports/decode_capacity_20261201/FINAL_RUNTIME_RECEIPT.json
+ reports/decode_capacity_20261201/final-host-ctest.log
+ reports/decode_dispatch_20261201/INTEGRATION_GATES.json
+The local sealed RESULTS.json and the LF publication contain identical JSON
+values. Their distinct byte hashes are recorded in INTEGRATION_GATES.json.
+Referenced raw SDK headers, detailed traces, binary images and supplementary
+metadata are retained locally and excluded from publication.
+
+Tracked reproduction recipe:docs/BUILD.md, section "Decode capacity on the
+28-core simulator"; scripts/wsl_docker.sh --model-cores28 and
+scripts/camodel_config.py; tests/npu/test_decode_capacity.cpp.
