@@ -169,3 +169,46 @@ After building the runner, execute its registered cases with:
 ```bash
 ctest --test-dir build-sim -R '^sim_decode_page(1024|128)_' --output-on-failure
 ```
+
+## Decode capacity on the 28-core simulator
+
+The capacity matrix uses the pinned CANN 9.2.1 image and compiles for
+`Ascend950PR_9599` / `dav-3510`. Run it through the wrapper's explicit model
+topology option; selecting the SoC name alone does not configure 28 cores.
+Choose an isolated build directory and serialize device builds and CAModel
+runs with other users of that simulator slot.
+
+```bash
+export TQ_BUILD_ROOT="$HOME/.cache/turboquant/cann921-capacity28"
+bash scripts/wsl_docker.sh --model-cores 28 cmake \
+  -S /workspace/turboquant-core -B /workspace/build/build-sim \
+  -DRUN_MODE=sim -DSOC_VERSION=Ascend950PR_9599 \
+  -DTQ_BUILD_KERNELS=ON -DTQ_BUILD_E8_KERNELS=OFF \
+  -DTQ_REGISTER_DEVICE_TESTS=ON
+bash scripts/wsl_docker.sh --model-cores 28 cmake --build \
+  /workspace/build/build-sim --target test_decode_capacity_sim -j1
+bash scripts/wsl_docker.sh --model-cores 28 ctest \
+  --test-dir /workspace/build/build-sim -R '^sim_decode_capacity_' \
+  --output-on-failure -j1
+```
+
+The wrapper generates a private `config_stars.json`, changing only the AIC
+and AIV counts to 28 and 56, and mounts that file read-only over the model's
+configuration. It preserves all SDK libraries. The runner checks the mounted
+topology, sets the official process resource quotas before stream creation,
+and obtains its planning capacity from the production hardware-capacity
+query. Each `START` line reports the effective capacity, model topology, and
+zero manual launch-budget override. Model initialization must additionally
+report `Setting AIC_WRAP per chip to: 28`; this confirms the simulated topology.
+
+This image's driver stub reports physical maxima of 32 AIC and 64 AIV and
+identifies itself as `Ascend950PR_9589`. Those labels remain visible in the
+receipt. The official resource-limit getters return the test quotas of
+28/56; neither the labels nor a host constant establish the model topology.
+
+The fifteen cases cover both native page sizes, batches 1/4, local KV heads
+4/8 with GQA 6, sub-tile and long contexts, balanced persistent tasks, GEMM
+and vector split reduction, empty graph inputs, queued launches, and rejected
+oversized grids. The numerical oracle distinguishes each request and KV
+head and checks unchanged inputs and buffer guards. Queued launches check
+the final state after one synchronization and do not claim ACLGraph capture.

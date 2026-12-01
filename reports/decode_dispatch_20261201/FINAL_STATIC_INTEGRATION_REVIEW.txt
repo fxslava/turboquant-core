@@ -1,0 +1,135 @@
+FINAL STATIC INTEGRATION REVIEW
+Date:2026-12-01. Read-only review by Subagent A. No source edits, analyzer,
+model or driver execution; existing final host gate was not repeated here.
+Line references identify the current canonical source snapshot hashed below.
+
+RESULT
+No concrete wrapper admission omission or buffer inconsistency was found in
+the supported positive-padded-B ordinary LM4/KV4-or-KV8 path. This static
+review is separate from B's serialized actual-model matrix evidence.
+
+1. EFFECTIVE MIX CAPACITY AND SNAPSHOT
+core src/turboquant/common/turboquant_capacity.h:
+ :16-23 only ACL_ERROR_RT_FEATURE_NOT_SUPPORT207000 permits quota fallback;
+   other failures and success-withzero are rejected.
+ :26-44 physical AIC/AIV attributes are validated and cached perdevice.
+ :47-72 fresh process,thread,current-stream limits are folded into those
+   physical counts. Both stream getters are unconditional(:66,:69),including
+   nullptr/defaultstream. Final C=min(AICavailable,floor(AIVavailable/2)):71.
+Thus each admitted group has one AIC and two AIV resources; positive quota
+limits can only reduce the physical bound. The normal worker current-device
+assumption applies to the current-thread quota getter.
+
+plugin csrc/attention/turboquant/bindings/torch_decode.cpp:
+ :95-108 scalar capacity operator takes the Torch current stream for its
+   requested device and caches the effective snapshot perdevice.
+ :58-70 explicit CPU metadata requires a supplied positive capacity; NPU
+   metadata uses the same cached snapshot and rejects a different supplied C.
+The snapshot is used for static graph planning. Fresh native admission below
+checks a dispatch against currently available resources without changing its
+already-uploaded descriptor plan.
+
+2. ALL PUBLISHED NATIVE SYNCALL DISPATCH FAMILIES ARE GUARDED
+core decode/native/turboquant_fused_decode.cpp:
+ :986-999 ValidateDecodeCapacity gets the current device and fresh shared
+   effective capacity, and rejects grid>C or an explicit budget>runtimeC.
+ :1015 pre-rotated native implementation checks before launching.
+ :1060 raw-query native implementation checks before launching.
+ :1104-1120 raw-query C launcher funnels through that implementation;
+   optional requestedbudget is checked additionally at1109.
+ :1122-1136 pre-rotated C launcher does the same; optionalbudget check1127.
+Both native and Lloyd-Max unpack variants go through these implementations.
+A zero/default budget does not bypass the implementation's mandatory guard.
+ :919,:931 both entry-definition macro families carry __schedmode__(1),
+   covering allfour BF16 native/Lloyd-Max pre-rotated/raw-query instances.
+Raw prologue SyncAll and conditional reduction SyncAll are covered by these
+admission paths. Arbitrary external direct launching of a private global kernel
+symbol outside the published guarded launch API is not claimed to be checked.
+
+3. FORMAL GRID ADMISSION PROOF
+Define B>0 as the padded static launch extent,K asKVheads,C>0 as effective
+complete MIX-group capacity,and W=B*K.
+Automatic policy in common/turboquant_tiling.h:213-221:
+  W>=C: S=1, G=min(C,W)=C.
+  0<W<C: S=floor(C/W)>=1, G=W*S.
+Since floor(C/W)<=C/W, G=W*floor(C/W)<=C. Thus both branches satisfy1<=G<=C.
+The supported native split limit64 is checked; unsupported requirements are
+refused rather than silently clamped.
+Explicit diagnostics preserve S and setG=min(C,W*S),also guaranteeingG<=C.
+G excludes headchunks; chunks multiply persistent tasks instead of oversizing
+physical grid. Native valid_launch separately checks task/prologue coverage
+and uint32 address/loop bounds.
+
+Example C28,K4,Q24:
+ B1:W4,S7,G28; B2:W8,S3,G24; B3:W12,S2,G24.
+ B7:W28,S1,G28; B8:W32,S1,G28.
+For B8,balanced distribution gives four groups2 tasks and24 groups1 task;
+all28 groups are utilized instead of only16 groups under ceil-sized bases.
+
+4. DESCRIPTOR / LOOP / BUFFER CONSISTENCY
+common/turboquant_tiling.h:
+ :63 balanced-dispatch descriptorbit2.
+ :73-83 balanced_range returns contiguous floor/remainder ranges; their
+   quotas sum totasks and differ by atmost1.
+ :163 legacyrequest balanced mode defaultsfalse; :195 capacityplans opt in.
+common/turboquant_tiling.cpp:
+ :93 sets the opt-in flag on EVERY descriptor,even zero-length/empty splits.
+ :109,:129 ORlive/tail bits without erasing the modebit.
+ :138-139 uses balanced dispatchbase only for opt-in requests.
+Generic legacy/E8 builder behavior is preserved otherwise.
+NativeTU:
+ :131 reads the grid-uniform flag from descriptor0;
+ :172-199 current Process consumes its balancedquota with a uniform maximum
+   outer iteration count; unused balanced iterations perform the existing
+   empty task drain. Query rotation occurs before Process(:166-170).
+No core exits the kernel before its required global synchronization because
+its local task range happens to be empty. The separately peer-reviewed unified
+single-callsite Process proposal has identical local iteration semantics; this
+review's source hash identifies which canonical version was inspected.
+
+plugin bindings/torch_decode.cpp:
+ :222-230 decode launch derives grid/tasks/reduce/prologue from the same
+   explicit-capacity planner with cached C and supplied S.
+ :380-383 tiling producer obtains the same plan and assigns request=plan.request,
+   retaining the balanced flag and exact producer dispatch geometry.
+ :398-402 builds/uploads that descriptor image before model invocation in the
+   existing metadata path.
+ :242-250 validates descriptor/dispatch allocation;
+ :257-265 validates workspace and :267-273 rotated query allocation.
+For D256,exact sizes agree across the shared planner and binding:
+ tiling words=16*B*S+8*G;
+ workspace floats=B*Q*S*(256+16)=272*B*Q*S;
+ query rotation floats=256*B*Q.
+Checked planner products avoid uint32 device-offset and SIZE_MAX overflow.
+Python builder publishes S for the same padded B,and backend passes that
+explicit S to decode; maximum persistent storage covers all capture widths,
+not only the largest width's possibly smaller split count.
+
+5. DUMMY / EMPTY / CAPTURE SCOPE
+Positive padded B with allzero sequence lengths retains the same S/G and
+modeflag; empty descriptors therefore still select balanced mode consistently.
+Padded writer slots are-1. Global query/prologue participation is not selected
+by live sequence length.
+True B0 is a valid no-launch result of the pure planner,but the Torch builder
+and decode operators currently reject zero tasks(:223,:382). Production uses
+positive padded B,including dummy batches whose lengths are allzero. Do not
+claim the Torch empty-tensor path is a successful no-op.
+
+Native wrapper checks run on ordinary host dispatch and capture construction;
+ACLGraph replay does not re-enter that host wrapper. Fixed graph capacity and
+quota configuration must therefore remain consistent for the graph lifetime,
+unless replay itself adds separate validation. The quota-getter documentation
+review found no stated capture ban or stream-sync behavior,but that is not
+physical replay proof. Existing source introduces no explicit stream/device
+synchronization or device Tensor scalar read in this helper.
+
+6. BYTE PARITY AT REVIEW TIME
+The six shared files listed below matched byte-for-byte between core and
+plugin. Hashes provide the exact snapshot for line references:
+45a4c5333e634340b8e8b8d802993fc6a28ff0d2b353057ba0d3cbea4f3283cf  common/turboquant_capacity.h
+e52b01930290b24bdd8f68d1aada5fc27be5c8c9b20cd2468695b18d5b27a573  common/turboquant_tiling.h
+7b9562c32aeeb9edef9c8eabda58cd03408e699b3b152852ac03f218e144d68d  common/turboquant_tiling.cpp
+291aca643faf2d3d589cd6d7a4e3cd65ae10687a6631fcedab2942560f2c761b  common/turboquant_fused_decode_opt.hpp
+d4b4b36c18b5b23f08cd9a0f325b0a9cd132880a8ce54dc18d647458dd614a44  decode/native/turboquant_fused_decode.cpp
+87d59629d535468de57a0fde307132fa979ef9aa82eae047e393f81e727efbc3  decode/native/vector/turboquant_vector_service.h
+b20cfdea47af00c4c418c3cc78fae8bf1bd9ec9561e430cb2cc9bdd8dd70fdee  plugin bindings/torch_decode.cpp

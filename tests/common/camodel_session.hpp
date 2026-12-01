@@ -45,10 +45,16 @@ inline void check(aclError result, const char* call)
 
 struct Session {
     aclrtStream stream = nullptr;
-    Session()
+    explicit Session(std::uint32_t aic_limit = 0)
     {
         check(aclInit(nullptr), "aclInit");
         check(aclrtSetDevice(0), "aclrtSetDevice");
+        if (aic_limit != 0) {
+            if (aic_limit > UINT32_MAX / 2) throw std::invalid_argument("core quota overflows vector count");
+            check(aclrtSetDeviceResLimit(0, ACL_RT_DEV_RES_CUBE_CORE, aic_limit), "set Cube quota");
+            check(aclrtSetDeviceResLimit(0, ACL_RT_DEV_RES_VECTOR_CORE, 2 * aic_limit), "set Vector quota");
+            std::printf("SESSION_QUOTA cube=%u vector=%u\n", aic_limit, 2 * aic_limit);
+        }
         check(aclrtCreateStream(&stream), "aclrtCreateStream");
     }
     ~Session()

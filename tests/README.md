@@ -195,3 +195,19 @@ the engine expands an allocator page of size 1024 into pages of size 128.
 persistent buffers before one stream synchronization. It validates the final
 state; independent per-launch checks belong to the other cases. This queued
 launch stress test does not invoke ACLGraph capture/replay APIs.
+
+## Capacity-aware decode regression
+
+`test_decode_capacity_sim` uses the real CAModel topology and official runtime
+resource limits to plan packed LM4 decode. The `sim_decode_capacity_*` tests
+cover batches 1/4, local KV heads 4/8, native pages 128/1024, long contexts,
+both reducers, balanced task tails, dummy inputs, queued launches and rejected
+oversized grids. GQA is 6. Every numerical case checks a request- and
+head-distinct exact BF16 reference, unchanged inputs and GM guards.
+
+Run these cases with the tracked wrapper's `--model-cores 28` option, which
+also supplies the test-only quota configuration. See the exact configure,
+build and serial CTest commands and SDK label caveats in the
+[capacity build guide](../docs/BUILD.md#decode-capacity-on-the-28-core-simulator).
+The older page regression above uses a fixed 32-group launch and requires a
+model with at least that many available MIX groups.

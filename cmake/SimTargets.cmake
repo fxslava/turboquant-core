@@ -19,7 +19,7 @@ function(add_turboquant_sim_targets)
   add_custom_target(tq_golden_sim DEPENDS test_golden_prefill_strip_sim
       test_golden_prefill_nz_sim test_golden_scatter_sim test_golden_decode_sim)
   add_custom_target(tq_sim_tests DEPENDS test_live_write_sim test_live_write_nz_sim
-      test_nz_ingress_canary_sim test_fused_decode_e2e_sim test_decode_page1024_sim test_dirty_data_canary_sim
+      test_nz_ingress_canary_sim test_fused_decode_e2e_sim test_decode_page1024_sim test_decode_capacity_sim test_dirty_data_canary_sim
       tq_golden_sim test_qwen35_reduce_canary_sim test_qwen35_tail_canary_sim
       bench_qwen35_decode_sim test_turboquant_production_sim)
   add_custom_target(tq_sim_benchmarks DEPENDS bench_qwen35_decode_sim bench_turboquant_production_sim)
@@ -48,6 +48,31 @@ function(add_turboquant_sim_targets)
     set_tests_properties(sim_decode_page1024_raw sim_decode_page1024_rotated
         sim_decode_page1024_padded sim_decode_page1024_unsplit sim_decode_page1024_zero
         sim_decode_page1024_reduce sim_decode_page1024_rotated_reduce sim_decode_page128_raw sim_decode_page128_queued PROPERTIES TIMEOUT 900)
+  endif()
+  set(capacity_tests)
+  foreach(batch IN ITEMS 1 4)
+    foreach(kv IN ITEMS 4 8)
+      foreach(page IN ITEMS 128 1024)
+        set(case sim_decode_capacity_b${batch}_kv${kv}_page${page})
+        tq_register_device_test(${case} test_decode_capacity_sim ARGS ${batch} ${kv} ${page} 16 raw LABELS decode)
+        list(APPEND capacity_tests ${case})
+      endforeach()
+    endforeach()
+  endforeach()
+  foreach(page IN ITEMS 128 1024)
+    set(case sim_decode_capacity_kv8_long_page${page})
+    tq_register_device_test(${case} test_decode_capacity_sim ARGS 4 8 ${page} 257 rotated LABELS decode)
+    list(APPEND capacity_tests ${case})
+  endforeach()
+  tq_register_device_test(sim_decode_capacity_gemm_reduce test_decode_capacity_sim ARGS 1 4 1024 16 raw 0 LABELS decode)
+  tq_register_device_test(sim_decode_capacity_vector_reduce test_decode_capacity_sim ARGS 1 1 1024 257 raw 0 LABELS decode)
+  tq_register_device_test(sim_decode_capacity_dummy test_decode_capacity_sim ARGS 4 8 128 16 raw 4096 0 1 per_launch dummy LABELS decode)
+  tq_register_device_test(sim_decode_capacity_queued test_decode_capacity_sim ARGS 1 4 128 16 raw 4096 0 2 queued LABELS decode)
+  tq_register_device_test(sim_decode_capacity_reject test_decode_capacity_sim ARGS 1 4 128 16 raw 4096 0 1 per_launch live 28 reject LABELS decode)
+  list(APPEND capacity_tests sim_decode_capacity_gemm_reduce sim_decode_capacity_vector_reduce sim_decode_capacity_dummy
+      sim_decode_capacity_queued sim_decode_capacity_reject)
+  if(TQ_REGISTER_DEVICE_TESTS)
+    set_tests_properties(${capacity_tests} PROPERTIES TIMEOUT 3600)
   endif()
   tq_register_device_test(sim_qwen35_decode bench_qwen35_decode_sim ARGS --canary --device 0 LABELS canary)
   tq_register_device_test(sim_qwen35_reduce_s1 test_qwen35_reduce_canary_sim ARGS 1 LABELS canary)

@@ -183,8 +183,152 @@ inline void check_descriptors(const Geometry& g)
     require(total == g.tokens * ((g.context + 63) / 64));
 }
 
+inline void check_capacity_case(unsigned capacity, unsigned tokens, unsigned kv_heads,
+                                unsigned group_heads, unsigned block_size)
+{
+    fdt::DecodeTilingRequest input;
+    input.tokens = tokens;
+    input.num_kv_heads = kv_heads;
+    input.num_heads = kv_heads * group_heads;
+    input.heads_per_task = group_heads < 16 ? group_heads : 16;
+    input.block_size = block_size;
+    input.max_blocks = 128;
+    input.splits = 8;
+    const auto plan = fdt::decode_capacity_plan(input, capacity);
+    require(plan.valid && plan.request.balanced_dispatch);
+    if (!tokens) {
+        require(plan.launch.grid == 0 && plan.request.grid == 0);
+        require(plan.tiling_words == 0 && plan.workspace_floats == 0 && plan.query_rot_floats == 0);
+        return;
+    }
+    const unsigned workers = tokens * kv_heads;
+    const unsigned expected_splits = workers >= capacity ? 1 : capacity / workers;
+    const unsigned expected_grid = workers >= capacity ? capacity : workers * expected_splits;
+    require(plan.request.splits == expected_splits && plan.launch.grid == expected_grid);
+    require(plan.request.grid == expected_grid && expected_grid <= capacity);
+    require(plan.request.tasks_per_block == plan.launch.tasks_per_block);
+    require(plan.request.reduce_tasks_per_block == plan.launch.reduce_tasks_per_block);
+    require(plan.tiling_words == std::size_t(tokens) * expected_splits * 16 + expected_grid * 8);
+    require(plan.workspace_floats == std::size_t(tokens) * input.num_heads * expected_splits * 272);
+    require(plan.query_rot_floats == std::size_t(tokens) * input.num_heads * 256);
+
+    std::vector<std::int32_t> lengths(tokens);
+    for (unsigned token = 0; token < tokens; ++token)
+        lengths[token] = token % 3 == 0 ? 16 : token % 3 == 1 ? 0 : 8193;
+    constexpr std::uint32_t guard = 0xC0FFEEu;
+    std::vector<std::uint32_t> image(plan.tiling_words + 16, guard);
+    require(fdt::build_decode_tiling(plan.request, lengths.data(), nullptr, image.data()) ==
+            fdt::DecodeTilingStatus::kOk);
+    for (std::size_t i = plan.tiling_words; i < image.size(); ++i) require(image[i] == guard);
+
+    const unsigned chunks = (group_heads + input.heads_per_task - 1) / input.heads_per_task;
+    const unsigned tasks = workers * expected_splits * chunks;
+    require(plan.launch.tasks == tasks && plan.launch.chunks_per_group == chunks);
+    std::vector<unsigned> visits(tasks, 0), prologue(tokens * input.num_heads, 0);
+    const auto* dispatch = reinterpret_cast<const fdt::TurboQuantDecodeDispatch*>(
+        image.data() + fdt::decode_dispatch_word_base(tokens, expected_splits));
+    for (unsigned block = 0; block < expected_grid; ++block) {
+        const unsigned cursor_id =
+            (((dispatch[block].token * kv_heads + dispatch[block].kv_head) * expected_splits +
+               dispatch[block].split) * chunks + dispatch[block].chunk);
+        const unsigned begin = block * (tasks / expected_grid) +
+            (block < tasks % expected_grid ? block : tasks % expected_grid);
+        const unsigned count = tasks / expected_grid + (block < tasks % expected_grid ? 1u : 0u);
+        require(cursor_id == begin);
+        if (tasks >= expected_grid) require(count > 0);
+        require(count <= plan.launch.tasks_per_block);
+        const auto range = fdt::decode_balanced_range(tasks, expected_grid, block);
+        require(range.begin == begin && range.count == count);
+        for (unsigned id = cursor_id; id < cursor_id + count; ++id) ++visits[id];
+        for (unsigned offset = 0; offset < plan.launch.prologue_vectors_per_block; ++offset) {
+            const unsigned id = block * plan.launch.prologue_vectors_per_block + offset;
+            if (id < prologue.size()) ++prologue[id];
+        }
+    }
+    for (const auto count : visits) require(count == 1);
+    for (const auto count : prologue) require(count == 1);
+    for (unsigned token = 0; token < tokens; ++token) {
+        unsigned tiles = 0;
+        for (unsigned split = 0; split < expected_splits; ++split) {
+            const auto* descriptor = reinterpret_cast<const fdt::TurboQuantDecodeTilingData*>(
+                image.data() + (token * expected_splits + split) * fdt::kDecodeTilingWords);
+            require(descriptor->split_k == expected_splits);
+            require((descriptor->flags & fdt::kDecodeBalancedDispatch) != 0);
+            tiles += descriptor->num_tiles;
+        }
+        require(tiles == (static_cast<unsigned>(lengths[token]) + 63) / 64);
+    }
+}
+
+inline void check_capacity_plans()
+{
+    for (const unsigned capacity : {28u, 32u, 36u, 64u})
+        for (const unsigned block : {128u, 1024u})
+            for (const unsigned kv : {1u, 2u, 4u, 8u})
+                for (const unsigned batch : {0u, 1u, 2u, 3u, 7u, 8u, 16u, 32u, 64u, 128u})
+                    check_capacity_case(capacity, batch, kv, 6, block);
+    check_capacity_case(28, 1, 4, 17, 1024);
+    check_capacity_case(32, 3, 4, 17, 128);
+    fdt::DecodeTilingRequest r;
+    r.num_heads = 24;
+    r.num_kv_heads = 4;
+    r.heads_per_task = 6;
+    auto plan = fdt::decode_capacity_plan(r, 28);
+    require(plan.valid && plan.request.splits == 7 && plan.launch.grid == 28);
+    std::int32_t zero_length = 0;
+    std::vector<std::uint32_t> dummy_image(plan.tiling_words, UINT32_MAX);
+    require(fdt::build_decode_tiling(plan.request, &zero_length, nullptr, dummy_image.data()) ==
+            fdt::DecodeTilingStatus::kOk);
+    for (unsigned split = 0; split < plan.request.splits; ++split)
+        require(dummy_image[split * fdt::kDecodeTilingWords + fdt::kTilingWordNumTiles] == 0 &&
+                dummy_image[split * fdt::kDecodeTilingWords + fdt::kTilingWordFlags] ==
+                    fdt::kDecodeBalancedDispatch);
+    r.num_heads = 68;
+    r.heads_per_task = 16;
+    r.splits = 3;
+    plan = fdt::decode_explicit_capacity_plan(r, 28);
+    require(plan.valid && plan.request.splits == 3 && plan.launch.grid == 12 &&
+            plan.launch.tasks == 24 && plan.launch.tasks_per_block == 2);
+    r.splits = 0;
+    require(!fdt::decode_explicit_capacity_plan(r, 28).valid);
+    r.num_heads = 24;
+    r.heads_per_task = 6;
+    r.tokens = 8;
+    plan = fdt::decode_capacity_plan(r, 28);
+    require(plan.valid && plan.request.splits == 1 && plan.launch.grid == 28 &&
+            plan.launch.tasks_per_block == 2);
+    require(!fdt::decode_capacity_plan(r, 0).valid);
+    r.tokens = UINT32_MAX;
+    require(!fdt::decode_capacity_plan(r, 28).valid);
+    r.tokens = 1;
+    r.num_kv_heads = 0;
+    require(!fdt::decode_capacity_plan(r, 28).valid);
+    r.num_kv_heads = 4;
+    r.block_size = 192;
+    require(!fdt::decode_capacity_plan(r, 28).valid);
+    r.block_size = 128;
+    require(!fdt::decode_capacity_plan(r, UINT32_MAX).valid);
+    r.head_dim = 0xFFFFFFF0u;
+    require(!fdt::decode_capacity_plan(r, 28).valid);
+    r.head_dim = 256;
+    r.num_heads = 6;
+    r.num_kv_heads = 1;
+    require(fdt::decode_capacity_plan(r, fdt::kDecodeMaxSplits).valid);
+    require(!fdt::decode_capacity_plan(r, fdt::kDecodeMaxSplits + 1).valid);
+    r.splits = fdt::kDecodeMaxSplits + 1;
+    require(!fdt::decode_explicit_capacity_plan(r, 28).valid);
+    r.splits = 1;
+    r.num_heads = 1;
+    r.tokens = UINT32_MAX / fdt::kDecodeTilingWords + 1;
+    require(!fdt::decode_capacity_plan(r, 28).valid);
+    const auto last_range = fdt::decode_balanced_range(UINT32_MAX, 28, 27);
+    require(last_range.count > 0 && last_range.begin == UINT32_MAX - last_range.count);
+    require(fdt::decode_balanced_range(32, 0, 0).count == 0);
+}
+
 inline void run()
 {
+    check_capacity_plans();
     // The five bounded rungs' own geometries, plus ragged contexts, 4 KV heads, chunked GQA
     // groups, non-power-of-two split counts and the fused/split crossover.
     const Geometry cases[] = {

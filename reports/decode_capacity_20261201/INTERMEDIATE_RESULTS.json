@@ -1,0 +1,999 @@
+{
+  "status": "intermediate; simulation matrix still running",
+  "date": "2026-12-01",
+  "required_numerical_cases_passed": 8,
+  "registered_cases_passed": 10,
+  "registered_cases_total": 15,
+  "physical_npu_executed": false,
+  "physical_aclgraph_verified": false,
+  "remaining_verification": [
+    "long KV8 page128",
+    "GEMM reduction",
+    "vector S28 reduction",
+    "dummy inputs",
+    "queued launches",
+    "final host CTest repeat and simulator slot release"
+  ],
+  "positive_completed": {
+    "b1-kv4-page1024": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/positive/b1-kv4-page1024",
+      "runner_exit": 0,
+      "status": "pass",
+      "start": [
+        "START batch=1 page=1024 context=16 kv_heads=4 group=6 raw=1 grid=28 splits=7 dummy=0 queued=0 capacity=28 model_cores=28 budget=0"
+      ],
+      "tiling": [
+        "TILING tokens=1 heads=24 tasks_per_block=1 reduce_tasks_per_block=1 prologue_vectors=1 words=336 fused_limit=4096"
+      ],
+      "quota": [
+        "SESSION_QUOTA cube=28 vector=56"
+      ],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [
+        "COMPLETE launch=1 validated=1"
+      ],
+      "pass_lines": [
+        "PASS capacity LM4 decode exact distinct-head reference and guards"
+      ],
+      "model_ms": [
+        "161220"
+      ],
+      "model_ticks": [
+        "42777"
+      ],
+      "model_stopped_successfully": true,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 84,
+      "instruction_log_bytes": 53241413,
+      "snapshots_unchanged": null,
+      "files": {
+        "command.txt": "64123e4e05dc8ac4c1c352f35c0b46b00f33bd0a4cb3fa81f3b5c0d953b3493d",
+        "exit.txt": "5934b80d2ca77509a72482c412422f3948c5ee5d34ee184212c79b79f893f7f6",
+        "inputs.sha256": "efa69c048d716fa74ffdd4ad033158880ad4824f33519b7dc1ea9281805e0538",
+        "stdout.log": "d5b149c8e4c5387fdd20a6fc3f9c7e0d05d6c3d78bd767f81a154ec2e2a5058e"
+      }
+    },
+    "b1-kv4-page128": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/positive/b1-kv4-page128",
+      "runner_exit": 0,
+      "status": "pass",
+      "start": [
+        "START batch=1 page=128 context=16 kv_heads=4 group=6 raw=1 grid=28 splits=7 dummy=0 queued=0 capacity=28 model_cores=28 budget=0"
+      ],
+      "tiling": [
+        "TILING tokens=1 heads=24 tasks_per_block=1 reduce_tasks_per_block=1 prologue_vectors=1 words=336 fused_limit=4096"
+      ],
+      "quota": [
+        "SESSION_QUOTA cube=28 vector=56"
+      ],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [
+        "COMPLETE launch=1 validated=1"
+      ],
+      "pass_lines": [
+        "PASS capacity LM4 decode exact distinct-head reference and guards"
+      ],
+      "model_ms": [
+        "170834"
+      ],
+      "model_ticks": [
+        "42674"
+      ],
+      "model_stopped_successfully": true,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 84,
+      "instruction_log_bytes": 52999820,
+      "snapshots_unchanged": null,
+      "files": {
+        "command.txt": "06128788e4de34ff21feff106e4cb56c476e8bb82cf8492d94686f7d89896b78",
+        "exit.txt": "5934b80d2ca77509a72482c412422f3948c5ee5d34ee184212c79b79f893f7f6",
+        "inputs.sha256": "efa69c048d716fa74ffdd4ad033158880ad4824f33519b7dc1ea9281805e0538",
+        "stdout.log": "297ef6059235587ccb9b3a527ef2d5f941b7962dfccaa77a503537365d5a2fb4"
+      }
+    },
+    "b1-kv8-page1024": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/positive/b1-kv8-page1024",
+      "runner_exit": 0,
+      "status": "pass",
+      "start": [
+        "START batch=1 page=1024 context=16 kv_heads=8 group=6 raw=1 grid=24 splits=3 dummy=0 queued=0 capacity=28 model_cores=28 budget=0"
+      ],
+      "tiling": [
+        "TILING tokens=1 heads=48 tasks_per_block=1 reduce_tasks_per_block=2 prologue_vectors=2 words=240 fused_limit=4096"
+      ],
+      "quota": [
+        "SESSION_QUOTA cube=28 vector=56"
+      ],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [
+        "COMPLETE launch=1 validated=1"
+      ],
+      "pass_lines": [
+        "PASS capacity LM4 decode exact distinct-head reference and guards"
+      ],
+      "model_ms": [
+        "203802"
+      ],
+      "model_ticks": [
+        "42831"
+      ],
+      "model_stopped_successfully": true,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 72,
+      "instruction_log_bytes": 64950636,
+      "snapshots_unchanged": null,
+      "files": {
+        "command.txt": "212caa0d7d2675da64db0a0f66f074f12f935d83061e78880e19abcb8bfd5e7f",
+        "exit.txt": "5934b80d2ca77509a72482c412422f3948c5ee5d34ee184212c79b79f893f7f6",
+        "inputs.sha256": "efa69c048d716fa74ffdd4ad033158880ad4824f33519b7dc1ea9281805e0538",
+        "stdout.log": "1ab823d30cfc3b7177f86b113d13595c31bfce2baf6f5861bfff35f4bf6c6842"
+      }
+    },
+    "b1-kv8-page128": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/positive/b1-kv8-page128",
+      "runner_exit": 0,
+      "status": "pass",
+      "start": [
+        "START batch=1 page=128 context=16 kv_heads=8 group=6 raw=1 grid=24 splits=3 dummy=0 queued=0 capacity=28 model_cores=28 budget=0"
+      ],
+      "tiling": [
+        "TILING tokens=1 heads=48 tasks_per_block=1 reduce_tasks_per_block=2 prologue_vectors=2 words=240 fused_limit=4096"
+      ],
+      "quota": [
+        "SESSION_QUOTA cube=28 vector=56"
+      ],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [
+        "COMPLETE launch=1 validated=1"
+      ],
+      "pass_lines": [
+        "PASS capacity LM4 decode exact distinct-head reference and guards"
+      ],
+      "model_ms": [
+        "219642"
+      ],
+      "model_ticks": [
+        "42823"
+      ],
+      "model_stopped_successfully": true,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 72,
+      "instruction_log_bytes": 64743270,
+      "snapshots_unchanged": null,
+      "files": {
+        "command.txt": "25df95837a995605f30669bb58120290bc60f23df09213c210d359d4ff7eb7f2",
+        "exit.txt": "5934b80d2ca77509a72482c412422f3948c5ee5d34ee184212c79b79f893f7f6",
+        "inputs.sha256": "efa69c048d716fa74ffdd4ad033158880ad4824f33519b7dc1ea9281805e0538",
+        "stdout.log": "2aabc5458a170ffbcdcd54b25b8790c60c86e3deaa7cdd1886e6710f4b5f23f6"
+      }
+    },
+    "b4-kv4-page1024": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/positive/b4-kv4-page1024",
+      "runner_exit": 0,
+      "status": "pass",
+      "start": [
+        "START batch=4 page=1024 context=16 kv_heads=4 group=6 raw=1 grid=16 splits=1 dummy=0 queued=0 capacity=28 model_cores=28 budget=0"
+      ],
+      "tiling": [
+        "TILING tokens=4 heads=24 tasks_per_block=1 reduce_tasks_per_block=6 prologue_vectors=6 words=192 fused_limit=4096"
+      ],
+      "quota": [
+        "SESSION_QUOTA cube=28 vector=56"
+      ],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [
+        "COMPLETE launch=1 validated=1"
+      ],
+      "pass_lines": [
+        "PASS capacity LM4 decode exact distinct-head reference and guards"
+      ],
+      "model_ms": [
+        "270043"
+      ],
+      "model_ticks": [
+        "43217"
+      ],
+      "model_stopped_successfully": true,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 48,
+      "instruction_log_bytes": 86002523,
+      "snapshots_unchanged": null,
+      "files": {
+        "command.txt": "f317991547c1bca86866451320b22732f16ef2c16bd1182bbafff2f3b14ab6da",
+        "exit.txt": "5934b80d2ca77509a72482c412422f3948c5ee5d34ee184212c79b79f893f7f6",
+        "inputs.sha256": "efa69c048d716fa74ffdd4ad033158880ad4824f33519b7dc1ea9281805e0538",
+        "stdout.log": "77e2d199645b9132a0931388321fe32a6e669086c44efd964fd64757dd42673e"
+      }
+    },
+    "b4-kv4-page128": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/positive/b4-kv4-page128",
+      "runner_exit": 0,
+      "status": "pass",
+      "start": [
+        "START batch=4 page=128 context=16 kv_heads=4 group=6 raw=1 grid=16 splits=1 dummy=0 queued=0 capacity=28 model_cores=28 budget=0"
+      ],
+      "tiling": [
+        "TILING tokens=4 heads=24 tasks_per_block=1 reduce_tasks_per_block=6 prologue_vectors=6 words=192 fused_limit=4096"
+      ],
+      "quota": [
+        "SESSION_QUOTA cube=28 vector=56"
+      ],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [
+        "COMPLETE launch=1 validated=1"
+      ],
+      "pass_lines": [
+        "PASS capacity LM4 decode exact distinct-head reference and guards"
+      ],
+      "model_ms": [
+        "286851"
+      ],
+      "model_ticks": [
+        "43362"
+      ],
+      "model_stopped_successfully": true,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 48,
+      "instruction_log_bytes": 85863855,
+      "snapshots_unchanged": null,
+      "files": {
+        "command.txt": "4955c8c65cdf6a750996a2fe075eba5c3650859538b44de3160c1a79e9cc66dc",
+        "exit.txt": "5934b80d2ca77509a72482c412422f3948c5ee5d34ee184212c79b79f893f7f6",
+        "inputs.sha256": "efa69c048d716fa74ffdd4ad033158880ad4824f33519b7dc1ea9281805e0538",
+        "stdout.log": "3876dcce12261628a50a073a88fe847af1b734802d836bd71d74798e36d57dc7"
+      }
+    },
+    "b4-kv8-page1024": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/positive/b4-kv8-page1024",
+      "runner_exit": 0,
+      "status": "pass",
+      "start": [
+        "START batch=4 page=1024 context=16 kv_heads=8 group=6 raw=1 grid=28 splits=1 dummy=0 queued=0 capacity=28 model_cores=28 budget=0"
+      ],
+      "tiling": [
+        "TILING tokens=4 heads=48 tasks_per_block=2 reduce_tasks_per_block=7 prologue_vectors=7 words=288 fused_limit=4096"
+      ],
+      "quota": [
+        "SESSION_QUOTA cube=28 vector=56"
+      ],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [
+        "COMPLETE launch=1 validated=1"
+      ],
+      "pass_lines": [
+        "PASS capacity LM4 decode exact distinct-head reference and guards"
+      ],
+      "model_ms": [
+        "523529"
+      ],
+      "model_ticks": [
+        "66851"
+      ],
+      "model_stopped_successfully": true,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 84,
+      "instruction_log_bytes": 167570294,
+      "snapshots_unchanged": null,
+      "files": {
+        "command.txt": "1819a60d55e18c544c035e311c361d1ae1ce684fbff79e79ae2a053be84502cf",
+        "exit.txt": "5934b80d2ca77509a72482c412422f3948c5ee5d34ee184212c79b79f893f7f6",
+        "inputs.sha256": "efa69c048d716fa74ffdd4ad033158880ad4824f33519b7dc1ea9281805e0538",
+        "stdout.log": "cd98302c4c83e86c8e346049eb38c9bb40866db2bd66ff54f0f6656d23a9cf2d"
+      }
+    },
+    "b4-kv8-page128": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/positive/b4-kv8-page128",
+      "runner_exit": 0,
+      "status": "pass",
+      "start": [
+        "START batch=4 page=128 context=16 kv_heads=8 group=6 raw=1 grid=28 splits=1 dummy=0 queued=0 capacity=28 model_cores=28 budget=0"
+      ],
+      "tiling": [
+        "TILING tokens=4 heads=48 tasks_per_block=2 reduce_tasks_per_block=7 prologue_vectors=7 words=288 fused_limit=4096"
+      ],
+      "quota": [
+        "SESSION_QUOTA cube=28 vector=56"
+      ],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [
+        "COMPLETE launch=1 validated=1"
+      ],
+      "pass_lines": [
+        "PASS capacity LM4 decode exact distinct-head reference and guards"
+      ],
+      "model_ms": [
+        "520219"
+      ],
+      "model_ticks": [
+        "66734"
+      ],
+      "model_stopped_successfully": true,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 84,
+      "instruction_log_bytes": 167326114,
+      "snapshots_unchanged": null,
+      "files": {
+        "command.txt": "1e2a0fe2883802397213e8dc05a08c9ce822a538a2259c58028b62624e0d3419",
+        "exit.txt": "5934b80d2ca77509a72482c412422f3948c5ee5d34ee184212c79b79f893f7f6",
+        "inputs.sha256": "efa69c048d716fa74ffdd4ad033158880ad4824f33519b7dc1ea9281805e0538",
+        "stdout.log": "e3b2058cc1259cd5811049d6acff8fc6d1c370a930ea367c0a1ded1e37d9aeb6"
+      }
+    },
+    "kv8-long-page1024": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/positive/kv8-long-page1024",
+      "runner_exit": 0,
+      "status": "pass",
+      "start": [
+        "START batch=4 page=1024 context=257 kv_heads=8 group=6 raw=0 grid=28 splits=1 dummy=0 queued=0 capacity=28 model_cores=28 budget=0"
+      ],
+      "tiling": [
+        "TILING tokens=4 heads=48 tasks_per_block=2 reduce_tasks_per_block=7 prologue_vectors=7 words=288 fused_limit=4096"
+      ],
+      "quota": [
+        "SESSION_QUOTA cube=28 vector=56"
+      ],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [
+        "COMPLETE launch=1 validated=1"
+      ],
+      "pass_lines": [
+        "PASS capacity LM4 decode exact distinct-head reference and guards"
+      ],
+      "model_ms": [
+        "1.70697e+06"
+      ],
+      "model_ticks": [
+        "181121"
+      ],
+      "model_stopped_successfully": true,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 84,
+      "instruction_log_bytes": 539667279,
+      "snapshots_unchanged": null,
+      "files": {
+        "command.txt": "31ffdbe8c27963e8393b6cd37b958f564afd859f060477e1f84c8694fda5a8a4",
+        "exit.txt": "5934b80d2ca77509a72482c412422f3948c5ee5d34ee184212c79b79f893f7f6",
+        "inputs.sha256": "efa69c048d716fa74ffdd4ad033158880ad4824f33519b7dc1ea9281805e0538",
+        "stdout.log": "cd567b3f4c38d4a125930f3db4e298a11d6734d2d318fd578c83aa86e2ebc5b9"
+      }
+    },
+    "reject": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/positive/reject",
+      "runner_exit": 0,
+      "status": "pass",
+      "start": [
+        "START batch=1 page=128 context=16 kv_heads=4 group=6 raw=1 grid=28 splits=7 dummy=0 queued=0 capacity=28 model_cores=28 budget=0"
+      ],
+      "tiling": [
+        "TILING tokens=1 heads=24 tasks_per_block=1 reduce_tasks_per_block=1 prologue_vectors=1 words=336 fused_limit=4096"
+      ],
+      "quota": [
+        "SESSION_QUOTA cube=28 vector=56"
+      ],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [],
+      "pass_lines": [
+        "PASS rejected oversubscribed grid before launch"
+      ],
+      "model_ms": [
+        "87.3357"
+      ],
+      "model_ticks": [
+        "26"
+      ],
+      "model_stopped_successfully": true,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 0,
+      "instruction_log_bytes": 0,
+      "snapshots_unchanged": null,
+      "files": {
+        "command.txt": "0e1d0deefc23392bef28e01831d60e6cb353f148d273d16ff64712223dba2649",
+        "exit.txt": "5934b80d2ca77509a72482c412422f3948c5ee5d34ee184212c79b79f893f7f6",
+        "inputs.sha256": "efa69c048d716fa74ffdd4ad033158880ad4824f33519b7dc1ea9281805e0538",
+        "stdout.log": "321534f156a8ab970954e04693a6510f84a3cc64b07d14d90760f8b8221909ed"
+      }
+    }
+  },
+  "negative": {
+    "quota28-b1-page1024": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/quota28-b1-page1024",
+      "runner_exit": 124,
+      "status": "watchdog",
+      "start": [
+        "START batch=1 page=1024 context=16 kv_heads=4 group=6 raw=1 grid=32 splits=8 dummy=0 queued=0 capacity=28 model_cores=28 budget=0"
+      ],
+      "tiling": [
+        "TILING tokens=1 heads=24 tasks_per_block=1 reduce_tasks_per_block=1 prologue_vectors=1 words=384 fused_limit=4096"
+      ],
+      "quota": [
+        "SESSION_QUOTA cube=28 vector=56"
+      ],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [],
+      "pass_lines": [],
+      "model_ms": [
+        "177899"
+      ],
+      "model_ticks": [],
+      "model_stopped_successfully": false,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 56,
+      "instruction_log_bytes": 20183148,
+      "snapshots_unchanged": true,
+      "files": {
+        "ccu-final-waits.json": "8fd3d7481acdb7a027794ab8d94f1739636c33ae4887e8155dfe4249fac7901c",
+        "exit.txt": "4749d91b012daf9c66deffb5a4aa965ab7928ba8ea8c22200836363acfbc8ea4",
+        "inputs.sha256": "62c794fa9b8d4e4bfa8f04c916cc6dc9ac9d71d28154db6de9a0294f496b7bd0",
+        "snapshot-135.json": "2585f48c1e914c498d8ea5e01a94b4bf166041322be2a0659eefed648f2b865f",
+        "snapshot-45.json": "d1f29d8547c8d30ef27fb19a1d947c8648af2f6cb26b55acea8e23cf18cb2270",
+        "snapshot-90.json": "608754ca4575603a360a20b2c17dfef6695f2706d645c4453535e9b5bfaa138d",
+        "stdout.log": "98d97f7caa464433924db5ed2bd58aa6b65a9b5ce7fac783836c617dea365731"
+      }
+    },
+    "quota28-b4-page1024": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/quota28-b4-page1024",
+      "runner_exit": 124,
+      "status": "watchdog",
+      "start": [
+        "START batch=4 page=1024 context=16 kv_heads=4 group=6 raw=1 grid=32 splits=8 dummy=0 queued=0 capacity=28 model_cores=28 budget=0"
+      ],
+      "tiling": [
+        "TILING tokens=4 heads=24 tasks_per_block=4 reduce_tasks_per_block=3 prologue_vectors=3 words=768 fused_limit=4096"
+      ],
+      "quota": [
+        "SESSION_QUOTA cube=28 vector=56"
+      ],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [],
+      "pass_lines": [],
+      "model_ms": [
+        "180208"
+      ],
+      "model_ticks": [],
+      "model_stopped_successfully": false,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 56,
+      "instruction_log_bytes": 21139978,
+      "snapshots_unchanged": true,
+      "files": {
+        "ccu-final-waits.json": "ba66b5a5376c58666681ac50bd39bb7ad42c0d6865cb89755d851f604cdc92fa",
+        "exit.txt": "4749d91b012daf9c66deffb5a4aa965ab7928ba8ea8c22200836363acfbc8ea4",
+        "inputs.sha256": "ac83ae272eed3c22273e7ad08841b0e000ff11a859429dbf7af20d5c165b312e",
+        "snapshot-135.json": "44d5bbc65a048de1609ec415bb802df0b0e1abc4bd618f60c034d9db4e745590",
+        "snapshot-45.json": "a9c827560860de60e325d6fc9c1ea096e21333c2beb377576e04f94b00a63776",
+        "snapshot-90.json": "d75f346d082a8f5dd5a66bc751099588972c9e9ac9a9e004d35fa42961ededad",
+        "stdout.log": "f663a6b459986e13a0f6d6488ce51fe22ea001cb59cf211790b5f195c552ac9e"
+      }
+    }
+  },
+  "historical_control": {
+    "grid28-control-v2": {
+      "artifact_directory": "/home/dmin/work/reduction_cartesian_20261127/slot-01/decode_capacity_20261201/grid28-control-v2",
+      "runner_exit": 0,
+      "status": "pass",
+      "start": [
+        "START page=1024 context=16 kv_heads=4 group=6 raw=1 grid=28 splits=7 padded=0 zero_query=0"
+      ],
+      "tiling": [
+        "TILING tokens=1 heads=24 tasks_per_block=1 reduce_tasks_per_block=1 prologue_vectors=1 words=336 fused_limit=4096"
+      ],
+      "quota": [],
+      "device": [
+        "DEVICE soc=Ascend950PR_9589 cube_status=0 cube_cores=32 vector_status=0 vector_cores=64"
+      ],
+      "validations": [
+        "COMPLETE launch=1 validated=1",
+        "COMPLETE launch=2 validated=1"
+      ],
+      "pass_lines": [
+        "PASS page1024 LM4 decode reference, empty request and guards"
+      ],
+      "model_ms": [
+        "333060"
+      ],
+      "model_ticks": [
+        "92982"
+      ],
+      "model_stopped_successfully": true,
+      "model_aic_count": [
+        "28"
+      ],
+      "model_attached_aics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "roles_created": 84,
+      "roles_nonempty": 84,
+      "instruction_log_bytes": 103642342,
+      "snapshots_unchanged": null,
+      "files": {
+        "exit.txt": "5934b80d2ca77509a72482c412422f3948c5ee5d34ee184212c79b79f893f7f6",
+        "stdout.log": "f72586aa9a43bc0cec18e5858797c14231116a6bced26c0bc14682bc6d0e3cac"
+      }
+    }
+  },
+  "compile": {
+    "build_log_sha256": "df2ad42fb349f704748132f9286cd690d355aeeedcb20780b039f688534bca90",
+    "compiler_warning_diagnostics": 0,
+    "compiler_error_diagnostics": 0,
+    "candidate_library_sha256": "011ea7b40ad14b96804266c6ec93423fb1583c14bd5cb90950ae346cb7a53f3b",
+    "candidate_device_elf_sha256": "bb3759becd380cf8620f1068cd12575ceaa08a4a8dc68a13d354462d1d632e18",
+    "host_v2_strict_flags": [
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "host_v2_exit": 0
+  },
+  "topology": {
+    "packaged_topology": {
+      "aic": 32,
+      "aiv": 64
+    },
+    "isolated_topology": {
+      "aic": 28,
+      "aiv": 56
+    },
+    "changed_fields_only": [
+      "model_top.num_aic",
+      "model_top.num_aiv"
+    ],
+    "source_sha256": "22989c415bcaaa77bc302b66a5cd36a4d2dd03e5594570a20f743b3288bfcc76",
+    "generated_sha256": "073664ccb313c918b5643d30a80c95b516394deb4f6ab5f703d9018bed9fda6d",
+    "sdk_libraries_modified": false
+  },
+  "cpu_gates": {
+    "core_host_ctest": "11/11 passed",
+    "plugin_host": "21 passed",
+    "python_device_free": "873 passed,4 skipped",
+    "torch_cpu_binding": "5 strict translation units;24 C++ tiling cases;Meta/Fake/Dynamo;zero device launches",
+    "source_sync": "38 entries verified;comment-free shared C++"
+  },
+  "scope_note": "SDK headers and full simulator instruction dumps are retained locally and excluded from this publication."
+}

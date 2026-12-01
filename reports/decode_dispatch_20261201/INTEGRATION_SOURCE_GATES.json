@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-01",
+  "gates": [
+    {
+      "name": "ssot",
+      "command": "python scripts/check_turboquant_sync.py --core C:\\Ascend\\turboquant-core",
+      "chunk_id": "e38a06",
+      "wall_time_seconds": 0.8677771,
+      "exit_code": 0,
+      "original_token_count": 17,
+      "output": "TurboQuant source inventories, byte hashes and shared files match\r\n"
+    },
+    {
+      "name": "plugin_diff",
+      "command": "git diff --check",
+      "chunk_id": "8e13ef",
+      "wall_time_seconds": 0.4113302,
+      "exit_code": 0,
+      "original_token_count": 171,
+      "output": "warning: in the working copy of 'tests/attention/turboquant_digital_twin.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/host/turboquant/check_bindings.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/host/turboquant/stubs/acl/acl.h', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/ut/attention/test_turboquant_digital_twin.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/ut/attention/test_turboquant_host_graph.py', LF will be replaced by CRLF the next time Git touches it\n"
+    },
+    {
+      "name": "core_diff",
+      "command": "git diff --check",
+      "chunk_id": "e30584",
+      "wall_time_seconds": 0.4329072,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "name": "python_receipt",
+      "command": "@'\nimport json, hashlib\nfrom pathlib import Path\nroot=Path(r'C:\\vllm-ascend')\nr=json.loads(Path(r'C:\\tmp\\tq_python_capacity_20261201\\python_capacity_receipt.json').read_text())\nbad=[p for p,h in r['final_sha256'].items() if hashlib.sha256((root/p).read_bytes()).hexdigest()!=h]\nassert not bad, bad\nprint('All16 final Python source hashes match the verified receipt')\n'@ | python -",
+      "chunk_id": "01e63e",
+      "wall_time_seconds": 0.6559204,
+      "exit_code": 0,
+      "original_token_count": 16,
+      "output": "All16 final Python source hashes match the verified receipt\r\n"
+    }
+  ],
+  "note": "No source changes planned after this gate; simulator-only outputs do not require repeating it."
+}
