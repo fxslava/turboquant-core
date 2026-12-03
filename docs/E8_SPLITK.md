@@ -10,10 +10,12 @@ Strip counters, task indices and GM byte offsets use 64-bit arithmetic.
 accepts integers or binary K/M suffixes (32K, 256K, 1M).
 
 One MIX reader launch has `Block Dim = batch * kv_heads * split_k` logical
-blocks. Physical grids are capped at 65,535 and stride over logical tasks when
+blocks. The reader queries hardware and active quotas to cap physical grids,
+which stride over logical tasks when
 needed. Each block handles its query groups of six heads internally. For
-`qwen35-gqa6` and `split8` at eight splits, the reader grid is 128. For
-`deepseek-v4-flash-64k` it is 32, with two query groups per block. Logical
+`qwen35-gqa6` and `split8` at eight splits, there are 128 logical reader tasks.
+Physical grids are at most 28 or 32 on the corresponding hardware profiles.
+`deepseek-v4-flash-64k` has 32 logical tasks, with two query groups per block. Logical
 block count is not a measurement of physical core utilization.
 
 With one split or `--single-pass`, output is written directly and no workspace is allocated or
@@ -28,6 +30,88 @@ independent of split count. Single-pass mode normalizes each split locally
 into its own BF16 slice and skips the reducer; only split-k 1 produces complete
 attention in this mode. See the [long-context handoff matrix](../benchmarks/README.md#long-context-e8-handoff-on-ascend950pr_9599)
 for exact event-timed comparisons and packet compression accounting.
+
+## Standalone serving packet path
+
+`e8_serving.hpp` adds a live packet scatter and a decode adapter around the sealed
+reader. Scatter accepts already encoded UINT16 labels `[2, tokens, kv_heads, 32]`,
+FP32 scales `[2, tokens, kv_heads]`, and INT64 slots. Live slots must be unique
+and in cache range; negative slots preserve the
+cache; other rows keep the 4,352-byte packet ABI, including scales at byte 4,096.
+The vLLM integration rotates and encodes BF16 activations on device using the
+existing PyTorch codebook search before this native scatter. This is a
+correctness-first path with substantial encoder search cost.
+
+The adapter consumes normalized rotated FP32 queries `[batch, heads, 256]`,
+device INT32 block tables and context lengths. It prepares padded queries,
+tasks and packet offsets on device, invokes the reader and optional split
+reducer, then gathers BF16 output in cache basis. The caller applies inverse
+rotation. `scratch_layout` sizes task records, padded offset maps, queries,
+output and split workspace together. Capture replays device metadata preparation
+without CPU tensor reads. Zero-length capture rows become empty reader tasks.
+
+The serving path queries effective hardware capacity, bounds each physical
+launch by that count, and permits split counts up to
+`max(1, floor(aic_core_count / (batch * kv_heads)))`. On 28 AICs,
+`batch=1, kv_heads=4` permits seven splits and `batch=4, kv_heads=4` permits one.
+Unsplit padded batches stride over tasks with a capped physical grid. The E8
+reader uses stream ordering and paired pipeline handshakes rather than
+`SyncAll`; empty tasks still traverse the reader's drain path.
+
+Build the short runner in the CANN 9.2.1 image:
+
+```bash
+export TQ_BUILD_ROOT="$HOME/tq-e8-standalone"
+bash scripts/wsl_docker.sh cmake -S /workspace/turboquant-core -B sim \
+  -DRUN_MODE=sim -DSOC_VERSION=Ascend950PR_9599 \
+  -DTQ_BUILD_KERNELS=ON -DTQ_BUILD_E8_KERNELS=ON
+bash scripts/wsl_docker.sh cmake --build sim --target test_e8_serving_sim -j4
+```
+
+After independent source/ISA review, run each model topology serially under
+the shared simulation phase guard. Each case enforces at most four live tiles
+per sequence and a 180-second watchdog:
+
+```bash
+bash scripts/wsl_docker.sh --model-cores 28 bash \
+  /workspace/turboquant-core/scripts/check_e8_serving_short.sh \
+  /workspace/build/sim/bin/test_e8_serving_sim 28 /workspace/build/short-28
+bash scripts/wsl_docker.sh --model-cores 32 bash \
+  /workspace/turboquant-core/scripts/check_e8_serving_short.sh \
+  /workspace/build/sim/bin/test_e8_serving_sim 32 /workspace/build/short-32
+```
+
+The runner checks exact scattered label and scale bytes, untouched packet rows,
+allocation canaries, output against the frozen unsplit E8 golden and stream
+drain. A batch-eight, five-head GQA case covers more logical workers than
+physical cores and head padding. Its optional final argument `graph` adds two
+native replays, changing scales, context lengths and valid page mappings in the
+same allocations before the second replay. `invalid` and `invalid-graph` also
+check that negative and out-of-range live page tables produce neutral output.
+A malformed live page neutralizes its entire split partition; remaining valid
+partitions still contribute, with no fallback read from packet zero.
+Replay validation covers changed contents at fixed captured addresses. It does
+not rebind a graph to newly allocated tensor storage. Keep effective Cube/Vector
+quotas fixed throughout a captured graph's lifetime; rebuild metadata/scratch
+and recapture after quota changes. Native submission queries current stream
+and thread resource limits afresh and fails closed if they differ from the
+planned capacity.
+The fixture starts from encoded packets; raw activation encoder parity is a
+separate Python check. CPU oracle success, compilation, CAModel execution and
+physical graph replay are separate validation results.
+
+For physical Ascend950PR_9599 validation, source CANN's environment and run:
+
+```bash
+cmake -S . -B build-e8-npu -DRUN_MODE=npu -DSOC_VERSION=Ascend950PR_9599 \
+  -DTQ_BUILD_KERNELS=ON -DTQ_BUILD_E8_KERNELS=ON
+cmake --build build-e8-npu --target test_e8_serving_npu -j4
+./build-e8-npu/bin/test_e8_serving_npu 1 193 4 28 graph
+./build-e8-npu/bin/test_e8_serving_npu 4 65 1 28 graph
+./build-e8-npu/bin/test_e8_serving_npu 4 0 1 28 graph
+./build-e8-npu/bin/test_e8_serving_npu 8 1 1 28
+./build-e8-npu/bin/test_e8_serving_npu 1 193 4 28 invalid-graph
+```
 
 ## Wave-v11 planner alignment
 
