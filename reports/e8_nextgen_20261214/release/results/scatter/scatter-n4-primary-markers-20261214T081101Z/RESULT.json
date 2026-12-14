@@ -1,0 +1,86 @@
+{
+  "case": "markers",
+  "name": "scatter",
+  "slot": "slot-07",
+  "n": 4,
+  "trace": false,
+  "status": "PASS",
+  "exit": 0,
+  "native": "/home/dmin/work/e8_release_20261214/slot-07/runs/scatter-n4-primary-markers-20261214T081101Z/actual",
+  "outer_command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "175s",
+    "python3",
+    "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+    "--mode",
+    "docker",
+    "--command-json",
+    "/home/dmin/work/e8_release_20261214/slot-07/runs/scatter-n4-primary-markers-20261214T081101Z/COMMAND.json"
+  ],
+  "elf": "26dd8d078bb777035bb65631172836da2d58f6651c6c4a7f4dfaaa5922b05b21",
+  "runner": "74804e6c172be5b7196b867654cc2eff1c92bb7c5a0de0d02f12b59852f4b4bc",
+  "roles": [
+    {
+      "block": 0,
+      "role": 0,
+      "start": 2055,
+      "done": 31286
+    },
+    {
+      "block": 0,
+      "role": 1,
+      "start": 2004,
+      "done": 37327
+    },
+    {
+      "block": 0,
+      "role": 2,
+      "start": 1949,
+      "done": 37271
+    }
+  ],
+  "active": 35378,
+  "total": 40401,
+  "outer": {
+    "shared_outer": "PASS",
+    "child_exit": 0,
+    "container": "e8-wave4-slot01-run-release-scatter-n4-primary-markers-20261214t081101z",
+    "errors": [],
+    "wall_seconds": 19.263735257999997
+  },
+  "phase_s": {
+    "oracle_prepare": 0.001595706,
+    "runtime_setup": 0.136478207,
+    "device_measurement": 17.537177429,
+    "copyout_teardown": 0.033448428,
+    "postclose_output_verification": 0.000846081
+  },
+  "numerical": {
+    "completed": true,
+    "strips": 4,
+    "rows": 64,
+    "labels": 2048,
+    "sigma": 64,
+    "cosine": 1,
+    "max_row_relative_l2": 0,
+    "label_mismatches": 0,
+    "sigma_bit_mismatches": 0,
+    "guard_errors": 0,
+    "exception_count": 0
+  },
+  "audit": {
+    "cosine": 0.9999999999999998,
+    "max_relative_l2": 0.0,
+    "bf16_diff": 0,
+    "label_diff": 0,
+    "first_label_diffs": [],
+    "sigma_diff": 0
+  },
+  "sigma_ulp": [],
+  "cache_mismatches": 0,
+  "inactive_bytes": 134912,
+  "wall_no_oracle_s": 19.262139551999997,
+  "cpu_oracle_s": 0.0036949980000144933
+}

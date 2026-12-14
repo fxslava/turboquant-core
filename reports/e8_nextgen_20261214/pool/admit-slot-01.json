@@ -1,0 +1,12 @@
+{
+  "owner": "codex_e8_pool_20261214",
+  "generation": 8,
+  "slots": [
+    "slot-01",
+    "slot-02",
+    "slot-03"
+  ],
+  "phase": "admit-slot-01",
+  "updated_utc": "2026-12-14T07:28:57.223085+00:00",
+  "report": "C:\\Ascend\\turboquant-core\\reports\\e8_nextgen_20261214\\pool"
+}

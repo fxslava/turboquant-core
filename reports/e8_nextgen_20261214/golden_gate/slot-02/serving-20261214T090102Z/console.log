@@ -1,0 +1,10 @@
+PASS E8 serving short geometry C28/C32 B1/B4, aligned scratch, split workspace, padded capture and malformed/overflow guards; CPU only
+Artifacts: /job/runs/smoke-aic28.xw7tA9
+[DRVSTUB_LOG] driver_api.c:521 sendSwapBuf:swapbuf_base_addr:10000000
+[DRVSTUB_LOG] driver_api.c:522 sendSwapBuf:sq:2 swapbuf_addr:10000080
+[DRVSTUB_LOG] driver_api.c:2277 halGetSocVersion:halGetSocVersion soc_version:Ascend950PR_9589
+PASS E8 serving batch=1 kv_heads=4 group=6 context=2 tiles_per_sequence=1 split_k=2 aic=28 grid=8 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0.00022276382 cosine=0.999998594 relative_l2=0.0016812242 max_bf16_ulp=0
+[INFO] Model Stop Time: 2026-12-14 09:05:44
+Model RUN TIME: 278883 ms
+[INFO] Total tick: 60562
+[INFO] Model stopped successfully.

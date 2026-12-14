@@ -1,0 +1,7 @@
+# The build and replay receipts verify hashes over the original file bytes.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Keep the original terminal newlines in captured builders and runners.
+*.py whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+*.cpp whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+*.dis -whitespace
+*.log -whitespace

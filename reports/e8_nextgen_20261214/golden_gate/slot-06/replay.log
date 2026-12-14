@@ -1,0 +1,8 @@
+golden-sorted-1-20261214T085722Z
+sorted 1 PASS 16232 {'cosine': 0.9999999999999999, 'max_relative_l2': 0.0, 'bf16_diff': 0, 'label_diff': 0, 'first_label_diffs': [], 'sigma_diff': 0}
+golden-sorted-2-20261214T085731Z
+sorted 2 PASS 22707 {'cosine': 0.9999999999999999, 'max_relative_l2': 0.0, 'bf16_diff': 0, 'label_diff': 0, 'first_label_diffs': [], 'sigma_diff': 0}
+golden-sorted-4-20261214T085744Z
+sorted 4 PASS 34869 {'cosine': 0.9999999999999999, 'max_relative_l2': 0.0, 'bf16_diff': 0, 'label_diff': 0, 'first_label_diffs': [], 'sigma_diff': 0}
+golden-sorted-8-20261214T085810Z
+sorted 8 PASS 59341 {'cosine': 0.9999999999999998, 'max_relative_l2': 0.0, 'bf16_diff': 0, 'label_diff': 0, 'first_label_diffs': [], 'sigma_diff': 1}

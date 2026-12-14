@@ -1,0 +1,80 @@
+{
+  "name": "p16",
+  "slot": "slot-03",
+  "n": 2,
+  "trace": false,
+  "status": "PASS",
+  "exit": 0,
+  "native": "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n2-primary-20261214T072911Z/actual",
+  "outer_command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "175s",
+    "python3",
+    "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+    "--mode",
+    "docker",
+    "--command-json",
+    "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n2-primary-20261214T072911Z/COMMAND.json"
+  ],
+  "elf": "0dd516e98b437ea8977bced062eedfac59df71f86e2c0cab8be7fd49f0e9d3d2",
+  "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+  "roles": [
+    {
+      "block": 0,
+      "role": 0,
+      "start": 2230,
+      "done": 33656
+    },
+    {
+      "block": 0,
+      "role": 1,
+      "start": 2267,
+      "done": 36773
+    },
+    {
+      "block": 0,
+      "role": 2,
+      "start": 2239,
+      "done": 36841
+    }
+  ],
+  "active": 34611,
+  "total": 41483,
+  "outer": {
+    "shared_outer": "PASS",
+    "child_exit": 0,
+    "container": "e8-wave4-slot01-run-pool-p16-n2-primary-20261214t072911z",
+    "errors": [],
+    "wall_seconds": 12.266000942999995
+  },
+  "phase_s": {
+    "oracle_prepare": 0.002096658,
+    "runtime_setup": 0.152512222,
+    "device_measurement": 10.602906264,
+    "copyout_teardown": 0.04122718,
+    "postclose_output_verification": 0.000530724
+  },
+  "numerical": {
+    "completed": true,
+    "strips": 2,
+    "rows": 32,
+    "labels": 1024,
+    "sigma": 32,
+    "cosine": 1,
+    "max_row_relative_l2": 0,
+    "label_mismatches": 0,
+    "sigma_bit_mismatches": 0,
+    "guard_errors": 0,
+    "exception_count": 0
+  },
+  "audit": {
+    "cosine": 0.9999999999999999,
+    "max_relative_l2": 0.0,
+    "bf16_diff": 0,
+    "label_diff": 0,
+    "first_label_diffs": [],
+    "sigma_diff": 0
+  }
+}

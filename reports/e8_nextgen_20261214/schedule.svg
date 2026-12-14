@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="678" viewBox="0 0 1440 678" role="img">
+<title>Analytical schedule for four E8 strips</title>
+<desc>Two identical AIV schedules. Projection overlaps work on the next strip. Hatched FIX intervals signify producer credit gaps.</desc>
+<defs><pattern id="gap" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#FFF1C6"/><path d="M0 6L6 0" stroke="#E4B751"/></pattern></defs>
+<rect width="1440" height="678" fill="white"/>
+<text x="33" y="41" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="28" font-weight="700">E8   /   Four-strip schedule</text>
+<text x="1408" y="39" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="16" font-weight="600">MAX-PLUS   •   ANALYTICAL CYCLES</text>
+<text x="33" y="71" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="17" font-weight="400">One AIC and two symmetric AIVs. The base case ends at 30,977 cycles. No device timing is shown.</text>
+<rect x="33.00" y="96" width="17.00" height="14" fill="#53687D"><title></title></rect>
+<text x="57" y="109" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="15" font-weight="400">Setup / input</text>
+<rect x="206.00" y="96" width="17.00" height="14" fill="#2259A3"><title></title></rect>
+<text x="230" y="109" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="15" font-weight="400">Rotation</text>
+<rect x="357.00" y="96" width="17.00" height="14" fill="#7742AA"><title></title></rect>
+<text x="381" y="109" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="15" font-weight="400">Projection / select</text>
+<rect x="575.00" y="96" width="17.00" height="14" fill="#006E69"><title></title></rect>
+<text x="599" y="109" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="15" font-weight="400">Normalize / pack</text>
+<rect x="795.00" y="96" width="17.00" height="14" fill="#AE4B16"><title></title></rect>
+<text x="819" y="109" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="15" font-weight="400">Restore / label</text>
+<rect x="1001.00" y="96" width="17.00" height="14" fill="#A32757"><title></title></rect>
+<text x="1025" y="109" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="15" font-weight="400">GM output</text>
+<rect x="1177.00" y="96" width="17.00" height="14" fill="url(#gap)"><title></title></rect>
+<text x="1201" y="109" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="15" font-weight="400">FIX waits for both readers</text>
+<text x="33" y="184" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="16" font-weight="600">AIC   MTE2</text>
+<rect x="183.00" y="166" width="1208.10" height="26" fill="#F1F6F9"><title></title></rect>
+<text x="33" y="224" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="16" font-weight="600">AIC   MTE1</text>
+<rect x="183.00" y="206" width="1208.10" height="26" fill="#F1F6F9"><title></title></rect>
+<text x="33" y="264" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="16" font-weight="600">AIC   Cube</text>
+<rect x="183.00" y="246" width="1208.10" height="26" fill="#F1F6F9"><title></title></rect>
+<text x="33" y="304" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="16" font-weight="600">AIC   Fixpipe</text>
+<rect x="183.00" y="286" width="1208.10" height="26" fill="#F1F6F9"><title></title></rect>
+<text x="33" y="344" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="16" font-weight="600">AIV0   MTE2</text>
+<rect x="183.00" y="326" width="1208.10" height="26" fill="#F1F6F9"><title></title></rect>
+<text x="33" y="384" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="16" font-weight="600">AIV0   Vector</text>
+<rect x="183.00" y="366" width="1208.10" height="26" fill="#F1F6F9"><title></title></rect>
+<text x="33" y="424" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="16" font-weight="600">AIV0   MTE3</text>
+<rect x="183.00" y="406" width="1208.10" height="26" fill="#F1F6F9"><title></title></rect>
+<text x="33" y="464" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="16" font-weight="600">AIV1   MTE2</text>
+<rect x="183.00" y="446" width="1208.10" height="26" fill="#F1F6F9"><title></title></rect>
+<text x="33" y="504" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="16" font-weight="600">AIV1   Vector</text>
+<rect x="183.00" y="486" width="1208.10" height="26" fill="#F1F6F9"><title></title></rect>
+<text x="33" y="544" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="16" font-weight="600">AIV1   MTE3</text>
+<rect x="183.00" y="526" width="1208.10" height="26" fill="#F1F6F9"><title></title></rect>
+<text x="183.0" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">0</text>
+<rect x="183.00" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<text x="280.5" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">2,500</text>
+<rect x="280.50" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<text x="378.0" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">5,000</text>
+<rect x="378.00" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<text x="475.5" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">7,500</text>
+<rect x="475.50" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<text x="573.0" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">10,000</text>
+<rect x="573.00" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<text x="670.5" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">12,500</text>
+<rect x="670.50" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<text x="768.0" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">15,000</text>
+<rect x="768.00" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<text x="865.5" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">17,500</text>
+<rect x="865.50" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<text x="963.0" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">20,000</text>
+<rect x="963.00" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<text x="1060.5" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">22,500</text>
+<rect x="1060.50" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<text x="1158.0" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">25,000</text>
+<rect x="1158.00" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<text x="1255.5" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">27,500</text>
+<rect x="1255.50" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<text x="1353.0" y="148" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="13" font-weight="400">30,000</text>
+<rect x="1353.00" y="155" width="1.00" height="405" fill="#D9E5EB"><title></title></rect>
+<rect x="183.16" y="166" width="17.13" height="26" fill="#53687D"><title>pi0  [4, 460)   456 cycles</title></rect>
+<rect x="200.94" y="166" width="17.13" height="26" fill="#53687D"><title>pi1  [460, 916)   456 cycles</title></rect>
+<rect x="218.72" y="166" width="17.13" height="26" fill="#53687D"><title>pi2  [916, 1372)   456 cycles</title></rect>
+<rect x="236.51" y="166" width="17.13" height="26" fill="#53687D"><title>pi3  [1372, 1828)   456 cycles</title></rect>
+<rect x="254.29" y="166" width="7.31" height="26" fill="#53687D"><title>weight  [1828, 2032)   204 cycles</title></rect>
+<rect x="183.16" y="326" width="11.21" height="26" fill="#53687D"><title>tables0  [4, 308)   304 cycles</title></rect>
+<rect x="183.16" y="446" width="11.21" height="26" fill="#53687D"><title>tables1  [4, 308)   304 cycles</title></rect>
+<rect x="262.25" y="166" width="9.65" height="26" fill="#53687D"><title>x0  [2032, 2296)   264 cycles</title></rect>
+<rect x="272.54" y="166" width="9.65" height="26" fill="#53687D"><title>x1  [2296, 2560)   264 cycles</title></rect>
+<rect x="273.71" y="206" width="2.63" height="26" fill="#2259A3"><title>aR0  [2326, 2410)   84 cycles</title></rect>
+<rect x="282.84" y="166" width="9.65" height="26" fill="#53687D"><title>x2  [2560, 2824)   264 cycles</title></rect>
+<rect x="276.99" y="206" width="10.11" height="26" fill="#2259A3"><title>bR0.0  [2410, 2686)   276 cycles</title></rect>
+<rect x="288.92" y="246" width="2.51" height="26" fill="#2259A3"><title>mR0.0  [2716, 2797)   81 cycles</title></rect>
+<rect x="287.75" y="206" width="10.11" height="26" fill="#2259A3"><title>bR0.1  [2686, 2962)   276 cycles</title></rect>
+<rect x="299.69" y="246" width="2.51" height="26" fill="#2259A3"><title>mR0.1  [2992, 3073)   81 cycles</title></rect>
+<rect x="298.52" y="206" width="10.11" height="26" fill="#2259A3"><title>bR0.2  [2962, 3238)   276 cycles</title></rect>
+<rect x="310.45" y="246" width="2.51" height="26" fill="#2259A3"><title>mR0.2  [3268, 3349)   81 cycles</title></rect>
+<rect x="309.28" y="206" width="10.11" height="26" fill="#2259A3"><title>bR0.3  [3238, 3514)   276 cycles</title></rect>
+<rect x="321.22" y="246" width="2.51" height="26" fill="#2259A3"><title>mR0.3  [3544, 3625)   81 cycles</title></rect>
+<text x="329.601" y="284" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="12" font-weight="600">R0</text>
+<rect x="325.54" y="286" width="7.46" height="26" fill="#2259A3"><title>fixR0  [3655, 3863)   208 cycles</title></rect>
+<rect x="334.83" y="366" width="3.64" height="26" fill="#2259A3"><title>snapshotR00  [3893, 4003)   110 cycles</title></rect>
+<rect x="339.12" y="366" width="86.48" height="26" fill="#006E69"><title>normR00  [4003, 6237)   2234 cycles</title></rect>
+<text x="382.68" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R0</text>
+<rect x="426.24" y="366" width="73.22" height="26" fill="#006E69"><title>prepR00  [6237, 8131)   1894 cycles</title></rect>
+<text x="463.176" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R0</text>
+<rect x="501.28" y="406" width="7.70" height="26" fill="#7742AA"><title>q0.0  [8161, 8375)   214 cycles</title></rect>
+<rect x="334.83" y="486" width="3.64" height="26" fill="#2259A3"><title>snapshotR01  [3893, 4003)   110 cycles</title></rect>
+<rect x="339.12" y="486" width="86.48" height="26" fill="#006E69"><title>normR01  [4003, 6237)   2234 cycles</title></rect>
+<text x="382.68" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R0</text>
+<rect x="426.24" y="486" width="73.22" height="26" fill="#006E69"><title>prepR01  [6237, 8131)   1894 cycles</title></rect>
+<text x="463.176" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R0</text>
+<rect x="501.28" y="526" width="7.70" height="26" fill="#7742AA"><title>q0.1  [8161, 8375)   214 cycles</title></rect>
+<rect x="320.05" y="206" width="2.63" height="26" fill="#2259A3"><title>aR1  [3514, 3598)   84 cycles</title></rect>
+<rect x="324.49" y="166" width="9.65" height="26" fill="#53687D"><title>x3  [3628, 3892)   264 cycles</title></rect>
+<rect x="323.32" y="206" width="10.11" height="26" fill="#2259A3"><title>bR1.0  [3598, 3874)   276 cycles</title></rect>
+<rect x="335.26" y="246" width="2.51" height="26" fill="#2259A3"><title>mR1.0  [3904, 3985)   81 cycles</title></rect>
+<rect x="334.09" y="206" width="10.11" height="26" fill="#2259A3"><title>bR1.1  [3874, 4150)   276 cycles</title></rect>
+<rect x="346.02" y="246" width="2.51" height="26" fill="#2259A3"><title>mR1.1  [4180, 4261)   81 cycles</title></rect>
+<rect x="344.85" y="206" width="10.11" height="26" fill="#2259A3"><title>bR1.2  [4150, 4426)   276 cycles</title></rect>
+<rect x="356.78" y="246" width="2.51" height="26" fill="#2259A3"><title>mR1.2  [4456, 4537)   81 cycles</title></rect>
+<rect x="355.61" y="206" width="10.11" height="26" fill="#2259A3"><title>bR1.3  [4426, 4702)   276 cycles</title></rect>
+<rect x="367.55" y="246" width="2.51" height="26" fill="#2259A3"><title>mR1.3  [4732, 4813)   81 cycles</title></rect>
+<text x="375.933" y="284" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="12" font-weight="600">R1</text>
+<rect x="371.88" y="286" width="7.46" height="26" fill="#2259A3"><title>fixR1  [4843, 5051)   208 cycles</title></rect>
+<rect x="500.11" y="366" width="3.64" height="26" fill="#2259A3"><title>snapshotR10  [8131, 8241)   110 cycles</title></rect>
+<rect x="504.40" y="366" width="86.48" height="26" fill="#006E69"><title>normR10  [8241, 10475)   2234 cycles</title></rect>
+<text x="547.962" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R1</text>
+<rect x="591.52" y="366" width="73.22" height="26" fill="#006E69"><title>prepR10  [10475, 12369)   1894 cycles</title></rect>
+<text x="628.4580000000001" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R1</text>
+<rect x="666.56" y="406" width="7.70" height="26" fill="#7742AA"><title>q1.0  [12399, 12613)   214 cycles</title></rect>
+<rect x="500.11" y="486" width="3.64" height="26" fill="#2259A3"><title>snapshotR11  [8131, 8241)   110 cycles</title></rect>
+<rect x="504.40" y="486" width="86.48" height="26" fill="#006E69"><title>normR11  [8241, 10475)   2234 cycles</title></rect>
+<text x="547.962" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R1</text>
+<rect x="591.52" y="486" width="73.22" height="26" fill="#006E69"><title>prepR11  [10475, 12369)   1894 cycles</title></rect>
+<text x="628.4580000000001" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R1</text>
+<rect x="666.56" y="526" width="7.70" height="26" fill="#7742AA"><title>q1.1  [12399, 12613)   214 cycles</title></rect>
+<rect x="510.80" y="206" width="5.12" height="26" fill="#7742AA"><title>aP0  [8405, 8553)   148 cycles</title></rect>
+<rect x="516.57" y="206" width="0.70" height="26" fill="#7742AA"><title>bP0.0  [8553, 8577)   24 cycles</title></rect>
+<rect x="518.67" y="246" width="2.51" height="26" fill="#7742AA"><title>mP0.0  [8607, 8688)   81 cycles</title></rect>
+<text x="529.554" y="284" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="12" font-weight="600">P0</text>
+<rect x="523.00" y="286" width="12.45" height="26" fill="#7742AA"><title>fixP0  [8718, 9054)   336 cycles</title></rect>
+<rect x="665.39" y="366" width="35.23" height="26" fill="#7742AA"><title>selectP00  [12369, 13289)   920 cycles</title></rect>
+<text x="683.331" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P0</text>
+<rect x="701.27" y="366" width="58.63" height="26" fill="#AE4B16"><title>codecP00  [13289, 14809)   1520 cycles</title></rect>
+<text x="730.911" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P0</text>
+<rect x="761.72" y="406" width="11.36" height="26" fill="#A32757"><title>out0.0  [14839, 15147)   308 cycles</title></rect>
+<rect x="665.39" y="486" width="35.23" height="26" fill="#7742AA"><title>selectP01  [12369, 13289)   920 cycles</title></rect>
+<text x="683.331" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P0</text>
+<rect x="701.27" y="486" width="58.63" height="26" fill="#AE4B16"><title>codecP01  [13289, 14809)   1520 cycles</title></rect>
+<text x="730.911" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P0</text>
+<rect x="761.72" y="526" width="11.36" height="26" fill="#A32757"><title>out0.1  [14839, 15147)   308 cycles</title></rect>
+<rect x="517.50" y="206" width="2.63" height="26" fill="#2259A3"><title>aR2  [8577, 8661)   84 cycles</title></rect>
+<rect x="523.00" y="206" width="10.11" height="26" fill="#2259A3"><title>bR2.0  [8718, 8994)   276 cycles</title></rect>
+<rect x="534.94" y="246" width="2.51" height="26" fill="#2259A3"><title>mR2.0  [9024, 9105)   81 cycles</title></rect>
+<rect x="533.77" y="206" width="10.11" height="26" fill="#2259A3"><title>bR2.1  [8994, 9270)   276 cycles</title></rect>
+<rect x="545.70" y="246" width="2.51" height="26" fill="#2259A3"><title>mR2.1  [9300, 9381)   81 cycles</title></rect>
+<rect x="544.53" y="206" width="10.11" height="26" fill="#2259A3"><title>bR2.2  [9270, 9546)   276 cycles</title></rect>
+<rect x="556.46" y="246" width="2.51" height="26" fill="#2259A3"><title>mR2.2  [9576, 9657)   81 cycles</title></rect>
+<rect x="555.29" y="206" width="10.11" height="26" fill="#2259A3"><title>bR2.3  [9546, 9822)   276 cycles</title></rect>
+<rect x="567.23" y="246" width="2.51" height="26" fill="#2259A3"><title>mR2.3  [9852, 9933)   81 cycles</title></rect>
+<rect x="571.56" y="286" width="130.88" height="26" fill="url(#gap)"><title>Credit gap 3356 cycles</title></rect>
+<text x="706.497" y="284" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="12" font-weight="600">R2</text>
+<rect x="702.44" y="286" width="7.46" height="26" fill="#2259A3"><title>fixR2  [13319, 13527)   208 cycles</title></rect>
+<rect x="760.55" y="366" width="3.64" height="26" fill="#2259A3"><title>snapshotR20  [14809, 14919)   110 cycles</title></rect>
+<rect x="764.84" y="366" width="86.48" height="26" fill="#006E69"><title>normR20  [14919, 17153)   2234 cycles</title></rect>
+<text x="808.404" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R2</text>
+<rect x="851.97" y="366" width="73.22" height="26" fill="#006E69"><title>prepR20  [17153, 19047)   1894 cycles</title></rect>
+<text x="888.9" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R2</text>
+<rect x="927.00" y="406" width="7.70" height="26" fill="#7742AA"><title>q2.0  [19077, 19291)   214 cycles</title></rect>
+<rect x="760.55" y="486" width="3.64" height="26" fill="#2259A3"><title>snapshotR21  [14809, 14919)   110 cycles</title></rect>
+<rect x="764.84" y="486" width="86.48" height="26" fill="#006E69"><title>normR21  [14919, 17153)   2234 cycles</title></rect>
+<text x="808.404" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R2</text>
+<rect x="851.97" y="486" width="73.22" height="26" fill="#006E69"><title>prepR21  [17153, 19047)   1894 cycles</title></rect>
+<text x="888.9" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R2</text>
+<rect x="927.00" y="526" width="7.70" height="26" fill="#7742AA"><title>q2.1  [19077, 19291)   214 cycles</title></rect>
+<rect x="676.08" y="206" width="5.12" height="26" fill="#7742AA"><title>aP1  [12643, 12791)   148 cycles</title></rect>
+<rect x="681.85" y="206" width="0.70" height="26" fill="#7742AA"><title>bP1.0  [12791, 12815)   24 cycles</title></rect>
+<rect x="683.95" y="246" width="2.51" height="26" fill="#7742AA"><title>mP1.0  [12845, 12926)   81 cycles</title></rect>
+<rect x="710.55" y="286" width="55.46" height="26" fill="url(#gap)"><title>Credit gap 1422 cycles</title></rect>
+<text x="772.563" y="284" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="12" font-weight="600">P1</text>
+<rect x="766.01" y="286" width="12.45" height="26" fill="#7742AA"><title>fixP1  [14949, 15285)   336 cycles</title></rect>
+<rect x="925.83" y="366" width="35.23" height="26" fill="#7742AA"><title>selectP10  [19047, 19967)   920 cycles</title></rect>
+<text x="943.773" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P1</text>
+<rect x="961.71" y="366" width="58.63" height="26" fill="#AE4B16"><title>codecP10  [19967, 21487)   1520 cycles</title></rect>
+<text x="991.353" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P1</text>
+<rect x="1022.16" y="406" width="11.36" height="26" fill="#A32757"><title>out1.0  [21517, 21825)   308 cycles</title></rect>
+<rect x="925.83" y="486" width="35.23" height="26" fill="#7742AA"><title>selectP11  [19047, 19967)   920 cycles</title></rect>
+<text x="943.773" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P1</text>
+<rect x="961.71" y="486" width="58.63" height="26" fill="#AE4B16"><title>codecP11  [19967, 21487)   1520 cycles</title></rect>
+<text x="991.353" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P1</text>
+<rect x="1022.16" y="526" width="11.36" height="26" fill="#A32757"><title>out1.1  [21517, 21825)   308 cycles</title></rect>
+<rect x="682.79" y="206" width="2.63" height="26" fill="#2259A3"><title>aR3  [12815, 12899)   84 cycles</title></rect>
+<rect x="686.06" y="206" width="10.11" height="26" fill="#2259A3"><title>bR3.0  [12899, 13175)   276 cycles</title></rect>
+<rect x="698.00" y="246" width="2.51" height="26" fill="#2259A3"><title>mR3.0  [13205, 13286)   81 cycles</title></rect>
+<rect x="696.83" y="206" width="10.11" height="26" fill="#2259A3"><title>bR3.1  [13175, 13451)   276 cycles</title></rect>
+<rect x="708.76" y="246" width="2.51" height="26" fill="#2259A3"><title>mR3.1  [13481, 13562)   81 cycles</title></rect>
+<rect x="707.59" y="206" width="10.11" height="26" fill="#2259A3"><title>bR3.2  [13451, 13727)   276 cycles</title></rect>
+<rect x="719.52" y="246" width="2.51" height="26" fill="#2259A3"><title>mR3.2  [13757, 13838)   81 cycles</title></rect>
+<rect x="718.35" y="206" width="10.11" height="26" fill="#2259A3"><title>bR3.3  [13727, 14003)   276 cycles</title></rect>
+<rect x="730.29" y="246" width="2.51" height="26" fill="#2259A3"><title>mR3.3  [14033, 14114)   81 cycles</title></rect>
+<rect x="779.12" y="286" width="183.77" height="26" fill="url(#gap)"><title>Credit gap 4712 cycles</title></rect>
+<text x="966.939" y="284" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="12" font-weight="600">R3</text>
+<rect x="962.88" y="286" width="7.46" height="26" fill="#2259A3"><title>fixR3  [19997, 20205)   208 cycles</title></rect>
+<rect x="1020.99" y="366" width="3.64" height="26" fill="#2259A3"><title>snapshotR30  [21487, 21597)   110 cycles</title></rect>
+<rect x="1025.28" y="366" width="86.48" height="26" fill="#006E69"><title>normR30  [21597, 23831)   2234 cycles</title></rect>
+<text x="1068.846" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R3</text>
+<rect x="1112.41" y="366" width="73.22" height="26" fill="#006E69"><title>prepR30  [23831, 25725)   1894 cycles</title></rect>
+<text x="1149.342" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R3</text>
+<rect x="1187.45" y="406" width="7.70" height="26" fill="#7742AA"><title>q3.0  [25755, 25969)   214 cycles</title></rect>
+<rect x="1020.99" y="486" width="3.64" height="26" fill="#2259A3"><title>snapshotR31  [21487, 21597)   110 cycles</title></rect>
+<rect x="1025.28" y="486" width="86.48" height="26" fill="#006E69"><title>normR31  [21597, 23831)   2234 cycles</title></rect>
+<text x="1068.846" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R3</text>
+<rect x="1112.41" y="486" width="73.22" height="26" fill="#006E69"><title>prepR31  [23831, 25725)   1894 cycles</title></rect>
+<text x="1149.342" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">R3</text>
+<rect x="1187.45" y="526" width="7.70" height="26" fill="#7742AA"><title>q3.1  [25755, 25969)   214 cycles</title></rect>
+<rect x="936.52" y="206" width="5.12" height="26" fill="#7742AA"><title>aP2  [19321, 19469)   148 cycles</title></rect>
+<rect x="942.29" y="206" width="0.70" height="26" fill="#7742AA"><title>bP2.0  [19469, 19493)   24 cycles</title></rect>
+<rect x="944.40" y="246" width="2.51" height="26" fill="#7742AA"><title>mP2.0  [19523, 19604)   81 cycles</title></rect>
+<rect x="971.00" y="286" width="55.46" height="26" fill="url(#gap)"><title>Credit gap 1422 cycles</title></rect>
+<text x="1033.005" y="284" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="12" font-weight="600">P2</text>
+<rect x="1026.45" y="286" width="12.45" height="26" fill="#7742AA"><title>fixP2  [21627, 21963)   336 cycles</title></rect>
+<rect x="1186.28" y="366" width="35.23" height="26" fill="#7742AA"><title>selectP20  [25725, 26645)   920 cycles</title></rect>
+<text x="1204.2150000000001" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P2</text>
+<rect x="1222.15" y="366" width="58.63" height="26" fill="#AE4B16"><title>codecP20  [26645, 28165)   1520 cycles</title></rect>
+<text x="1251.795" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P2</text>
+<rect x="1282.61" y="406" width="11.36" height="26" fill="#A32757"><title>out2.0  [28195, 28503)   308 cycles</title></rect>
+<rect x="1186.28" y="486" width="35.23" height="26" fill="#7742AA"><title>selectP21  [25725, 26645)   920 cycles</title></rect>
+<text x="1204.2150000000001" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P2</text>
+<rect x="1222.15" y="486" width="58.63" height="26" fill="#AE4B16"><title>codecP21  [26645, 28165)   1520 cycles</title></rect>
+<text x="1251.795" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P2</text>
+<rect x="1282.61" y="526" width="11.36" height="26" fill="#A32757"><title>out2.1  [28195, 28503)   308 cycles</title></rect>
+<rect x="1196.96" y="206" width="5.12" height="26" fill="#7742AA"><title>aP3  [25999, 26147)   148 cycles</title></rect>
+<rect x="1202.73" y="206" width="0.70" height="26" fill="#7742AA"><title>bP3.0  [26147, 26171)   24 cycles</title></rect>
+<rect x="1204.84" y="246" width="2.51" height="26" fill="#7742AA"><title>mP3.0  [26201, 26282)   81 cycles</title></rect>
+<rect x="1209.17" y="286" width="14.16" height="26" fill="url(#gap)"><title>Credit gap 363 cycles</title></rect>
+<text x="1229.877" y="284" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="12" font-weight="600">P3</text>
+<rect x="1223.33" y="286" width="12.45" height="26" fill="#7742AA"><title>fixP3  [26675, 27011)   336 cycles</title></rect>
+<rect x="1281.43" y="366" width="35.23" height="26" fill="#7742AA"><title>selectP30  [28165, 29085)   920 cycles</title></rect>
+<text x="1299.375" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P3</text>
+<rect x="1317.32" y="366" width="58.63" height="26" fill="#AE4B16"><title>codecP30  [29085, 30605)   1520 cycles</title></rect>
+<text x="1346.955" y="384" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P3</text>
+<rect x="1377.77" y="406" width="11.36" height="26" fill="#A32757"><title>out3.0  [30635, 30943)   308 cycles</title></rect>
+<rect x="1281.43" y="486" width="35.23" height="26" fill="#7742AA"><title>selectP31  [28165, 29085)   920 cycles</title></rect>
+<text x="1299.375" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P3</text>
+<rect x="1317.32" y="486" width="58.63" height="26" fill="#AE4B16"><title>codecP31  [29085, 30605)   1520 cycles</title></rect>
+<text x="1346.955" y="504" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" fill="white" font-size="13" font-weight="600">P3</text>
+<rect x="1377.77" y="526" width="11.36" height="26" fill="#A32757"><title>out3.1  [30635, 30943)   308 cycles</title></rect>
+<rect x="33.00" y="572" width="1375.00" height="1" fill="#D9E5EB"><title></title></rect>
+<text x="33" y="604" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#182F45" font-size="19" font-weight="700">R0 → R1 → P0 → R2 → P1 → R3 → P2 → P3</text>
+<text x="33" y="632" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="16" font-weight="400">P0 lands at cycle 9,054 while both AIVs normalize R1. They start selecting P0 at 12,369, then free the landing for R2 before coding labels.</text>
+<text x="33" y="657" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" fill="#425E72" font-size="16" font-weight="400">The hatched intervals delay the producer. With equal lane budgets they leave no late READY on the AIV path after R0.</text>
+</svg>

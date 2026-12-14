@@ -1,0 +1,34 @@
+{
+  "status": "static_pc_map_for_dynamic_trace_binding",
+  "elf_sha256": "4b31e53ebc1391e4ebe42d4dc22271700e893bcc30b1bb7946160d74af4c4ee6",
+  "cube_isa_sha256": "086918a6d954c103ae5a998dcdc3c19a5e61e7fb0c4bf108997ce4e7df56ad09",
+  "vector_isa_sha256": "cfa62cebaf09573e38b48c001819d00c1ad37825b91cb16a733b38b70b419ad2",
+  "scope": "Stock same-ELF 1C2V, one MIX triplet, S4 rotated FP32 payload, full strip identities from runtime byte offsets and Mode 4 counter epochs",
+  "cube": {
+    "cold_pi_mte2": ["0x25c", "0x268", "0x278", "0x288"],
+    "raw_mte2": ["0x2d4", "0x454", "0x5dc"],
+    "l0a_load": ["0x380", "0x4ec"],
+    "mmad_by_parity": [["0x3b8", "0x3d8", "0x3f4", "0x400"], ["0x52c", "0x550", "0x574", "0x588"]],
+    "fix_whole_fp32": ["0x330", "0x4c4", "0x694", "0x6e8"],
+    "ready_both_by_path": [["0x338", "0x340"], ["0x6f4", "0x6fc"]],
+    "reuse_wait_both_by_path": [["0x484", "0x488"], ["0x604", "0x608"], ["0x650", "0x654"], ["0x6a8", "0x6ac"]],
+    "mte2_fix_set_wait_by_path": [["0x300", "0x31c"], ["0x48c", "0x4b0"], ["0x66c", "0x684"], ["0x6b4", "0x6d0"]],
+    "final_wait_both": ["0x714", "0x720"],
+    "mte2_scalar_join": ["0x764", "0x768"],
+    "fix_scalar_join": ["0x75c", "0x760"],
+    "frame": "Execution start bound of raw MTE2 for strip i through whole Fixpipe write and retirement of both ready publications",
+    "identity": "Raw GM payload offset 8192*i, workspace offset 16384*(i%4), ready AIC IDs i%4 and 16+i%4"
+  },
+  "vector_each_aiv": {
+    "ready_dma_return_by_path": [["0x5e4", "0x620", "0x628"], ["0x1444", "0x1470", "0x1478"], ["0x149c", "0x14a4", "0x14ac"], ["0x2a18", "0x2a44", "0x2a54"], ["0x31d4", "0x31fc", "0x3208"]],
+    "labels_mte3": ["0x13e0", "0x2aac", "0x3260", "0x3928", "0x4714"],
+    "sigma_mte3": ["0x1404", "0x2ad4", "0x3280", "0x394c", "0x4738"],
+    "frame": "Ready MTE2 wait release plus execution start bound of corresponding half-rotation input DMA through final label MTE3 retirement for the same strip",
+    "identity": "DMA workspace offset 16384*(i%4)+8192*lane, labels offset 1024*i+512*lane, sigma offset 64*i+32*lane, local ready i%4 and return 4+i%4"
+  },
+  "semantics": {
+    "alignment": "Join by logical strip and per-leg ring epoch, not nearest timestamp. The 1-, 4- and 8-strip branches share some PCs and repeat others.",
+    "start_bounds": "Label observed issue, FIFO pop, active execution and retirement separately. If only pop/retirement are present, bound execution start between the later of pop and required predecessor retirements and the command retirement, or tighten with same-ELF activation evidence. Do not equate FIFO pop with start by default.",
+    "aggregation": "For interior t=1..N-2 compare Rotation(t) with each Search(t-1), their union and their joint intersection. Retain the lower and upper frame timing where starts are bounded, raw and causally exposed idle, and the unique union of intervals separately from any frame-weighted mean. Report (T8-T4)/4 from completed matched LOGOFF runs against 17058 ticks per strip. Frame envelopes cannot certify engine duty."
+  }
+}

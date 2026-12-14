@@ -1,0 +1,66 @@
+[
+  {
+    "file": "C:\\ascend-kernel-skills\\ascend-software-pipeline-architecture\\SKILL.md",
+    "sha256": "AC0B600488EFCDEF1A4B8DBC50094A952E43CEF4F13C6E33C3A155A1EDC32CAA"
+  },
+  {
+    "file": "C:\\ascend-kernel-skills\\ascend-mix-aic-aiv-dualdst\\SKILL.md",
+    "sha256": "434DDD485935F2D85856EDA30383D0587A9D8678BEA15926B26EE7911003E36E"
+  },
+  {
+    "file": "C:\\ascend-kernel-skills\\ascend-pipelined-kernel-and-fast-verify\\SKILL.md",
+    "sha256": "8D4D323E03B64EA4979514122C136C4CE7E364D66B1BA9B3933FC0A064E2CCED"
+  },
+  {
+    "file": "C:\\ascend-kernel-skills\\ascend-950pr-vector-simd\\SKILL.md",
+    "sha256": "506F8B2411B293A37D505B8B1913540BC99F83FF52CB99B356079E2923C9E911"
+  },
+  {
+    "file": "C:\\ascend-kernel-skills\\ascend-351x-simt-simd-hybrid\\SKILL.md",
+    "sha256": "B5772683858A63810F0D9BF4988892A7BD7AF47E2CD41344238F5615DE199CB7"
+  },
+  {
+    "file": "C:\\ascend-kernel-skills\\ascend-950pr-simt-dynamic-ub\\SKILL.md",
+    "sha256": "35E3C5FE177EE459651879E7453EED50530DF9E97B5A484F09518801E9AE0955"
+  },
+  {
+    "file": "C:\\ascend-kernel-skills\\ascend-hardware-free-sparse-verification\\SKILL.md",
+    "sha256": "FB2F5863094630F9CEC25C782023D6D02F116DFA7AD9AB81B6B3D5A12014B5E4"
+  },
+  {
+    "file": "C:\\PipeSim\\ASCEND_950_ARCHITECTURE.md",
+    "sha256": "2F95A28BCB430871882DDD2F6C9E82F9E404D5B3D644CA187B18BE313FF9D9CF"
+  },
+  {
+    "file": "C:\\PipeSim\\profiles\\ascend950pr.json",
+    "sha256": "43683922C4F589320977A5D54841238490D7F1CA432232D697B0ED3AC0D8E895"
+  },
+  {
+    "file": "HANDOFF_STATE.md",
+    "sha256": "0FD39FF453EAF42A220998E83A9843FEAA83D2B4BC80F53F8F062D8029BCDEB2"
+  },
+  {
+    "file": "reports\\e8_pipeline_evolution_20261210\\wave6\\FINAL_REPORT.md",
+    "sha256": "C3B1281A16694802F1F1F7EC4447AC68468A4112021D02471B067B85ECFA3791"
+  },
+  {
+    "file": "reports\\e8_pipeline_evolution_20261210\\wave6\\slot-01\\rot-aic-m64-v1\\CASE8_GANTT.png",
+    "sha256": "D872A08CE6CC1E640A53F89F3AE7CD07D6725680430085F7749B15FDC40B6AE1"
+  },
+  {
+    "file": "reports\\e8_pipeline_evolution_20261210\\wave6\\slot-01\\rot-aic-m64-v1\\CASE8_FRAME_METRICS.json",
+    "sha256": "EC2ACCA1ED74D6C441B78563A8B759903070C12C1241AAFF5B7B6DEA0E343E46"
+  },
+  {
+    "file": "reports\\e8_nextgen_20261214\\TRACK1_SYNC.md",
+    "sha256": "BB63AFC7E0F15F5CFDDA2AE04AF7B519248E8355AEE2B9F3A3E0FA47BA13AB52"
+  },
+  {
+    "file": "reports\\e8_nextgen_20261214\\TRACK2_PIPES.md",
+    "sha256": "C8C407C63BB32F5376A2945EC115926D55C2EFDC7E9177BC1BDE9AB5C87B15B3"
+  },
+  {
+    "file": "reports\\e8_nextgen_20261214\\SPEC.md",
+    "sha256": "360A106F0950C37D5B8C54A2D168FEB7707C1B94B22DCFC2C89875C668D1F1E5"
+  }
+]

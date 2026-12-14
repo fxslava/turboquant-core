@@ -1,0 +1,11 @@
+# P16 implementation
+
+The [simulation entry](source/tests/sim/kernel/e8_pipeline.cpp) takes the same arguments as the [shared driver](../slot-02/e8_fullorbit_runner_rot_hybrid.cpp). The reserved input holds 13,824 immutable bytes. The two AIVs each copy the final 13,312 bytes once. The AIC copies the leading 512 bytes directly into its ZN panel. The AIC never issues a GM store for activation data.
+
+The [Cube schedule](source/e8_rot_cube.h) performs four BF16 rotation products with FP32 accumulation and one native FP32 projection per strip. The projection borrows the first 512 bytes of the parity-selected L0B half under the same M-to-MTE1 credit used by rotation panels. AIC issues the first rotation before the one scalar BOOT wait. Q_FREE and Q_READY use the MTE1 and MTE3 routes. FIX receives the final FREE on its usual FIFO.
+
+The [UB map](source/e8_wave5_vector_layout.h) requires **99,840 bytes per AIV** at launch. Relative to the design sketch, the normalized SoA uses 1,056 bytes per plane. A 2,048-byte scratch area at 96,896 holds one batch of canonical magnitudes, leaving 896 bytes addressable above the last view. Each vector lane packs its 256 queries into its own 8,192-byte half of the same AIC L1 slot. A single NZ K-block spans all eight FP32 columns. [Register interleaves](source/e8_projection.h) transpose eight planes into query rows in three stages. Four inverse stages recover 16 projected columns from 64 contiguous rows. Strict ascending-ID selection merges four two-term scores with these projections before [restoration and exact lookup](source/e8_codec.h).
+
+[Build receipt](BUILD_RECEIPT.json) · [compiler resource log](build.log) · [static instruction counts and hashes](isa-v1/isa.json) · [host layout replay](LAYOUT.json) · [model receipts](../results/p16/)
+
+The [host replay](verify_layout.py) reads the actual C++ register operand lists and tests both slot addresses and lane halves. It checks tagged rows, a swapped-lane control, sentinel preservation, channel selection and all 4,096 regular labels. Host NumPy can change individual dot products when the product shape changes. The test records the largest delta and checks the winning channels for both shapes. The model receipts separately test the compiled kernel. Static instruction counts include clones and branches and do not measure runtime work.

@@ -1,0 +1,15 @@
+{
+  "direct": {
+    "count": 4096,
+    "channel_mismatch": 0,
+    "label_mismatch": 0
+  },
+  "projection_np_fp32": {
+    "count": 4096,
+    "channel_mismatch": 0,
+    "label_mismatch": 0
+  },
+  "pack_lane_order": true,
+  "select_lane_order": true,
+  "aux_sha256": "885623de7fa4237dc1865b0b036dc6d862a0045be99308bb48f5a3259ece3ac0"
+}

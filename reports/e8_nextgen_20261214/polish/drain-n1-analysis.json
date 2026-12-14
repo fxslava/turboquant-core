@@ -1,0 +1,292 @@
+{
+  "name": "drain",
+  "n": 1,
+  "active": 16833,
+  "total": 20821,
+  "elf": "95b739fa0e8662e06cfa40eb168073ecc7c6d1a23ba8acf9efd190fe6ef623b7",
+  "native": "/home/dmin/work/e8_polish_20261214/slot-05/runs/drain-n1-trace-20261214T075152Z/actual",
+  "cube": {
+    "mmad": [
+      [
+        8163,
+        "dtype:BF16F32"
+      ],
+      [
+        8292,
+        "dtype:BF16F32"
+      ],
+      [
+        8421,
+        "dtype:BF16F32"
+      ],
+      [
+        8550,
+        "dtype:BF16F32"
+      ]
+    ],
+    "fix": [
+      8668
+    ],
+    "boot": [
+      1942
+    ],
+    "events": [
+      [
+        1942,
+        "WAIT_FLAG_DEV.S",
+        "PIPE:SCALAR, XT:X8=0x8, "
+      ],
+      [
+        9275,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X1=0xa, "
+      ]
+    ],
+    "waits": [
+      {
+        "id": 8,
+        "pop": 1942,
+        "retire": 1942,
+        "span": 0
+      },
+      {
+        "id": 10,
+        "pop": 1956,
+        "retire": 9275,
+        "span": 7319
+      }
+    ],
+    "rotation": [
+      8668
+    ],
+    "projection": []
+  },
+  "lanes": [
+    {
+      "vf": [
+        [
+          9147,
+          "SnapshotVF",
+          463
+        ],
+        [
+          11057,
+          "NormalizeSchedule",
+          1861
+        ],
+        [
+          11752,
+          "CanonicalVF",
+          665
+        ],
+        [
+          12885,
+          "MipsVF",
+          1095
+        ],
+        [
+          13593,
+          "RestoreVF",
+          672
+        ],
+        [
+          14236,
+          "LookupVF",
+          605
+        ],
+        [
+          14997,
+          "CanonicalVF",
+          734
+        ],
+        [
+          15402,
+          "MipsVF",
+          387
+        ],
+        [
+          15579,
+          "RestoreVF",
+          155
+        ],
+        [
+          15771,
+          "LookupVF",
+          169
+        ],
+        [
+          16028,
+          "CanonicalVF",
+          234
+        ],
+        [
+          16430,
+          "MipsVF",
+          390
+        ],
+        [
+          16610,
+          "RestoreVF",
+          160
+        ],
+        [
+          16826,
+          "LookupVF",
+          194
+        ],
+        [
+          17077,
+          "CanonicalVF",
+          229
+        ],
+        [
+          17486,
+          "MipsVF",
+          387
+        ],
+        [
+          17656,
+          "RestoreVF",
+          157
+        ],
+        [
+          17858,
+          "LookupVF",
+          184
+        ]
+      ],
+      "labels": [
+        18456
+      ],
+      "sigma": [
+        18458
+      ],
+      "q": [],
+      "intervals": [],
+      "waits": [
+        {
+          "id": 9,
+          "pop": 8677,
+          "retire": 8677,
+          "span": 0
+        }
+      ],
+      "within_vf": {}
+    },
+    {
+      "vf": [
+        [
+          9264,
+          "SnapshotVF",
+          580
+        ],
+        [
+          11209,
+          "NormalizeSchedule",
+          1896
+        ],
+        [
+          11934,
+          "CanonicalVF",
+          695
+        ],
+        [
+          13106,
+          "MipsVF",
+          1134
+        ],
+        [
+          13785,
+          "RestoreVF",
+          643
+        ],
+        [
+          14455,
+          "LookupVF",
+          632
+        ],
+        [
+          15199,
+          "CanonicalVF",
+          717
+        ],
+        [
+          15604,
+          "MipsVF",
+          387
+        ],
+        [
+          15783,
+          "RestoreVF",
+          157
+        ],
+        [
+          15988,
+          "LookupVF",
+          182
+        ],
+        [
+          16245,
+          "CanonicalVF",
+          234
+        ],
+        [
+          16647,
+          "MipsVF",
+          390
+        ],
+        [
+          16827,
+          "RestoreVF",
+          160
+        ],
+        [
+          17043,
+          "LookupVF",
+          194
+        ],
+        [
+          17294,
+          "CanonicalVF",
+          229
+        ],
+        [
+          17703,
+          "MipsVF",
+          387
+        ],
+        [
+          17873,
+          "RestoreVF",
+          157
+        ],
+        [
+          18080,
+          "LookupVF",
+          189
+        ]
+      ],
+      "labels": [
+        18606
+      ],
+      "sigma": [
+        18612
+      ],
+      "q": [],
+      "intervals": [],
+      "waits": [
+        {
+          "id": 9,
+          "pop": 8677,
+          "retire": 8677,
+          "span": 0
+        }
+      ],
+      "within_vf": {}
+    }
+  ],
+  "paired_labels": [
+    18606
+  ],
+  "interior_label_delta": []
+}

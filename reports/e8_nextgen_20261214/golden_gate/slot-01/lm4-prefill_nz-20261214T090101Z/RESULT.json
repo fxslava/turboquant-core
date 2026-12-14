@@ -1,0 +1,14 @@
+{
+  "suite": "prefill_nz",
+  "exit": 0,
+  "status": "PASS",
+  "elf": "5c9a1e2d0d34867386a11e2164610af9b7d0e695c2d2d96dcaa1adfcadb4aa6d",
+  "wall_s": 138.993746847,
+  "summary": [
+    "52:   key cache                     1179648/1179648 bytes bit-exact",
+    "52:   value cache                   1179648/1179648 bytes bit-exact",
+    "52:   scale cache                     18424/18432 floats bit-exact, plus 8 zero-row floats at the diagnosed 2^-6 vs 1.0 convention",
+    "52: PASS prefill (nz): the kernel's cache image is bit-identical to the PyTorch golden's, including every unwritten page's guard fill, except the named zero-row scale convention counted above",
+    "52: [INFO] Total tick: 33984"
+  ]
+}

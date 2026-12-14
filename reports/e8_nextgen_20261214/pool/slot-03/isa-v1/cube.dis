@@ -1,0 +1,1044 @@
+
+/work/e8_pipeline-cce-hiipu64-hisilicon-cce-dav-c310-cube.o:	file format elf64-hiipu
+
+Disassembly of section .text:
+
+0000000000000000 <e8_wave5_full_mix_aic>:
+       0:				02004880	MOV		X0, PARA_BASE
+       4:				07c10000	MOVK 		X0, #0, #3
+       8:				08c00000	DC_PRELOADI	[X0], #0
+       c:				08c00040	DC_PRELOADI	[X0], #64
+      10:				073afe60	MOVI 		X29, #65120
+      14:				077b000f	MOVK 		X29, #15, #1
+      18:				029e3880	MOV		X15, SYS_VA_BASE
+      1c:				02224880	MOV		X17, PARA_BASE
+      20:				003bd781	ADD.s64 	X29, X29, X15
+      24:				021f0880	MOV		X15, COREID
+      28:				07207fff	MOVI 		X16, #32767
+      2c:				026202b4	SHRI.u64 	X17, #52
+      30:				00def80a	AND.b64  	X15, X15, X16
+      34:				08231002	ADDI 	X17, X17, #2
+      38:				02e2020e	SHLI.b64 	X17, #14
+      3c:				081ef001	ADDI 	X15, X15, #1
+      40:				003af884	MADD.s64 	X29, X15, X17
+      44:				083dd730	ADDI 	X30, X29, #1840
+      48:				02044880	MOV		X2, PARA_BASE
+      4c:				07c50000	MOVK 		X2, #0, #3
+      50:				1c802044	LD_IO.b32 		X0, [X2], #68, #0
+      54:				07020040	MOVI 		X1, #64
+      58:				0000009e	CMP.NE.s64	X0, X1
+      5c:				40200002	JUMPCI 		#100 <e8_wave5_full_mix_aic+0x64>
+      60:				40000005	JUMPI 		#116 <e8_wave5_full_mix_aic+0x74>
+      64:				070003ed	MOVI 		X0, #1005
+      68:				07410000	MOVK 		X0, #0, #1
+      6c:				07810000	MOVK 		X0, #0, #2
+      70:				40020000	JUMP 		X0
+      74:				0800203c	ADDI 	X0, X2, #60
+      78:				0c800080	LDP.b32 	X0, X1, [X0], #0
+      7c:				0000101e	CMP.NE.s64	X1, X0
+      80:				40200002	JUMPCI 		#136 <e8_wave5_full_mix_aic+0x88>
+      84:				40000005	JUMPI 		#152 <e8_wave5_full_mix_aic+0x98>
+      88:				070003e4	MOVI 		X0, #996
+      8c:				07410000	MOVK 		X0, #0, #1
+      90:				07810000	MOVK 		X0, #0, #2
+      94:				40020000	JUMP 		X0
+      98:				1c882038	LD_IO.b32 		X4, [X2], #56, #0
+      9c:				02024800	MOV 		X1, X4
+      a0:				02c20204	SHLI.b64 	X1, #4
+      a4:				02821a00	ZEROEXT.u32 	X1, X1
+      a8:				0000101e	CMP.NE.s64	X1, X0
+      ac:				40200002	JUMPCI 		#180 <e8_wave5_full_mix_aic+0xb4>
+      b0:				40000005	JUMPI 		#196 <e8_wave5_full_mix_aic+0xc4>
+      b4:				070003d9	MOVI 		X0, #985
+      b8:				07410000	MOVK 		X0, #0, #1
+      bc:				07810000	MOVK 		X0, #0, #2
+      c0:				40020000	JUMP 		X0
+      c4:				08804001	SUBI 	X0, X4, #1
+      c8:				02800a00	ZEROEXT.u32 	X0, X0
+      cc:				07020007	MOVI 		X1, #7
+      d0:				004000be	CMP.GT.u64	X0, X1
+      d4:				40200002	JUMPCI 		#220 <e8_wave5_full_mix_aic+0xdc>
+      d8:				40000005	JUMPI 		#236 <e8_wave5_full_mix_aic+0xec>
+      dc:				070003cf	MOVI 		X0, #975
+      e0:				07410000	MOVK 		X0, #0, #1
+      e4:				07810000	MOVK 		X0, #0, #2
+      e8:				40020000	JUMP 		X0
+      ec:				02001880	MOV		X0, BLOCKID
+      f0:				02820a00	ZEROEXT.u32 	X1, X0
+      f4:				07000000	MOVI 		X0, #0
+      f8:				0000101e	CMP.NE.s64	X1, X0
+      fc:				40200002	JUMPCI 		#260 <e8_wave5_full_mix_aic+0x104>
+     100:				40000005	JUMPI 		#276 <e8_wave5_full_mix_aic+0x114>
+     104:				070003c5	MOVI 		X0, #965
+     108:				07410000	MOVK 		X0, #0, #1
+     10c:				07810000	MOVK 		X0, #0, #2
+     110:				40020000	JUMP 		X0
+     114:				0cda2080	LDP.b64 	X13, X1, [X2], #0
+     118:				1cc62018	LD_IO.b64 		X3, [X2], #24, #0
+     11c:				1cdc2030	LD_IO.b64 		X14, [X2], #48, #0
+     120:				02043880	MOV		X2, CTRL
+     124:				070a0006	MOVI 		X5, #6
+     128:				02c45400	SBITSET0.b64  	X2, X5
+     12c:				070a0007	MOVI 		X5, #7
+     130:				02c45400	SBITSET0.b64  	X2, X5
+     134:				070a0008	MOVI 		X5, #8
+     138:				02c45400	SBITSET0.b64  	X2, X5
+     13c:				020f0880	MOV		X7, COREID
+     140:				07107fff	MOVI 		X8, #32767
+     144:				02062900	MOV		CTRL, X2
+     148:				00ce740a	AND.b64  	X7, X7, X8
+     14c:				02104880	MOV		X8, PARA_BASE
+     150:				02043880	MOV		X2, CTRL
+     154:				070a0038	MOVI 		X5, #56
+     158:				070c0000	MOVI 		X6, #0
+     15c:				025002b4	SHRI.u64 	X8, #52
+     160:				02c45400	SBITSET0.b64  	X2, X5
+     164:				028a3880	MOV		X5, SYS_VA_BASE
+     168:				074d0010	MOVK 		X6, #16, #1
+     16c:				08108002	ADDI 	X8, X8, #2
+     170:				02d0020e	SHLI.b64 	X8, #14
+     174:				000a5301	ADD.s64 	X5, X5, X6
+     178:				000a7404	MADD.s64 	X5, X7, X8
+     17c:				02062900	MOV		CTRL, X2
+     180:				00045401	ADD.s64 	X2, X5, X8
+     184:				08842140	SUBI 	X2, X2, #320
+     188:				08042000	ADDI 	X2, X2, #0
+     18c:				070a3c00	MOVI 		X5, #15360
+     190:				034a2000	ST_IO.b16 		X5, [X2], #0, #0
+     194:				070a0000	MOVI 		X5, #0
+     198:				02043880	MOV		X2, CTRL
+     19c:				07cb0001	MOVK 		X5, #1, #3
+     1a0:				00c4228a	AND.b64  	X2, X2, X5
+     1a4:				070a0008	MOVI 		X5, #8
+     1a8:				07cb1000	MOVK 		X5, #4096, #3
+     1ac:				00c4228b	OR.b64  	X2, X2, X5
+     1b0:				02062900	MOV		CTRL, X2
+     1b4:				071e0000	MOVI 		X15, #0
+     1b8:				021a0900	MOV		PADDING, X0
+     1bc:				07040024	MOVI 		X2, #36
+     1c0:				02b42900	MOV		ST_ATOMIC_CFG, X2
+     1c4:				029e8880	MOV		X15, SYS_CNT
+     1c8:				02043880	MOV		X2, CTRL
+     1cc:				070a002e	MOVI 		X5, #46
+     1d0:				070e0001	MOVI 		X7, #1
+     1d4:				02c45400	SBITSET0.b64  	X2, X5
+     1d8:				074f0001	MOVK 		X7, #1, #1
+     1dc:				07140800	MOVI 		X10, #2048
+     1e0:				02062900	MOV		CTRL, X2
+     1e4:				078f0040	MOVK 		X7, #64, #2
+     1e8:				07040000	MOVI 		X2, #0
+     1ec:				07450000	MOVK 		X2, #0, #1
+     1f0:				070c0100	MOVI 		X6, #256
+     1f4:				07d50040	MOVK 		X10, #64, #3
+     1f8:				02fe7900	MOV		MTE2_NZ_PARA, X7
+     1fc:				070a8000	MOVI 		X5, #32768
+     200:				6a041519	MOV_OUT_TO_L1_MULTI_DN2NZ.b16 	[X2], [X1], X10, X6
+     204:				00101281	ADD.s64 	X8, X1, X5
+     208:				00122281	ADD.s64 	X9, X2, X5
+     20c:				02fe7900	MOV		MTE2_NZ_PARA, X7
+     210:				6a128519	MOV_OUT_TO_L1_MULTI_DN2NZ.b16 	[X9], [X8], X10, X6
+     214:				07100000	MOVI 		X8, #0
+     218:				07510001	MOVK 		X8, #1, #1
+     21c:				00161401	ADD.s64 	X11, X1, X8
+     220:				00102401	ADD.s64 	X8, X2, X8
+     224:				02fe7900	MOV		MTE2_NZ_PARA, X7
+     228:				6a10b519	MOV_OUT_TO_L1_MULTI_DN2NZ.b16 	[X8], [X11], X10, X6
+     22c:				07168000	MOVI 		X11, #32768
+     230:				07570001	MOVK 		X11, #1, #1
+     234:				00181581	ADD.s64 	X12, X1, X11
+     238:				00022581	ADD.s64 	X1, X2, X11
+     23c:				02fe7900	MOV		MTE2_NZ_PARA, X7
+     240:				070e0020	MOVI 		X7, #32
+     244:				07160010	MOVI 		X11, #16
+     248:				6a02c519	MOV_OUT_TO_L1_MULTI_DN2NZ.b16 	[X1], [X12], X10, X6
+     24c:				074f0002	MOVK 		X7, #2, #1
+     250:				07140200	MOVI 		X10, #512
+     254:				07970004	MOVK 		X11, #4, #2
+     258:				000e2381	ADD.s64 	X7, X2, X7
+     25c:				07d50002	MOVK 		X10, #2, #3
+     260:				07d70400	MOVK 		X11, #1024, #3
+     264:				740e35aa	MOV_OUT_TO_L1_ALIGN_V2.b32	[X7], [X3], X11, X10
+     268:				40a20e00	SET_FLAG.MTE1.MTE2  	X0 <e8_wave5_full_mix_aic+0x3>
+     26c:				40a20980	SET_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     270:				07060004	MOVI 		X3, #4
+     274:				40a22900	SET_FLAG.F.M  	X0 <e8_wave5_full_mix_aic+0xa>
+     278:				40a2098c	SET_FLAG.M.MTE1  	X3 <e8_wave5_full_mix_aic+0x2>
+     27c:				07140002	MOVI 		X10, #2
+     280:				40a2290c	SET_FLAG.F.M  	X3 <e8_wave5_full_mix_aic+0xa>
+     284:				070e0003	MOVI 		X7, #3
+     288:				40a209a8	SET_FLAG.M.MTE1  	X10 <e8_wave5_full_mix_aic+0x2>
+     28c:				07160001	MOVI 		X11, #1
+     290:				07060240	MOVI 		X3, #576
+     294:				40a2099c	SET_FLAG.M.MTE1  	X7 <e8_wave5_full_mix_aic+0x2>
+     298:				07570001	MOVK 		X11, #1, #1
+     29c:				07470002	MOVK 		X3, #2, #1
+     2a0:				07182000	MOVI 		X12, #8192
+     2a4:				40c20e00	WAIT_FLAG.MTE1.MTE2  	X0 <e8_wave5_full_mix_aic+0x3>
+     2a8:				07970010	MOVK 		X11, #16, #2
+     2ac:				00062181	ADD.s64 	X3, X2, X3
+     2b0:				07d90010	MOVK 		X12, #16, #3
+     2b4:				02feb900	MOV		MTE2_NZ_PARA, X11
+     2b8:				03dbe8c8	ST_IO.b64 		X13, [X30], #-1848, #0
+     2bc:				0040452e	CMP.LT.u64	X4, X10
+     2c0:				6b06d619	MOV_OUT_TO_L1_MULTI_ND2NZ.b16 	[X3], [X13], X12, X6
+     2c4:				40a21180	SET_FLAG.MTE2.MTE1  	X0 <e8_wave5_full_mix_aic+0x4>
+     2c8:				40200012	JUMPCI 		#784 <e8_wave5_full_mix_aic+0x310>
+     2cc:				1ce1e8c8	LD_IO.b64 		X16, [X30], #-1848, #0
+     2d0:				07000001	MOVI 		X0, #1
+     2d4:				40a20e00	SET_FLAG.MTE1.MTE2  	X0 <e8_wave5_full_mix_aic+0x3>
+     2d8:				40a20980	SET_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     2dc:				071a0005	MOVI 		X13, #5
+     2e0:				40a22900	SET_FLAG.F.M  	X0 <e8_wave5_full_mix_aic+0xa>
+     2e4:				40a209b4	SET_FLAG.M.MTE1  	X13 <e8_wave5_full_mix_aic+0x2>
+     2e8:				40a22934	SET_FLAG.F.M  	X13 <e8_wave5_full_mix_aic+0xa>
+     2ec:				40c20e00	WAIT_FLAG.MTE1.MTE2  	X0 <e8_wave5_full_mix_aic+0x3>
+     2f0:				02feb900	MOV		MTE2_NZ_PARA, X11
+     2f4:				07162260	MOVI 		X11, #8800
+     2f8:				071a2000	MOVI 		X13, #8192
+     2fc:				07570002	MOVK 		X11, #2, #1
+     300:				00162581	ADD.s64 	X11, X2, X11
+     304:				001b0681	ADD.s64 	X13, X16, X13
+     308:				6b16d619	MOV_OUT_TO_L1_MULTI_ND2NZ.b16 	[X11], [X13], X12, X6
+     30c:				40a21180	SET_FLAG.MTE2.MTE1  	X0 <e8_wave5_full_mix_aic+0x4>
+     310:				07000000	MOVI 		X0, #0
+     314:				07160001	MOVI 		X11, #1
+     318:				07180000	MOVI 		X12, #0
+     31c:				40c20980	WAIT_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     320:				070c0000	MOVI 		X6, #0
+     324:				07570001	MOVK 		X11, #1, #1
+     328:				07991001	MOVK 		X12, #4097, #2
+     32c:				40c21180	WAIT_FLAG.MTE2.MTE1  	X0 <e8_wave5_full_mix_aic+0x4>
+     330:				6c4c362c	LOAD_L1_TO_L0A_2DV2.b16 	[X6], [X3], X12, X11, #0
+     334:				40a20e00	SET_FLAG.MTE1.MTE2  	X0 <e8_wave5_full_mix_aic+0x3>
+     338:				40a20d00	SET_FLAG.MTE1.M  	X0 <e8_wave5_full_mix_aic+0x3>
+     33c:				40c22900	WAIT_FLAG.F.M  	X0 <e8_wave5_full_mix_aic+0xa>
+     340:				07160004	MOVI 		X11, #4
+     344:				07180000	MOVI 		X12, #0
+     348:				40c20d00	WAIT_FLAG.MTE1.M  	X0 <e8_wave5_full_mix_aic+0x3>
+     34c:				07060000	MOVI 		X3, #0
+     350:				07570004	MOVK 		X11, #4, #1
+     354:				07991004	MOVK 		X12, #4100, #2
+     358:				40c209a8	WAIT_FLAG.M.MTE1  	X10 <e8_wave5_full_mix_aic+0x2>
+     35c:				6c46262d	LOAD_L1_TO_L0B_2DV2.b16 	[X3], [X2], X12, X11, #0
+     360:				40a20d28	SET_FLAG.MTE1.M  	X10 <e8_wave5_full_mix_aic+0x3>
+     364:				001a3281	ADD.s64 	X13, X3, X5
+     368:				40c2099c	WAIT_FLAG.M.MTE1  	X7 <e8_wave5_full_mix_aic+0x2>
+     36c:				6c5a962d	LOAD_L1_TO_L0B_2DV2.b16 	[X13], [X9], X12, X11, #0
+     370:				07120010	MOVI 		X9, #16
+     374:				07534010	MOVK 		X9, #16400, #1
+     378:				40a20d1c	SET_FLAG.MTE1.M  	X7 <e8_wave5_full_mix_aic+0x3>
+     37c:				070a0000	MOVI 		X5, #0
+     380:				074b0000	MOVK 		X5, #0, #1
+     384:				07d3a000	MOVK 		X9, #40960, #3
+     388:				40c20d28	WAIT_FLAG.MTE1.M  	X10 <e8_wave5_full_mix_aic+0x3>
+     38c:				f04a61a5	MMAD.bf162f32	[X5], [X6], [X3], X9
+     390:				40a209a8	SET_FLAG.M.MTE1  	X10 <e8_wave5_full_mix_aic+0x2>
+     394:				40c209a8	WAIT_FLAG.M.MTE1  	X10 <e8_wave5_full_mix_aic+0x2>
+     398:				6c46862d	LOAD_L1_TO_L0B_2DV2.b16 	[X3], [X8], X12, X11, #0
+     39c:				07101000	MOVI 		X8, #4096
+     3a0:				40a20d28	SET_FLAG.MTE1.M  	X10 <e8_wave5_full_mix_aic+0x3>
+     3a4:				00105401	ADD.s64 	X8, X5, X8
+     3a8:				40c20d1c	WAIT_FLAG.MTE1.M  	X7 <e8_wave5_full_mix_aic+0x3>
+     3ac:				f05066a5	MMAD.bf162f32	[X8], [X6], [X13], X9
+     3b0:				40a2099c	SET_FLAG.M.MTE1  	X7 <e8_wave5_full_mix_aic+0x2>
+     3b4:				40c2099c	WAIT_FLAG.M.MTE1  	X7 <e8_wave5_full_mix_aic+0x2>
+     3b8:				6c5a162d	LOAD_L1_TO_L0B_2DV2.b16 	[X13], [X1], X12, X11, #0
+     3bc:				07022000	MOVI 		X1, #8192
+     3c0:				40a20d1c	SET_FLAG.MTE1.M  	X7 <e8_wave5_full_mix_aic+0x3>
+     3c4:				00025081	ADD.s64 	X1, X5, X1
+     3c8:				40c20d28	WAIT_FLAG.MTE1.M  	X10 <e8_wave5_full_mix_aic+0x3>
+     3cc:				f04261a5	MMAD.bf162f32	[X1], [X6], [X3], X9
+     3d0:				07023000	MOVI 		X1, #12288
+     3d4:				40a209a8	SET_FLAG.M.MTE1  	X10 <e8_wave5_full_mix_aic+0x2>
+     3d8:				00025081	ADD.s64 	X1, X5, X1
+     3dc:				40c20d1c	WAIT_FLAG.MTE1.M  	X7 <e8_wave5_full_mix_aic+0x3>
+     3e0:				f04266a5	MMAD.bf162f32	[X1], [X6], [X13], X9
+     3e4:				40a2099c	SET_FLAG.M.MTE1  	X7 <e8_wave5_full_mix_aic+0x2>
+     3e8:				004043ae	CMP.LT.u64	X4, X7
+     3ec:				40a20980	SET_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     3f0:				40a24900	SET_FLAG.M.F  	X0 <e8_wave5_full_mix_aic+0x2>
+     3f4:				40200011	JUMPCI 		#1080 <e8_wave5_full_mix_aic+0x438>
+     3f8:				1ccfe8c8	LD_IO.b64 		X7, [X30], #-1848, #0
+     3fc:				07024000	MOVI 		X1, #16384
+     400:				40c20e00	WAIT_FLAG.MTE1.MTE2  	X0 <e8_wave5_full_mix_aic+0x3>
+     404:				07122000	MOVI 		X9, #8192
+     408:				07100100	MOVI 		X8, #256
+     40c:				07d30010	MOVK 		X9, #16, #3
+     410:				00027081	ADD.s64 	X1, X7, X1
+     414:				070e0001	MOVI 		X7, #1
+     418:				074f0001	MOVK 		X7, #1, #1
+     41c:				078f0010	MOVK 		X7, #16, #2
+     420:				02fe7900	MOV		MTE2_NZ_PARA, X7
+     424:				070e0240	MOVI 		X7, #576
+     428:				074f0002	MOVK 		X7, #2, #1
+     42c:				000e2381	ADD.s64 	X7, X2, X7
+     430:				6b0e14a1	MOV_OUT_TO_L1_MULTI_ND2NZ.b16 	[X7], [X1], X9, X8
+     434:				40a21180	SET_FLAG.MTE2.MTE1  	X0 <e8_wave5_full_mix_aic+0x4>
+     438:				07000002	MOVI 		X0, #2
+     43c:				0040402e	CMP.LT.u64	X4, X0
+     440:				07000008	MOVI 		X0, #8
+     444:				41e40000	WAIT_FLAG_DEV.S 	X0 <e8_wave5_full_mix_aic>
+     448:				07000421	MOVI 		X0, #1057
+     44c:				41f00c00	SET_CROSS_CORE.MTE1  	X0 <e8_wave5_full_mix_aic+0x3>
+     450:				40200003	JUMPCI 		#1116 <e8_wave5_full_mix_aic+0x45c>
+     454:				07000521	MOVI 		X0, #1313
+     458:				41f00c00	SET_CROSS_CORE.MTE1  	X0 <e8_wave5_full_mix_aic+0x3>
+     45c:				07020000	MOVI 		X1, #0
+     460:				070e0010	MOVI 		X7, #16
+     464:				07101000	MOVI 		X8, #4096
+     468:				074f0001	MOVK 		X7, #1, #1
+     46c:				07510010	MOVK 		X8, #16, #1
+     470:				40c24904	WAIT_FLAG.M.F  	X1 <e8_wave5_full_mix_aic+0x2>
+     474:				07000001	MOVI 		X0, #1
+     478:				078f0800	MOVK 		X7, #2048, #2
+     47c:				07910100	MOVK 		X8, #256, #2
+     480:				02c20900	MOV		LOOP3_PARA, X0
+     484:				c102541c	FIX_L0C_TO_UB.f32 	[X1], [X5], X8, X7
+     488:				070e0921	MOVI 		X7, #2337
+     48c:				40a22904	SET_FLAG.F.M  	X1 <e8_wave5_full_mix_aic+0xa>
+     490:				41f0281c	SET_CROSS_CORE.F  	X7 <e8_wave5_full_mix_aic+0xa>
+     494:				0000401e	CMP.NE.s64	X4, X0
+     498:				4020003c	JUMPCI 		#1416 <e8_wave5_full_mix_aic+0x588>
+     49c:				07080004	MOVI 		X4, #4
+     4a0:				07124280	MOVI 		X9, #17024
+     4a4:				07144000	MOVI 		X10, #16384
+     4a8:				07530002	MOVK 		X9, #2, #1
+     4ac:				000c6501	ADD.s64 	X6, X6, X10
+     4b0:				07140020	MOVI 		X10, #32
+     4b4:				07160000	MOVI 		X11, #0
+     4b8:				40c20990	WAIT_FLAG.M.MTE1  	X4 <e8_wave5_full_mix_aic+0x2>
+     4bc:				07100002	MOVI 		X8, #2
+     4c0:				00122481	ADD.s64 	X9, X2, X9
+     4c4:				07550020	MOVK 		X10, #32, #1
+     4c8:				07970120	MOVK 		X11, #288, #2
+     4cc:				41e40c08	WAIT_FLAG_DEV.MTE1 	X8 <e8_wave5_full_mix_aic+0x3>
+     4d0:				6ccc95a8	LOAD_L1_TO_L0A_2DV2.b32 	[X6], [X9], X11, X10, #0
+     4d4:				07120421	MOVI 		X9, #1057
+     4d8:				41f00c24	SET_CROSS_CORE.MTE1  	X9 <e8_wave5_full_mix_aic+0x3>
+     4dc:				07120020	MOVI 		X9, #32
+     4e0:				07530002	MOVK 		X9, #2, #1
+     4e4:				00042481	ADD.s64 	X2, X2, X9
+     4e8:				07120001	MOVI 		X9, #1
+     4ec:				07140000	MOVI 		X10, #0
+     4f0:				40a20d10	SET_FLAG.MTE1.M  	X4 <e8_wave5_full_mix_aic+0x3>
+     4f4:				07530001	MOVK 		X9, #1, #1
+     4f8:				07950101	MOVK 		X10, #257, #2
+     4fc:				40c209a0	WAIT_FLAG.M.MTE1  	X8 <e8_wave5_full_mix_aic+0x2>
+     500:				6cc62525	LOAD_L1_TO_L0B_2DV2.b32 	[X3], [X2], X10, X9, #0
+     504:				07048000	MOVI 		X2, #32768
+     508:				40a20d20	SET_FLAG.MTE1.M  	X8 <e8_wave5_full_mix_aic+0x3>
+     50c:				00045101	ADD.s64 	X2, X5, X2
+     510:				070a8200	MOVI 		X5, #33280
+     514:				40c22910	WAIT_FLAG.F.M  	X4 <e8_wave5_full_mix_aic+0xa>
+     518:				074b1000	MOVK 		X5, #4096, #1
+     51c:				40c20d10	WAIT_FLAG.MTE1.M  	X4 <e8_wave5_full_mix_aic+0x3>
+     520:				07cba000	MOVK 		X5, #40960, #3
+     524:				40c20d20	WAIT_FLAG.MTE1.M  	X8 <e8_wave5_full_mix_aic+0x3>
+     528:				f0846195	MMAD.f322f32	[X2], [X6], [X3], X5
+     52c:				40a209a0	SET_FLAG.M.MTE1  	X8 <e8_wave5_full_mix_aic+0x2>
+     530:				40a20990	SET_FLAG.M.MTE1  	X4 <e8_wave5_full_mix_aic+0x2>
+     534:				40a24910	SET_FLAG.M.F  	X4 <e8_wave5_full_mix_aic+0x2>
+     538:				070a0200	MOVI 		X5, #512
+     53c:				070c0100	MOVI 		X6, #256
+     540:				40c24910	WAIT_FLAG.M.F  	X4 <e8_wave5_full_mix_aic+0x2>
+     544:				0706000a	MOVI 		X3, #10
+     548:				074b0001	MOVK 		X5, #1, #1
+     54c:				074d0200	MOVK 		X6, #512, #1
+     550:				41e42803	WAIT_FLAG_DEV.F 	X3 <e8_wave5_full_mix_aic+0xa>
+     554:				078b0800	MOVK 		X5, #2048, #2
+     558:				078d0010	MOVK 		X6, #16, #2
+     55c:				02c20900	MOV		LOOP3_PARA, X0
+     560:				c1022314	FIX_L0C_TO_UB.f32 	[X1], [X2], X6, X5
+     564:				40a22910	SET_FLAG.F.M  	X4 <e8_wave5_full_mix_aic+0xa>
+     568:				41f0281c	SET_CROSS_CORE.F  	X7 <e8_wave5_full_mix_aic+0xa>
+     56c:				41e42803	WAIT_FLAG_DEV.F 	X3 <e8_wave5_full_mix_aic+0xa>
+     570:				40c20e04	WAIT_FLAG.MTE1.MTE2  	X1 <e8_wave5_full_mix_aic+0x3>
+     574:				40c20984	WAIT_FLAG.M.MTE1  	X1 <e8_wave5_full_mix_aic+0x2>
+     578:				40c22904	WAIT_FLAG.F.M  	X1 <e8_wave5_full_mix_aic+0xa>
+     57c:				40c20990	WAIT_FLAG.M.MTE1  	X4 <e8_wave5_full_mix_aic+0x2>
+     580:				40c22910	WAIT_FLAG.F.M  	X4 <e8_wave5_full_mix_aic+0xa>
+     584:				40000290	JUMPI 		#4036 <e8_wave5_full_mix_aic+0xfc4>
+     588:				07022260	MOVI 		X1, #8800
+     58c:				03dfe878	ST_IO.b64 		X15, [X30], #-1928, #0
+     590:				03dde880	ST_IO.b64 		X14, [X30], #-1920, #0
+     594:				07430002	MOVK 		X1, #2, #1
+     598:				07282000	MOVI 		X20, #8192
+     59c:				073e0001	MOVI 		X31, #1
+     5a0:				07380000	MOVI 		X28, #0
+     5a4:				40c20980	WAIT_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     5a8:				00022081	ADD.s64 	X1, X2, X1
+     5ac:				00106a01	ADD.s64 	X8, X6, X20
+     5b0:				077f0001	MOVK 		X31, #1, #1
+     5b4:				07b91001	MOVK 		X28, #4097, #2
+     5b8:				40c21180	WAIT_FLAG.MTE2.MTE1  	X0 <e8_wave5_full_mix_aic+0x4>
+     5bc:				6c501e7c	LOAD_L1_TO_L0A_2DV2.b16 	[X8], [X1], X28, X31, #0
+     5c0:				40a20e00	SET_FLAG.MTE1.MTE2  	X0 <e8_wave5_full_mix_aic+0x3>
+     5c4:				40a20d00	SET_FLAG.MTE1.M  	X0 <e8_wave5_full_mix_aic+0x3>
+     5c8:				40c22900	WAIT_FLAG.F.M  	X0 <e8_wave5_full_mix_aic+0xa>
+     5cc:				07180002	MOVI 		X12, #2
+     5d0:				071a0004	MOVI 		X13, #4
+     5d4:				071c0000	MOVI 		X14, #0
+     5d8:				40c20d00	WAIT_FLAG.MTE1.M  	X0 <e8_wave5_full_mix_aic+0x3>
+     5dc:				075b0004	MOVK 		X13, #4, #1
+     5e0:				079d1004	MOVK 		X14, #4100, #2
+     5e4:				40c209b0	WAIT_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     5e8:				6c462735	LOAD_L1_TO_L0B_2DV2.b16 	[X3], [X2], X14, X13, #0
+     5ec:				071e0003	MOVI 		X15, #3
+     5f0:				07208000	MOVI 		X16, #32768
+     5f4:				40a20d30	SET_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     5f8:				000e2801	ADD.s64 	X7, X2, X16
+     5fc:				00123801	ADD.s64 	X9, X3, X16
+     600:				40c209bc	WAIT_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     604:				07240010	MOVI 		X18, #16
+     608:				6c527735	LOAD_L1_TO_L0B_2DV2.b16 	[X9], [X7], X14, X13, #0
+     60c:				070e4000	MOVI 		X7, #16384
+     610:				07654010	MOVK 		X18, #16400, #1
+     614:				40a20d3c	SET_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     618:				000e5381	ADD.s64 	X7, X5, X7
+     61c:				07e5a000	MOVK 		X18, #40960, #3
+     620:				07160000	MOVI 		X11, #0
+     624:				40c20d30	WAIT_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     628:				07570001	MOVK 		X11, #1, #1
+     62c:				f04e81c9	MMAD.bf162f32	[X7], [X8], [X3], X18
+     630:				00162581	ADD.s64 	X11, X2, X11
+     634:				40a209b0	SET_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     638:				40c209b0	WAIT_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     63c:				03d7e8c0	ST_IO.b64 		X11, [X30], #-1856, #0
+     640:				6c46b735	LOAD_L1_TO_L0B_2DV2.b16 	[X3], [X11], X14, X13, #0
+     644:				07165000	MOVI 		X11, #20480
+     648:				40a20d30	SET_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     64c:				00165581	ADD.s64 	X11, X5, X11
+     650:				40c20d3c	WAIT_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     654:				f05684c9	MMAD.bf162f32	[X11], [X8], [X9], X18
+     658:				07168000	MOVI 		X11, #32768
+     65c:				07570001	MOVK 		X11, #1, #1
+     660:				00162581	ADD.s64 	X11, X2, X11
+     664:				40a209bc	SET_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     668:				40c209bc	WAIT_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     66c:				03d7e8b8	ST_IO.b64 		X11, [X30], #-1864, #0
+     670:				6c52b735	LOAD_L1_TO_L0B_2DV2.b16 	[X9], [X11], X14, X13, #0
+     674:				07226000	MOVI 		X17, #24576
+     678:				40a20d3c	SET_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     67c:				00165881	ADD.s64 	X11, X5, X17
+     680:				40c20d30	WAIT_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     684:				f05681c9	MMAD.bf162f32	[X11], [X8], [X3], X18
+     688:				07167000	MOVI 		X11, #28672
+     68c:				40a209b0	SET_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     690:				00165581	ADD.s64 	X11, X5, X11
+     694:				40c20d3c	WAIT_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     698:				f05684c9	MMAD.bf162f32	[X11], [X8], [X9], X18
+     69c:				07340004	MOVI 		X26, #4
+     6a0:				40a209bc	SET_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     6a4:				00404d2e	CMP.LT.u64	X4, X26
+     6a8:				40a20980	SET_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     6ac:				03c9e888	ST_IO.b64 		X4, [X30], #-1912, #0
+     6b0:				40a24900	SET_FLAG.M.F  	X0 <e8_wave5_full_mix_aic+0x2>
+     6b4:				4020014b	JUMPCI 		#3040 <e8_wave5_full_mix_aic+0xbe0>
+     6b8:				1cc1e8c8	LD_IO.b64 		X0, [X30], #-1848, #0
+     6bc:				07360001	MOVI 		X27, #1
+     6c0:				07100001	MOVI 		X8, #1
+     6c4:				07510001	MOVK 		X8, #1, #1
+     6c8:				40c20e6c	WAIT_FLAG.MTE1.MTE2  	X27 <e8_wave5_full_mix_aic+0x3>
+     6cc:				07910010	MOVK 		X8, #16, #2
+     6d0:				07122000	MOVI 		X9, #8192
+     6d4:				02fe8900	MOV		MTE2_NZ_PARA, X8
+     6d8:				07100100	MOVI 		X8, #256
+     6dc:				07d30010	MOVK 		X9, #16, #3
+     6e0:				07260010	MOVI 		X19, #16
+     6e4:				07670001	MOVK 		X19, #1, #1
+     6e8:				07a70800	MOVK 		X19, #2048, #2
+     6ec:				072a0000	MOVI 		X21, #0
+     6f0:				07080921	MOVI 		X4, #2337
+     6f4:				07148200	MOVI 		X10, #33280
+     6f8:				072c0200	MOVI 		X22, #512
+     6fc:				072e0020	MOVI 		X23, #32
+     700:				07160000	MOVI 		X11, #0
+     704:				07551000	MOVK 		X10, #4096, #1
+     708:				076d0001	MOVK 		X22, #1, #1
+     70c:				07320005	MOVI 		X25, #5
+     710:				076f0020	MOVK 		X23, #32, #1
+     714:				07970101	MOVK 		X11, #257, #2
+     718:				07d5a000	MOVK 		X10, #40960, #3
+     71c:				07ad0800	MOVK 		X22, #2048, #2
+     720:				00000881	ADD.s64 	X0, X0, X17
+     724:				6b0204a1	MOV_OUT_TO_L1_MULTI_ND2NZ.b16 	[X1], [X0], X9, X8
+     728:				40a211ec	SET_FLAG.MTE2.MTE1  	X27 <e8_wave5_full_mix_aic+0x4>
+     72c:				07001000	MOVI 		X0, #4096
+     730:				40c2496c	WAIT_FLAG.M.F  	X27 <e8_wave5_full_mix_aic+0x2>
+     734:				0702000a	MOVI 		X1, #10
+     738:				07410010	MOVK 		X0, #16, #1
+     73c:				41e42801	WAIT_FLAG_DEV.F 	X1 <e8_wave5_full_mix_aic+0xa>
+     740:				07810100	MOVK 		X0, #256, #2
+     744:				02c3b900	MOV		LOOP3_PARA, X27
+     748:				c12a704c	FIX_L0C_TO_UB.f32 	[X21], [X7], X0, X19
+     74c:				07004280	MOVI 		X0, #17024
+     750:				07410002	MOVK 		X0, #2, #1
+     754:				00002001	ADD.s64 	X0, X2, X0
+     758:				40a2296c	SET_FLAG.F.M  	X27 <e8_wave5_full_mix_aic+0xa>
+     75c:				41f02810	SET_CROSS_CORE.F  	X4 <e8_wave5_full_mix_aic+0xa>
+     760:				03c1e8b0	ST_IO.b64 		X0, [X30], #-1872, #0
+     764:				07000020	MOVI 		X0, #32
+     768:				07410002	MOVK 		X0, #2, #1
+     76c:				00002001	ADD.s64 	X0, X2, X0
+     770:				03c1e8a8	ST_IO.b64 		X0, [X30], #-1880, #0
+     774:				07000240	MOVI 		X0, #576
+     778:				07410002	MOVK 		X0, #2, #1
+     77c:				00002001	ADD.s64 	X0, X2, X0
+     780:				03c1e8a0	ST_IO.b64 		X0, [X30], #-1888, #0
+     784:				00005a01	ADD.s64 	X0, X5, X20
+     788:				03c1e898	ST_IO.b64 		X0, [X30], #-1896, #0
+     78c:				07003000	MOVI 		X0, #12288
+     790:				07281000	MOVI 		X20, #4096
+     794:				00005001	ADD.s64 	X0, X5, X0
+     798:				1ce3e888	LD_IO.b64 		X17, [X30], #-1912, #0
+     79c:				07120000	MOVI 		X9, #0
+     7a0:				07690010	MOVK 		X20, #16, #1
+     7a4:				07930120	MOVK 		X9, #288, #2
+     7a8:				07a90100	MOVK 		X20, #256, #2
+     7ac:				03c1e890	ST_IO.b64 		X0, [X30], #-1904, #0
+     7b0:				07005000	MOVI 		X0, #20480
+     7b4:				07100005	MOVI 		X8, #5
+     7b8:				070e4000	MOVI 		X7, #16384
+     7bc:				40000020	JUMPI 		#2108 <e8_wave5_full_mix_aic+0x83c>
+     7c0:				40c2496c	WAIT_FLAG.M.F  	X27 <e8_wave5_full_mix_aic+0x2>
+     7c4:				41e42801	WAIT_FLAG_DEV.F 	X1 <e8_wave5_full_mix_aic+0xa>
+     7c8:				02c3b900	MOV		LOOP3_PARA, X27
+     7cc:				c12bfbd0	FIX_L0C_TO_UB.f32 	[X21], [X31], X23, X20
+     7d0:				07260010	MOVI 		X19, #16
+     7d4:				07281000	MOVI 		X20, #4096
+     7d8:				07148200	MOVI 		X10, #33280
+     7dc:				40a2296c	SET_FLAG.F.M  	X27 <e8_wave5_full_mix_aic+0xa>
+     7e0:				00000481	ADD.s64 	X0, X0, X9
+     7e4:				07380000	MOVI 		X28, #0
+     7e8:				07670001	MOVK 		X19, #1, #1
+     7ec:				07690010	MOVK 		X20, #16, #1
+     7f0:				072e0020	MOVI 		X23, #32
+     7f4:				07120000	MOVI 		X9, #0
+     7f8:				07160000	MOVI 		X11, #0
+     7fc:				07551000	MOVK 		X10, #4096, #1
+     800:				073e0001	MOVI 		X31, #1
+     804:				41f02810	SET_CROSS_CORE.F  	X4 <e8_wave5_full_mix_aic+0xa>
+     808:				08108002	ADDI 	X8, X8, #2
+     80c:				0041d8ae	CMP.LT.u64	X29, X17
+     810:				07b91001	MOVK 		X28, #4097, #2
+     814:				07a70800	MOVK 		X19, #2048, #2
+     818:				07a90100	MOVK 		X20, #256, #2
+     81c:				076f0020	MOVK 		X23, #32, #1
+     820:				07930120	MOVK 		X9, #288, #2
+     824:				07970101	MOVK 		X11, #257, #2
+     828:				07d5a000	MOVK 		X10, #40960, #3
+     82c:				077f0001	MOVK 		X31, #1, #1
+     830:				07208000	MOVI 		X16, #32768
+     834:				40200002	JUMPCI 		#2108 <e8_wave5_full_mix_aic+0x83c>
+     838:				400000fb	JUMPI 		#3108 <e8_wave5_full_mix_aic+0xc24>
+     83c:				40c209e8	WAIT_FLAG.M.MTE1  	X26 <e8_wave5_full_mix_aic+0x2>
+     840:				41e40c0c	WAIT_FLAG_DEV.MTE1 	X12 <e8_wave5_full_mix_aic+0x3>
+     844:				00306381	ADD.s64 	X24, X6, X7
+     848:				1ccfe8b0	LD_IO.b64 		X7, [X30], #-1872, #0
+     84c:				003a5801	ADD.s64 	X29, X5, X16
+     850:				6cf074dc	LOAD_L1_TO_L0A_2DV2.b32 	[X24], [X7], X9, X23, #0
+     854:				070e0421	MOVI 		X7, #1057
+     858:				41f00c1c	SET_CROSS_CORE.MTE1  	X7 <e8_wave5_full_mix_aic+0x3>
+     85c:				1ccfe8a8	LD_IO.b64 		X7, [X30], #-1880, #0
+     860:				40a20d68	SET_FLAG.MTE1.M  	X26 <e8_wave5_full_mix_aic+0x3>
+     864:				40c209b0	WAIT_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     868:				6cc675fd	LOAD_L1_TO_L0B_2DV2.b32 	[X3], [X7], X11, X31, #0
+     86c:				40a20d30	SET_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     870:				40c22968	WAIT_FLAG.F.M  	X26 <e8_wave5_full_mix_aic+0xa>
+     874:				40c20d68	WAIT_FLAG.MTE1.M  	X26 <e8_wave5_full_mix_aic+0x3>
+     878:				40c20d30	WAIT_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     87c:				f0bb81a9	MMAD.f322f32	[X29], [X24], [X3], X10
+     880:				40a209b0	SET_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     884:				40a209e8	SET_FLAG.M.MTE1  	X26 <e8_wave5_full_mix_aic+0x2>
+     888:				40a24968	SET_FLAG.M.F  	X26 <e8_wave5_full_mix_aic+0x2>
+     88c:				40c24968	WAIT_FLAG.M.F  	X26 <e8_wave5_full_mix_aic+0x2>
+     890:				41e42801	WAIT_FLAG_DEV.F 	X1 <e8_wave5_full_mix_aic+0xa>
+     894:				07020100	MOVI 		X1, #256
+     898:				07430200	MOVK 		X1, #512, #1
+     89c:				07830010	MOVK 		X1, #16, #2
+     8a0:				02c3b900	MOV		LOOP3_PARA, X27
+     8a4:				c12bd0d8	FIX_L0C_TO_UB.f32 	[X21], [X29], X1, X22
+     8a8:				40a22968	SET_FLAG.F.M  	X26 <e8_wave5_full_mix_aic+0xa>
+     8ac:				41f02810	SET_CROSS_CORE.F  	X4 <e8_wave5_full_mix_aic+0xa>
+     8b0:				1cc3e8a0	LD_IO.b64 		X1, [X30], #-1888, #0
+     8b4:				40c209d4	WAIT_FLAG.M.MTE1  	X21 <e8_wave5_full_mix_aic+0x2>
+     8b8:				40c211d4	WAIT_FLAG.MTE2.MTE1  	X21 <e8_wave5_full_mix_aic+0x4>
+     8bc:				003a3801	ADD.s64 	X29, X3, X16
+     8c0:				07148200	MOVI 		X10, #33280
+     8c4:				07080001	MOVI 		X4, #1
+     8c8:				07551000	MOVK 		X10, #4096, #1
+     8cc:				07490001	MOVK 		X4, #1, #1
+     8d0:				07d5a000	MOVK 		X10, #40960, #3
+     8d4:				072c000a	MOVI 		X22, #10
+     8d8:				6c4c1e7c	LOAD_L1_TO_L0A_2DV2.b16 	[X6], [X1], X28, X31, #0
+     8dc:				40a20e54	SET_FLAG.MTE1.MTE2  	X21 <e8_wave5_full_mix_aic+0x3>
+     8e0:				40a20d54	SET_FLAG.MTE1.M  	X21 <e8_wave5_full_mix_aic+0x3>
+     8e4:				40c22954	WAIT_FLAG.F.M  	X21 <e8_wave5_full_mix_aic+0xa>
+     8e8:				40c20d54	WAIT_FLAG.MTE1.M  	X21 <e8_wave5_full_mix_aic+0x3>
+     8ec:				40c209b0	WAIT_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     8f0:				6c462735	LOAD_L1_TO_L0B_2DV2.b16 	[X3], [X2], X14, X13, #0
+     8f4:				40a20d30	SET_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     8f8:				003e2801	ADD.s64 	X31, X2, X16
+     8fc:				40c209bc	WAIT_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     900:				6c7bf735	LOAD_L1_TO_L0B_2DV2.b16 	[X29], [X31], X14, X13, #0
+     904:				40a20d3c	SET_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     908:				40c20d30	WAIT_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     90c:				f04a61c9	MMAD.bf162f32	[X5], [X6], [X3], X18
+     910:				1ccfe8c0	LD_IO.b64 		X7, [X30], #-1856, #0
+     914:				40a209b0	SET_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     918:				40c209b0	WAIT_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     91c:				07200921	MOVI 		X16, #2337
+     920:				6c467735	LOAD_L1_TO_L0B_2DV2.b16 	[X3], [X7], X14, X13, #0
+     924:				070e1000	MOVI 		X7, #4096
+     928:				40a20d30	SET_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     92c:				00305381	ADD.s64 	X24, X5, X7
+     930:				40c20d3c	WAIT_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     934:				f0706ec9	MMAD.bf162f32	[X24], [X6], [X29], X18
+     938:				1ccfe8b8	LD_IO.b64 		X7, [X30], #-1864, #0
+     93c:				40a209bc	SET_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     940:				40c209bc	WAIT_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     944:				08b08001	SUBI 	X24, X8, #1
+     948:				02b18a00	ZEROEXT.u32 	X24, X24
+     94c:				004188ce	CMP.GE.u64	X24, X17
+     950:				6c7a7735	LOAD_L1_TO_L0B_2DV2.b16 	[X29], [X7], X14, X13, #0
+     954:				1cc3e898	LD_IO.b64 		X1, [X30], #-1896, #0
+     958:				40a20d3c	SET_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     95c:				40c20d30	WAIT_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     960:				070e0200	MOVI 		X7, #512
+     964:				074f0001	MOVK 		X7, #1, #1
+     968:				078f0800	MOVK 		X7, #2048, #2
+     96c:				f04261c9	MMAD.bf162f32	[X1], [X6], [X3], X18
+     970:				1cc3e890	LD_IO.b64 		X1, [X30], #-1904, #0
+     974:				40a209b0	SET_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     978:				40c20d3c	WAIT_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     97c:				f0426ec9	MMAD.bf162f32	[X1], [X6], [X29], X18
+     980:				40a209bc	SET_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     984:				07028000	MOVI 		X1, #32768
+     988:				40a209d4	SET_FLAG.M.MTE1  	X21 <e8_wave5_full_mix_aic+0x2>
+     98c:				40a24954	SET_FLAG.M.F  	X21 <e8_wave5_full_mix_aic+0x2>
+     990:				40200018	JUMPCI 		#2544 <e8_wave5_full_mix_aic+0x9f0>
+     994:				1cd7e8c8	LD_IO.b64 		X11, [X30], #-1848, #0
+     998:				07121000	MOVI 		X9, #4096
+     99c:				00300482	SUB.s64 	X24, X0, X9
+     9a0:				07120001	MOVI 		X9, #1
+     9a4:				07530001	MOVK 		X9, #1, #1
+     9a8:				02b18a00	ZEROEXT.u32 	X24, X24
+     9ac:				40c20e54	WAIT_FLAG.MTE1.MTE2  	X21 <e8_wave5_full_mix_aic+0x3>
+     9b0:				07930010	MOVK 		X9, #16, #2
+     9b4:				02f00201	SHLI.b64 	X24, #1
+     9b8:				02fe9900	MOV		MTE2_NZ_PARA, X9
+     9bc:				07120240	MOVI 		X9, #576
+     9c0:				07530002	MOVK 		X9, #2, #1
+     9c4:				00382481	ADD.s64 	X28, X2, X9
+     9c8:				07120100	MOVI 		X9, #256
+     9cc:				0030bc01	ADD.s64 	X24, X11, X24
+     9d0:				07162000	MOVI 		X11, #8192
+     9d4:				07d70010	MOVK 		X11, #16, #3
+     9d8:				6b3985a5	MOV_OUT_TO_L1_MULTI_ND2NZ.b16 	[X28], [X24], X11, X9
+     9dc:				07160000	MOVI 		X11, #0
+     9e0:				07120000	MOVI 		X9, #0
+     9e4:				07970101	MOVK 		X11, #257, #2
+     9e8:				07930120	MOVK 		X9, #288, #2
+     9ec:				40a211d4	SET_FLAG.MTE2.MTE1  	X21 <e8_wave5_full_mix_aic+0x4>
+     9f0:				40c24954	WAIT_FLAG.M.F  	X21 <e8_wave5_full_mix_aic+0x2>
+     9f4:				41e42816	WAIT_FLAG_DEV.F 	X22 <e8_wave5_full_mix_aic+0xa>
+     9f8:				02c3b900	MOV		LOOP3_PARA, X27
+     9fc:				c12a5a4c	FIX_L0C_TO_UB.f32 	[X21], [X5], X20, X19
+     a00:				40a22954	SET_FLAG.F.M  	X21 <e8_wave5_full_mix_aic+0xa>
+     a04:				072682a0	MOVI 		X19, #33440
+     a08:				41f02840	SET_CROSS_CORE.F  	X16 <e8_wave5_full_mix_aic+0xa>
+     a0c:				07670002	MOVK 		X19, #2, #1
+     a10:				40c209e4	WAIT_FLAG.M.MTE1  	X25 <e8_wave5_full_mix_aic+0x2>
+     a14:				00302981	ADD.s64 	X24, X2, X19
+     a18:				00386081	ADD.s64 	X28, X6, X1
+     a1c:				41e40c0f	WAIT_FLAG_DEV.MTE1 	X15 <e8_wave5_full_mix_aic+0x3>
+     a20:				07020521	MOVI 		X1, #1313
+     a24:				6cf984dc	LOAD_L1_TO_L0A_2DV2.b32 	[X28], [X24], X9, X23, #0
+     a28:				07120020	MOVI 		X9, #32
+     a2c:				41f00c04	SET_CROSS_CORE.MTE1  	X1 <e8_wave5_full_mix_aic+0x3>
+     a30:				07530002	MOVK 		X9, #2, #1
+     a34:				40a20d64	SET_FLAG.MTE1.M  	X25 <e8_wave5_full_mix_aic+0x3>
+     a38:				00302481	ADD.s64 	X24, X2, X9
+     a3c:				40c209bc	WAIT_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     a40:				6cfb8591	LOAD_L1_TO_L0B_2DV2.b32 	[X29], [X24], X11, X4, #0
+     a44:				40a20d3c	SET_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     a48:				07260000	MOVI 		X19, #0
+     a4c:				40c22964	WAIT_FLAG.F.M  	X25 <e8_wave5_full_mix_aic+0xa>
+     a50:				07670001	MOVK 		X19, #1, #1
+     a54:				40c20d64	WAIT_FLAG.MTE1.M  	X25 <e8_wave5_full_mix_aic+0x3>
+     a58:				00305981	ADD.s64 	X24, X5, X19
+     a5c:				40c20d3c	WAIT_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     a60:				f0b1cea9	MMAD.f322f32	[X24], [X28], [X29], X10
+     a64:				40a209bc	SET_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     a68:				40a209e4	SET_FLAG.M.MTE1  	X25 <e8_wave5_full_mix_aic+0x2>
+     a6c:				40a24964	SET_FLAG.M.F  	X25 <e8_wave5_full_mix_aic+0x2>
+     a70:				07020100	MOVI 		X1, #256
+     a74:				40c24964	WAIT_FLAG.M.F  	X25 <e8_wave5_full_mix_aic+0x2>
+     a78:				07430200	MOVK 		X1, #512, #1
+     a7c:				41e42816	WAIT_FLAG_DEV.F 	X22 <e8_wave5_full_mix_aic+0xa>
+     a80:				07830010	MOVK 		X1, #16, #2
+     a84:				02c3b900	MOV		LOOP3_PARA, X27
+     a88:				c12b809c	FIX_L0C_TO_UB.f32 	[X21], [X24], X1, X7
+     a8c:				40a22964	SET_FLAG.F.M  	X25 <e8_wave5_full_mix_aic+0xa>
+     a90:				07162260	MOVI 		X11, #8800
+     a94:				41f02840	SET_CROSS_CORE.F  	X16 <e8_wave5_full_mix_aic+0xa>
+     a98:				07570002	MOVK 		X11, #2, #1
+     a9c:				07122000	MOVI 		X9, #8192
+     aa0:				07020000	MOVI 		X1, #0
+     aa4:				40c209ec	WAIT_FLAG.M.MTE1  	X27 <e8_wave5_full_mix_aic+0x2>
+     aa8:				00302581	ADD.s64 	X24, X2, X11
+     aac:				00386481	ADD.s64 	X28, X6, X9
+     ab0:				07831001	MOVK 		X1, #4097, #2
+     ab4:				40c211ec	WAIT_FLAG.MTE2.MTE1  	X27 <e8_wave5_full_mix_aic+0x4>
+     ab8:				6c798090	LOAD_L1_TO_L0A_2DV2.b16 	[X28], [X24], X1, X4, #0
+     abc:				40a20e6c	SET_FLAG.MTE1.MTE2  	X27 <e8_wave5_full_mix_aic+0x3>
+     ac0:				40a20d6c	SET_FLAG.MTE1.M  	X27 <e8_wave5_full_mix_aic+0x3>
+     ac4:				40c2296c	WAIT_FLAG.F.M  	X27 <e8_wave5_full_mix_aic+0xa>
+     ac8:				40c20d6c	WAIT_FLAG.MTE1.M  	X27 <e8_wave5_full_mix_aic+0x3>
+     acc:				40c209b0	WAIT_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     ad0:				6c462735	LOAD_L1_TO_L0B_2DV2.b16 	[X3], [X2], X14, X13, #0
+     ad4:				40a20d30	SET_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     ad8:				40c209bc	WAIT_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     adc:				6c7bf735	LOAD_L1_TO_L0B_2DV2.b16 	[X29], [X31], X14, X13, #0
+     ae0:				07024000	MOVI 		X1, #16384
+     ae4:				40a20d3c	SET_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     ae8:				003e5081	ADD.s64 	X31, X5, X1
+     aec:				40c20d30	WAIT_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     af0:				f07fc1c9	MMAD.bf162f32	[X31], [X28], [X3], X18
+     af4:				40a209b0	SET_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     af8:				00162981	ADD.s64 	X11, X2, X19
+     afc:				40c209b0	WAIT_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     b00:				6c46b735	LOAD_L1_TO_L0B_2DV2.b16 	[X3], [X11], X14, X13, #0
+     b04:				070e5000	MOVI 		X7, #20480
+     b08:				40a20d30	SET_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     b0c:				00165381	ADD.s64 	X11, X5, X7
+     b10:				40c20d3c	WAIT_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     b14:				070e8000	MOVI 		X7, #32768
+     b18:				f057cec9	MMAD.bf162f32	[X11], [X28], [X29], X18
+     b1c:				074f0001	MOVK 		X7, #1, #1
+     b20:				40a209bc	SET_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     b24:				00162381	ADD.s64 	X11, X2, X7
+     b28:				40c209bc	WAIT_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     b2c:				6c7ab735	LOAD_L1_TO_L0B_2DV2.b16 	[X29], [X11], X14, X13, #0
+     b30:				070e6000	MOVI 		X7, #24576
+     b34:				40a20d3c	SET_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     b38:				00165381	ADD.s64 	X11, X5, X7
+     b3c:				40c20d30	WAIT_FLAG.MTE1.M  	X12 <e8_wave5_full_mix_aic+0x3>
+     b40:				f057c1c9	MMAD.bf162f32	[X11], [X28], [X3], X18
+     b44:				070e7000	MOVI 		X7, #28672
+     b48:				40a209b0	SET_FLAG.M.MTE1  	X12 <e8_wave5_full_mix_aic+0x2>
+     b4c:				00165381	ADD.s64 	X11, X5, X7
+     b50:				072e1000	MOVI 		X23, #4096
+     b54:				07280010	MOVI 		X20, #16
+     b58:				40c20d3c	WAIT_FLAG.MTE1.M  	X15 <e8_wave5_full_mix_aic+0x3>
+     b5c:				072c0200	MOVI 		X22, #512
+     b60:				076f0010	MOVK 		X23, #16, #1
+     b64:				07690001	MOVK 		X20, #1, #1
+     b68:				f057cec9	MMAD.bf162f32	[X11], [X28], [X29], X18
+     b6c:				02ba8a00	ZEROEXT.u32 	X29, X8
+     b70:				076d0001	MOVK 		X22, #1, #1
+     b74:				07af0100	MOVK 		X23, #256, #2
+     b78:				07a90800	MOVK 		X20, #2048, #2
+     b7c:				40a209bc	SET_FLAG.M.MTE1  	X15 <e8_wave5_full_mix_aic+0x2>
+     b80:				0041d8ce	CMP.GE.u64	X29, X17
+     b84:				070e4000	MOVI 		X7, #16384
+     b88:				0702000a	MOVI 		X1, #10
+     b8c:				07080921	MOVI 		X4, #2337
+     b90:				07ad0800	MOVK 		X22, #2048, #2
+     b94:				40a209ec	SET_FLAG.M.MTE1  	X27 <e8_wave5_full_mix_aic+0x2>
+     b98:				40a2496c	SET_FLAG.M.F  	X27 <e8_wave5_full_mix_aic+0x2>
+     b9c:				4020ff09	JUMPCI 		#1984 <e8_wave5_full_mix_aic+0x7c0>
+     ba0:				1cf9e8c8	LD_IO.b64 		X28, [X30], #-1848, #0
+     ba4:				07220001	MOVI 		X17, #1
+     ba8:				02960a00	ZEROEXT.u32 	X11, X0
+     bac:				07630001	MOVK 		X17, #1, #1
+     bb0:				02d60201	SHLI.b64 	X11, #1
+     bb4:				40c20e6c	WAIT_FLAG.MTE1.MTE2  	X27 <e8_wave5_full_mix_aic+0x3>
+     bb8:				07a30010	MOVK 		X17, #16, #2
+     bbc:				07262000	MOVI 		X19, #8192
+     bc0:				02ff1900	MOV		MTE2_NZ_PARA, X17
+     bc4:				07220100	MOVI 		X17, #256
+     bc8:				07e70010	MOVK 		X19, #16, #3
+     bcc:				0017c581	ADD.s64 	X11, X28, X11
+     bd0:				6b30b9c5	MOV_OUT_TO_L1_MULTI_ND2NZ.b16 	[X24], [X11], X19, X17
+     bd4:				1ce3e888	LD_IO.b64 		X17, [X30], #-1912, #0
+     bd8:				40a211ec	SET_FLAG.MTE2.MTE1  	X27 <e8_wave5_full_mix_aic+0x4>
+     bdc:				4000fef9	JUMPI 		#1984 <e8_wave5_full_mix_aic+0x7c0>
+     be0:				07000001	MOVI 		X0, #1
+     be4:				40c24900	WAIT_FLAG.M.F  	X0 <e8_wave5_full_mix_aic+0x2>
+     be8:				0702000a	MOVI 		X1, #10
+     bec:				41e42801	WAIT_FLAG_DEV.F 	X1 <e8_wave5_full_mix_aic+0xa>
+     bf0:				07020010	MOVI 		X1, #16
+     bf4:				07101000	MOVI 		X8, #4096
+     bf8:				07430001	MOVK 		X1, #1, #1
+     bfc:				07510010	MOVK 		X8, #16, #1
+     c00:				07830800	MOVK 		X1, #2048, #2
+     c04:				07910100	MOVK 		X8, #256, #2
+     c08:				07120000	MOVI 		X9, #0
+     c0c:				02c20900	MOV		LOOP3_PARA, X0
+     c10:				c1127404	FIX_L0C_TO_UB.f32 	[X9], [X7], X8, X1
+     c14:				40a22900	SET_FLAG.F.M  	X0 <e8_wave5_full_mix_aic+0xa>
+     c18:				07000921	MOVI 		X0, #2337
+     c1c:				41f02800	SET_CROSS_CORE.F  	X0 <e8_wave5_full_mix_aic+0xa>
+     c20:				1ce3e888	LD_IO.b64 		X17, [X30], #-1912, #0
+     c24:				07104280	MOVI 		X8, #17024
+     c28:				070e0004	MOVI 		X7, #4
+     c2c:				07510002	MOVK 		X8, #2, #1
+     c30:				00262401	ADD.s64 	X19, X2, X8
+     c34:				07104000	MOVI 		X8, #16384
+     c38:				07200020	MOVI 		X16, #32
+     c3c:				07240000	MOVI 		X18, #0
+     c40:				40c2099c	WAIT_FLAG.M.MTE1  	X7 <e8_wave5_full_mix_aic+0x2>
+     c44:				07160002	MOVI 		X11, #2
+     c48:				001c6401	ADD.s64 	X14, X6, X8
+     c4c:				07610020	MOVK 		X16, #32, #1
+     c50:				07a50120	MOVK 		X18, #288, #2
+     c54:				41e40c0b	WAIT_FLAG_DEV.MTE1 	X11 <e8_wave5_full_mix_aic+0x3>
+     c58:				072a0421	MOVI 		X21, #1057
+     c5c:				6cdd3940	LOAD_L1_TO_L0A_2DV2.b32 	[X14], [X19], X18, X16, #0
+     c60:				07100020	MOVI 		X8, #32
+     c64:				41f00c54	SET_CROSS_CORE.MTE1  	X21 <e8_wave5_full_mix_aic+0x3>
+     c68:				07510002	MOVK 		X8, #2, #1
+     c6c:				071e0001	MOVI 		X15, #1
+     c70:				02091800	MOV 		X4, X17
+     c74:				07220000	MOVI 		X17, #0
+     c78:				40a20d1c	SET_FLAG.MTE1.M  	X7 <e8_wave5_full_mix_aic+0x3>
+     c7c:				001a2401	ADD.s64 	X13, X2, X8
+     c80:				075f0001	MOVK 		X15, #1, #1
+     c84:				07a30101	MOVK 		X17, #257, #2
+     c88:				40c209ac	WAIT_FLAG.M.MTE1  	X11 <e8_wave5_full_mix_aic+0x2>
+     c8c:				6cc6d8bd	LOAD_L1_TO_L0B_2DV2.b32 	[X3], [X13], X17, X15, #0
+     c90:				40a20d2c	SET_FLAG.MTE1.M  	X11 <e8_wave5_full_mix_aic+0x3>
+     c94:				07188200	MOVI 		X12, #33280
+     c98:				40c2291c	WAIT_FLAG.F.M  	X7 <e8_wave5_full_mix_aic+0xa>
+     c9c:				072c8000	MOVI 		X22, #32768
+     ca0:				07591000	MOVK 		X12, #4096, #1
+     ca4:				40c20d1c	WAIT_FLAG.MTE1.M  	X7 <e8_wave5_full_mix_aic+0x3>
+     ca8:				00285b01	ADD.s64 	X20, X5, X22
+     cac:				07d9a000	MOVK 		X12, #40960, #3
+     cb0:				40c20d2c	WAIT_FLAG.MTE1.M  	X11 <e8_wave5_full_mix_aic+0x3>
+     cb4:				f0a8e1b1	MMAD.f322f32	[X20], [X14], [X3], X12
+     cb8:				40a209ac	SET_FLAG.M.MTE1  	X11 <e8_wave5_full_mix_aic+0x2>
+     cbc:				40a2099c	SET_FLAG.M.MTE1  	X7 <e8_wave5_full_mix_aic+0x2>
+     cc0:				40a2491c	SET_FLAG.M.F  	X7 <e8_wave5_full_mix_aic+0x2>
+     cc4:				07100200	MOVI 		X8, #512
+     cc8:				07120100	MOVI 		X9, #256
+     ccc:				40c2491c	WAIT_FLAG.M.F  	X7 <e8_wave5_full_mix_aic+0x2>
+     cd0:				0714000a	MOVI 		X10, #10
+     cd4:				07510001	MOVK 		X8, #1, #1
+     cd8:				07530200	MOVK 		X9, #512, #1
+     cdc:				07020001	MOVI 		X1, #1
+     ce0:				07000000	MOVI 		X0, #0
+     ce4:				41e4280a	WAIT_FLAG_DEV.F 	X10 <e8_wave5_full_mix_aic+0xa>
+     ce8:				07910800	MOVK 		X8, #2048, #2
+     cec:				07930010	MOVK 		X9, #16, #2
+     cf0:				02c21900	MOV		LOOP3_PARA, X1
+     cf4:				c10144a0	FIX_L0C_TO_UB.f32 	[X0], [X20], X9, X8
+     cf8:				00ee408a	AND.b64  	X23, X4, X1
+     cfc:				07080921	MOVI 		X4, #2337
+     d00:				40a2291c	SET_FLAG.F.M  	X7 <e8_wave5_full_mix_aic+0xa>
+     d04:				41f02810	SET_CROSS_CORE.F  	X4 <e8_wave5_full_mix_aic+0xa>
+     d08:				0001700e	CMP.EQ.s64	X23, X0
+     d0c:				40200002	JUMPCI 		#3348 <e8_wave5_full_mix_aic+0xd14>
+     d10:				40000021	JUMPI 		#3476 <e8_wave5_full_mix_aic+0xd94>
+     d14:				07080005	MOVI 		X4, #5
+     d18:				071682a0	MOVI 		X11, #33440
+     d1c:				07570002	MOVK 		X11, #2, #1
+     d20:				40c20990	WAIT_FLAG.M.MTE1  	X4 <e8_wave5_full_mix_aic+0x2>
+     d24:				070e0003	MOVI 		X7, #3
+     d28:				00042581	ADD.s64 	X2, X2, X11
+     d2c:				000c6b01	ADD.s64 	X6, X6, X22
+     d30:				41e40c07	WAIT_FLAG_DEV.MTE1 	X7 <e8_wave5_full_mix_aic+0x3>
+     d34:				6ccc2940	LOAD_L1_TO_L0A_2DV2.b32 	[X6], [X2], X18, X16, #0
+     d38:				07040521	MOVI 		X2, #1313
+     d3c:				41f00c08	SET_CROSS_CORE.MTE1  	X2 <e8_wave5_full_mix_aic+0x3>
+     d40:				40a20d10	SET_FLAG.MTE1.M  	X4 <e8_wave5_full_mix_aic+0x3>
+     d44:				00043b01	ADD.s64 	X2, X3, X22
+     d48:				40c2099c	WAIT_FLAG.M.MTE1  	X7 <e8_wave5_full_mix_aic+0x2>
+     d4c:				6cc4d8bd	LOAD_L1_TO_L0B_2DV2.b32 	[X2], [X13], X17, X15, #0
+     d50:				40a20d1c	SET_FLAG.MTE1.M  	X7 <e8_wave5_full_mix_aic+0x3>
+     d54:				07060000	MOVI 		X3, #0
+     d58:				40c22910	WAIT_FLAG.F.M  	X4 <e8_wave5_full_mix_aic+0xa>
+     d5c:				07470001	MOVK 		X3, #1, #1
+     d60:				40c20d10	WAIT_FLAG.MTE1.M  	X4 <e8_wave5_full_mix_aic+0x3>
+     d64:				00065181	ADD.s64 	X3, X5, X3
+     d68:				40c20d1c	WAIT_FLAG.MTE1.M  	X7 <e8_wave5_full_mix_aic+0x3>
+     d6c:				f0866131	MMAD.f322f32	[X3], [X6], [X2], X12
+     d70:				40a2099c	SET_FLAG.M.MTE1  	X7 <e8_wave5_full_mix_aic+0x2>
+     d74:				40a20990	SET_FLAG.M.MTE1  	X4 <e8_wave5_full_mix_aic+0x2>
+     d78:				40a24910	SET_FLAG.M.F  	X4 <e8_wave5_full_mix_aic+0x2>
+     d7c:				40c24910	WAIT_FLAG.M.F  	X4 <e8_wave5_full_mix_aic+0x2>
+     d80:				41e4280a	WAIT_FLAG_DEV.F 	X10 <e8_wave5_full_mix_aic+0xa>
+     d84:				02c21900	MOV		LOOP3_PARA, X1
+     d88:				c10034a0	FIX_L0C_TO_UB.f32 	[X0], [X3], X9, X8
+     d8c:				40a22910	SET_FLAG.F.M  	X4 <e8_wave5_full_mix_aic+0xa>
+     d90:				40000079	JUMPI 		#3956 <e8_wave5_full_mix_aic+0xf74>
+     d94:				072e0240	MOVI 		X23, #576
+     d98:				076f0002	MOVK 		X23, #2, #1
+     d9c:				07300000	MOVI 		X24, #0
+     da0:				40c20980	WAIT_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     da4:				002e2b81	ADD.s64 	X23, X2, X23
+     da8:				07b11001	MOVK 		X24, #4097, #2
+     dac:				40c21180	WAIT_FLAG.MTE2.MTE1  	X0 <e8_wave5_full_mix_aic+0x4>
+     db0:				6c4d7c3c	LOAD_L1_TO_L0A_2DV2.b16 	[X6], [X23], X24, X15, #0
+     db4:				40a20e00	SET_FLAG.MTE1.MTE2  	X0 <e8_wave5_full_mix_aic+0x3>
+     db8:				40a20d00	SET_FLAG.MTE1.M  	X0 <e8_wave5_full_mix_aic+0x3>
+     dbc:				40c22900	WAIT_FLAG.F.M  	X0 <e8_wave5_full_mix_aic+0xa>
+     dc0:				07300004	MOVI 		X24, #4
+     dc4:				07320000	MOVI 		X25, #0
+     dc8:				40c20d00	WAIT_FLAG.MTE1.M  	X0 <e8_wave5_full_mix_aic+0x3>
+     dcc:				07710004	MOVK 		X24, #4, #1
+     dd0:				07b31004	MOVK 		X25, #4100, #2
+     dd4:				40c209ac	WAIT_FLAG.M.MTE1  	X11 <e8_wave5_full_mix_aic+0x2>
+     dd8:				6c462ce1	LOAD_L1_TO_L0B_2DV2.b16 	[X3], [X2], X25, X24, #0
+     ddc:				072e0003	MOVI 		X23, #3
+     de0:				40a20d2c	SET_FLAG.MTE1.M  	X11 <e8_wave5_full_mix_aic+0x3>
+     de4:				00342b01	ADD.s64 	X26, X2, X22
+     de8:				00363b01	ADD.s64 	X27, X3, X22
+     dec:				40c209dc	WAIT_FLAG.M.MTE1  	X23 <e8_wave5_full_mix_aic+0x2>
+     df0:				6c77ace1	LOAD_L1_TO_L0B_2DV2.b16 	[X27], [X26], X25, X24, #0
+     df4:				07340010	MOVI 		X26, #16
+     df8:				07754010	MOVK 		X26, #16400, #1
+     dfc:				40a20d5c	SET_FLAG.MTE1.M  	X23 <e8_wave5_full_mix_aic+0x3>
+     e00:				07f5a000	MOVK 		X26, #40960, #3
+     e04:				40c20d2c	WAIT_FLAG.MTE1.M  	X11 <e8_wave5_full_mix_aic+0x3>
+     e08:				07380000	MOVI 		X28, #0
+     e0c:				f04a61e9	MMAD.bf162f32	[X5], [X6], [X3], X26
+     e10:				07790001	MOVK 		X28, #1, #1
+     e14:				40a209ac	SET_FLAG.M.MTE1  	X11 <e8_wave5_full_mix_aic+0x2>
+     e18:				003a2e01	ADD.s64 	X29, X2, X28
+     e1c:				40c209ac	WAIT_FLAG.M.MTE1  	X11 <e8_wave5_full_mix_aic+0x2>
+     e20:				6c47dce1	LOAD_L1_TO_L0B_2DV2.b16 	[X3], [X29], X25, X24, #0
+     e24:				073a1000	MOVI 		X29, #4096
+     e28:				40a20d2c	SET_FLAG.MTE1.M  	X11 <e8_wave5_full_mix_aic+0x3>
+     e2c:				003a5e81	ADD.s64 	X29, X5, X29
+     e30:				40c20d5c	WAIT_FLAG.MTE1.M  	X23 <e8_wave5_full_mix_aic+0x3>
+     e34:				f07a6de9	MMAD.bf162f32	[X29], [X6], [X27], X26
+     e38:				073a8000	MOVI 		X29, #32768
+     e3c:				077b0001	MOVK 		X29, #1, #1
+     e40:				40a209dc	SET_FLAG.M.MTE1  	X23 <e8_wave5_full_mix_aic+0x2>
+     e44:				003a2e81	ADD.s64 	X29, X2, X29
+     e48:				40c209dc	WAIT_FLAG.M.MTE1  	X23 <e8_wave5_full_mix_aic+0x2>
+     e4c:				6c77dce1	LOAD_L1_TO_L0B_2DV2.b16 	[X27], [X29], X25, X24, #0
+     e50:				07302000	MOVI 		X24, #8192
+     e54:				40a20d5c	SET_FLAG.MTE1.M  	X23 <e8_wave5_full_mix_aic+0x3>
+     e58:				00305c01	ADD.s64 	X24, X5, X24
+     e5c:				40c20d2c	WAIT_FLAG.MTE1.M  	X11 <e8_wave5_full_mix_aic+0x3>
+     e60:				f07061e9	MMAD.bf162f32	[X24], [X6], [X3], X26
+     e64:				07303000	MOVI 		X24, #12288
+     e68:				40a209ac	SET_FLAG.M.MTE1  	X11 <e8_wave5_full_mix_aic+0x2>
+     e6c:				00305c01	ADD.s64 	X24, X5, X24
+     e70:				40c20d5c	WAIT_FLAG.MTE1.M  	X23 <e8_wave5_full_mix_aic+0x3>
+     e74:				f0706de9	MMAD.bf162f32	[X24], [X6], [X27], X26
+     e78:				40a209dc	SET_FLAG.M.MTE1  	X23 <e8_wave5_full_mix_aic+0x2>
+     e7c:				40a20980	SET_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     e80:				40a24900	SET_FLAG.M.F  	X0 <e8_wave5_full_mix_aic+0x2>
+     e84:				07300010	MOVI 		X24, #16
+     e88:				07321000	MOVI 		X25, #4096
+     e8c:				40c24900	WAIT_FLAG.M.F  	X0 <e8_wave5_full_mix_aic+0x2>
+     e90:				07710001	MOVK 		X24, #1, #1
+     e94:				07730010	MOVK 		X25, #16, #1
+     e98:				41e4280a	WAIT_FLAG_DEV.F 	X10 <e8_wave5_full_mix_aic+0xa>
+     e9c:				07b10800	MOVK 		X24, #2048, #2
+     ea0:				07b30100	MOVK 		X25, #256, #2
+     ea4:				02c21900	MOV		LOOP3_PARA, X1
+     ea8:				c1005ce0	FIX_L0C_TO_UB.f32 	[X0], [X5], X25, X24
+     eac:				40a22900	SET_FLAG.F.M  	X0 <e8_wave5_full_mix_aic+0xa>
+     eb0:				07300005	MOVI 		X24, #5
+     eb4:				073282a0	MOVI 		X25, #33440
+     eb8:				41f02810	SET_CROSS_CORE.F  	X4 <e8_wave5_full_mix_aic+0xa>
+     ebc:				07730002	MOVK 		X25, #2, #1
+     ec0:				40c209e0	WAIT_FLAG.M.MTE1  	X24 <e8_wave5_full_mix_aic+0x2>
+     ec4:				00042c81	ADD.s64 	X2, X2, X25
+     ec8:				000c6b01	ADD.s64 	X6, X6, X22
+     ecc:				41e40c17	WAIT_FLAG_DEV.MTE1 	X23 <e8_wave5_full_mix_aic+0x3>
+     ed0:				6ccc2940	LOAD_L1_TO_L0A_2DV2.b32 	[X6], [X2], X18, X16, #0
+     ed4:				07040521	MOVI 		X2, #1313
+     ed8:				41f00c08	SET_CROSS_CORE.MTE1  	X2 <e8_wave5_full_mix_aic+0x3>
+     edc:				40a20d60	SET_FLAG.MTE1.M  	X24 <e8_wave5_full_mix_aic+0x3>
+     ee0:				40c209dc	WAIT_FLAG.M.MTE1  	X23 <e8_wave5_full_mix_aic+0x2>
+     ee4:				6cf6d8bd	LOAD_L1_TO_L0B_2DV2.b32 	[X27], [X13], X17, X15, #0
+     ee8:				40a20d5c	SET_FLAG.MTE1.M  	X23 <e8_wave5_full_mix_aic+0x3>
+     eec:				40c22960	WAIT_FLAG.F.M  	X24 <e8_wave5_full_mix_aic+0xa>
+     ef0:				40c20d60	WAIT_FLAG.MTE1.M  	X24 <e8_wave5_full_mix_aic+0x3>
+     ef4:				00045e01	ADD.s64 	X2, X5, X28
+     ef8:				40c20d5c	WAIT_FLAG.MTE1.M  	X23 <e8_wave5_full_mix_aic+0x3>
+     efc:				f0846db1	MMAD.f322f32	[X2], [X6], [X27], X12
+     f00:				40a209dc	SET_FLAG.M.MTE1  	X23 <e8_wave5_full_mix_aic+0x2>
+     f04:				40a209e0	SET_FLAG.M.MTE1  	X24 <e8_wave5_full_mix_aic+0x2>
+     f08:				40a24960	SET_FLAG.M.F  	X24 <e8_wave5_full_mix_aic+0x2>
+     f0c:				40c24960	WAIT_FLAG.M.F  	X24 <e8_wave5_full_mix_aic+0x2>
+     f10:				41e4280a	WAIT_FLAG_DEV.F 	X10 <e8_wave5_full_mix_aic+0xa>
+     f14:				02c21900	MOV		LOOP3_PARA, X1
+     f18:				c10024a0	FIX_L0C_TO_UB.f32 	[X0], [X2], X9, X8
+     f1c:				40a22960	SET_FLAG.F.M  	X24 <e8_wave5_full_mix_aic+0xa>
+     f20:				41f02810	SET_CROSS_CORE.F  	X4 <e8_wave5_full_mix_aic+0xa>
+     f24:				40c2099c	WAIT_FLAG.M.MTE1  	X7 <e8_wave5_full_mix_aic+0x2>
+     f28:				41e40c0b	WAIT_FLAG_DEV.MTE1 	X11 <e8_wave5_full_mix_aic+0x3>
+     f2c:				6cdd3940	LOAD_L1_TO_L0A_2DV2.b32 	[X14], [X19], X18, X16, #0
+     f30:				41f00c54	SET_CROSS_CORE.MTE1  	X21 <e8_wave5_full_mix_aic+0x3>
+     f34:				40a20d1c	SET_FLAG.MTE1.M  	X7 <e8_wave5_full_mix_aic+0x3>
+     f38:				40c209ac	WAIT_FLAG.M.MTE1  	X11 <e8_wave5_full_mix_aic+0x2>
+     f3c:				6cc6d8bd	LOAD_L1_TO_L0B_2DV2.b32 	[X3], [X13], X17, X15, #0
+     f40:				40a20d2c	SET_FLAG.MTE1.M  	X11 <e8_wave5_full_mix_aic+0x3>
+     f44:				40c2291c	WAIT_FLAG.F.M  	X7 <e8_wave5_full_mix_aic+0xa>
+     f48:				40c20d1c	WAIT_FLAG.MTE1.M  	X7 <e8_wave5_full_mix_aic+0x3>
+     f4c:				40c20d2c	WAIT_FLAG.MTE1.M  	X11 <e8_wave5_full_mix_aic+0x3>
+     f50:				f0a8e1b1	MMAD.f322f32	[X20], [X14], [X3], X12
+     f54:				40a209ac	SET_FLAG.M.MTE1  	X11 <e8_wave5_full_mix_aic+0x2>
+     f58:				40a2099c	SET_FLAG.M.MTE1  	X7 <e8_wave5_full_mix_aic+0x2>
+     f5c:				40a2491c	SET_FLAG.M.F  	X7 <e8_wave5_full_mix_aic+0x2>
+     f60:				40c2491c	WAIT_FLAG.M.F  	X7 <e8_wave5_full_mix_aic+0x2>
+     f64:				41e4280a	WAIT_FLAG_DEV.F 	X10 <e8_wave5_full_mix_aic+0xa>
+     f68:				02c21900	MOV		LOOP3_PARA, X1
+     f6c:				c10144a0	FIX_L0C_TO_UB.f32 	[X0], [X20], X9, X8
+     f70:				40a2291c	SET_FLAG.F.M  	X7 <e8_wave5_full_mix_aic+0xa>
+     f74:				07000921	MOVI 		X0, #2337
+     f78:				41f02800	SET_CROSS_CORE.F  	X0 <e8_wave5_full_mix_aic+0xa>
+     f7c:				0700000a	MOVI 		X0, #10
+     f80:				41e42800	WAIT_FLAG_DEV.F 	X0 <e8_wave5_full_mix_aic+0xa>
+     f84:				07000000	MOVI 		X0, #0
+     f88:				40c20e00	WAIT_FLAG.MTE1.MTE2  	X0 <e8_wave5_full_mix_aic+0x3>
+     f8c:				40c20980	WAIT_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     f90:				40c22900	WAIT_FLAG.F.M  	X0 <e8_wave5_full_mix_aic+0xa>
+     f94:				07000004	MOVI 		X0, #4
+     f98:				40c20980	WAIT_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     f9c:				40c22900	WAIT_FLAG.F.M  	X0 <e8_wave5_full_mix_aic+0xa>
+     fa0:				07000001	MOVI 		X0, #1
+     fa4:				40c20e00	WAIT_FLAG.MTE1.MTE2  	X0 <e8_wave5_full_mix_aic+0x3>
+     fa8:				40c20980	WAIT_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     fac:				40c22900	WAIT_FLAG.F.M  	X0 <e8_wave5_full_mix_aic+0xa>
+     fb0:				07000005	MOVI 		X0, #5
+     fb4:				1cdde880	LD_IO.b64 		X14, [X30], #-1920, #0
+     fb8:				1cdfe878	LD_IO.b64 		X15, [X30], #-1928, #0
+     fbc:				40c20980	WAIT_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     fc0:				40c22900	WAIT_FLAG.F.M  	X0 <e8_wave5_full_mix_aic+0xa>
+     fc4:				07000002	MOVI 		X0, #2
+     fc8:				40c20980	WAIT_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     fcc:				07000003	MOVI 		X0, #3
+     fd0:				40c20980	WAIT_FLAG.M.MTE1  	X0 <e8_wave5_full_mix_aic+0x2>
+     fd4:				07000000	MOVI 		X0, #0
+     fd8:				40a20d00	SET_FLAG.MTE1.M  	X0 <e8_wave5_full_mix_aic+0x3>
+     fdc:				07020005	MOVI 		X1, #5
+     fe0:				40c20d00	WAIT_FLAG.MTE1.M  	X0 <e8_wave5_full_mix_aic+0x3>
+     fe4:				40a20804	SET_FLAG.M.S  	X1 <e8_wave5_full_mix_aic+0x2>
+     fe8:				40c20804	WAIT_FLAG.M.S  	X1 <e8_wave5_full_mix_aic+0x2>
+     fec:				40a21004	SET_FLAG.MTE2.S  	X1 <e8_wave5_full_mix_aic+0x4>
+     ff0:				40c21004	WAIT_FLAG.MTE2.S  	X1 <e8_wave5_full_mix_aic+0x4>
+     ff4:				40a22804	SET_FLAG.F.S  	X1 <e8_wave5_full_mix_aic+0xa>
+     ff8:				40c22804	WAIT_FLAG.F.S  	X1 <e8_wave5_full_mix_aic+0xa>
+     ffc:				07020001	MOVI 		X1, #1
+    1000:				0982e001	STP.b32 	X1, X0, [X14], #0
+    1004:				0980e091	STP.b32 	X0, X1, [X14], #8
+    1008:				02808880	MOV		X0, SYS_CNT
+    100c:				09dee021	STP.b64 	X15, X0, [X14], #16
+    1010:				07000001	MOVI 		X0, #1
+    1014:				07c1f000	MOVK 		X0, #61440, #3
+    1018:				02000080	NEG.s64 	X0, X0
+    101c:				00c0e00a	AND.b64  	X0, X14, X0
+    1020:				402c0002	DCCI 		X0, #0, #2
+    1024:				071e0000	MOVI 		X15, #0
+    1028:				402ef000	DCCI 		X15, #1
+    102c:				41600000	END
+    1030:				41400000	NOP
+    1034:				41400000	NOP

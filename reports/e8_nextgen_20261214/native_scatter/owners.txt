@@ -1,0 +1,18 @@
+Host only. K/V paired by head. Columns are useful rows, scheduled rows, label runs, sigma beats per VF summed.
+1 dense 64 64 8 8
+1 boundary 64 64 16 16
+1 random 64 64 64 64
+1 holes 40 64 40 24
+2 dense 128 128 16 16
+2 boundary 128 128 24 32
+2 random 128 128 128 112
+2 holes 80 128 80 40
+4 dense 256 256 32 32
+4 boundary 256 256 40 64
+4 random 256 256 256 256
+4 holes 168 256 168 88
+8 dense 512 512 64 64
+8 boundary 512 512 72 128
+8 random 512 512 512 472
+8 holes 344 512 344 184
+PASS 16 maps + 16 repeated writes, full bytes, ownership and duplicate rejection

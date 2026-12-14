@@ -1,0 +1,76 @@
+UpdateCTestConfiguration  from :/job/build/DartConfiguration.tcl
+Test project /job/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 51
+    Start 51: sim_golden_prefill_strip
+
+51: Test command: /job/build/bin/test_golden_prefill_strip_sim "--dump-root" "/workspace/golden/dumps"
+51: Working Directory: /job/build/device-test-artifacts/sim_golden_prefill_strip
+51: Environment variables: 
+51:  LD_LIBRARY_PATH=/usr/local/Ascend/cann-9.2.1/x86_64-linux/devlib:/usr/local/Ascend/cann-9.2.1/lib64:/usr/local/Ascend/cann-9.2.1/tools/simulator/dav_3510/lib:/usr/local/Ascend/cann-9.2.1/lib64:/usr/local/Ascend/cann-9.2.1/lib64/plugin/opskernel:/usr/local/Ascend/cann-9.2.1/lib64/plugin/nnengine:/usr/local/Ascend/cann-9.2.1/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/x86_64:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/tests/atbopstest:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64/plugin:/usr/local/Ascend/ascend-toolkit/latest/lib64:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/opskernel:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/nnengine:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe/op_tiling:/usr/local/python3.12.16/lib::/usr/local/Ascend/cann-9.2.1/devlib
+51:  ASCEND_HOME_PATH=/usr/local/Ascend/cann-9.2.1
+51: Test timeout computed to be: 900
+51: [LOG_WARNING] can not create directory, directory: /ascend/log, possible reason: No such file or directory.[DRVSTUB_LOG] driver_api.c:2277 halGetSocVersion:halGetSocVersion soc_version:Ascend950PR_9589
+51: [DRVSTUB_LOG] driver_api.c:2277 halGetSocVersion:halGetSocVersion soc_version:Ascend950PR_9589
+51: [INFO] Config file is found, path is /usr/local/Ascend/cann-9.2.1/x86_64-linux/simulator/dav_3510/lib/config_stars.json.
+51: [FuncCache]: size:0x20000, line_size:128, way_num:16, line_num:1024, idx_num:64
+51:              idx_lsb:7, idx_mask:0x3f, tag_lsb:13, tag_mask:0xffffffffffffffff, ofst_mask:0x7f
+51: 
+51: [TmSim]: Run in serial mode.
+51: [INFO] Config file [config.json] from model dynamic library path. Path: /usr/local/Ascend/cann-9.2.1/x86_64-linux/simulator/dav_3510/lib/config.json
+51: [INFO] Setting AIC_WRAP per chip to: 8
+51: [INFO] AicWrapper attach AIC 0, num_vec_core=2, num_subcore=3
+51: [INFO] AicWrapper attach AIC 1, num_vec_core=2, num_subcore=3
+51: [INFO] AicWrapper attach AIC 2, num_vec_core=2, num_subcore=3
+51: [INFO] AicWrapper attach AIC 3, num_vec_core=2, num_subcore=3
+51: [INFO] AicWrapper attach AIC 4, num_vec_core=2, num_subcore=3
+51: [INFO] AicWrapper attach AIC 5, num_vec_core=2, num_subcore=3
+51: [INFO] AicWrapper attach AIC 6, num_vec_core=2, num_subcore=3
+51: [INFO] AicWrapper attach AIC 7, num_vec_core=2, num_subcore=3
+51: [INFO] Chip 0 AIC / Scheduler / Soc periods: 200.0000 / 200.0000 / 105.0000
+51: [INFO] chip 0 die 0 device created
+51: ================================================================================
+51: >>>>                                                                        
+51: >>>>                             " PEM MODEL "                                
+51: >>>>             Total no. of 1 chip(s) Model Init Success!                
+51: >>>>                                                                        
+51: ================================================================================
+51: [INFO] Model Start Time: 2026-12-14 08:59:08
+51: [DRVSTUB_LOG] driver_api.c:521 sendSwapBuf:swapbuf_base_addr:10000000
+51: [DRVSTUB_LOG] driver_api.c:522 sendSwapBuf:sq:0 swapbuf_addr:10000000
+51: [DRVSTUB_LOG] driver_api.c:521 sendSwapBuf:swapbuf_base_addr:10000000
+51: [DRVSTUB_LOG] driver_api.c:522 sendSwapBuf:sq:1 swapbuf_addr:10000040
+51: [DRVSTUB_LOG] driver_api.c:2277 halGetSocVersion:halGetSocVersion soc_version:Ascend950PR_9589
+51: [DRVSTUB_LOG] driver_api.c:2277 halGetSocVersion:halGetSocVersion soc_version:Ascend950PR_9589
+51: [DRVSTUB_LOG] driver_api.c:521 sendSwapBuf:swapbuf_base_addr:10000000
+51: [DRVSTUB_LOG] driver_api.c:522 sendSwapBuf:sq:2 swapbuf_addr:10000080
+51: [DRVSTUB_LOG] driver_api.c:2277 halGetSocVersion:halGetSocVersion soc_version:Ascend950PR_9589
+51: prefill golden dump (strip layout): 128 tokens, 4 heads x 256, page 128, 18 blocks
+51:   key cache                     1179648/1179648 bytes bit-exact
+51:   value cache                   1179648/1179648 bytes bit-exact
+51:   scale cache                     18424/18432 floats bit-exact, plus 8 zero-row floats at the diagnosed 2^-6 vs 1.0 convention
+51:   (the kernel floors absmax at 1.0; the golden branches on absmax == 0.
+51:   Codes are 0 on both sides, so the dequantised value is 0 either way)
+51: PASS prefill (strip): the kernel's cache image is bit-identical to the PyTorch golden's, including every unwritten page's guard fill, except the named zero-row scale convention counted above
+51: [INFO] Model Stop Time: 2026-12-14 09:00:34
+51: Model RUN TIME: 86196.9 ms
+51: [INFO] Total tick: 21727
+51: [INFO] Model stopped successfully.
+1/1 Test #51: sim_golden_prefill_strip .........   Passed   87.42 sec
+
+The following tests passed:
+	sim_golden_prefill_strip
+
+100% tests passed out of 1
+
+Label Time Summary:
+device    =  87.42 sec*proc (1 test)
+golden    =  87.42 sec*proc (1 test)
+sim       =  87.42 sec*proc (1 test)
+
+Total Test time (real) =  87.43 sec

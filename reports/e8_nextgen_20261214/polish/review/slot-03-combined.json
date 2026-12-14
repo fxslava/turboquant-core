@@ -1,0 +1,60 @@
+{
+  "slot": "slot-03",
+  "variant": "combined",
+  "elf": "f1048aa36dcc9941f00537596a3ade49e26129d8ecb2bfa1545091068efd82e5",
+  "changed_files": [
+    "e8_score.h",
+    "e8_codec.h",
+    "e8_vector_rotation.h",
+    "e8_normalize.h",
+    "tests/sim/kernel/e8_pipeline.cpp"
+  ],
+  "vf_frames_bytes": {
+    "0": 30
+  },
+  "peak_vreg": 32,
+  "peak_preg": 8,
+  "ub_bytes_per_lane": 58368,
+  "cube_dis_identical": true,
+  "fourth_mmad_boot_first_fix": [
+    "0x388",
+    "0x398",
+    "0x3c0"
+  ],
+  "boot_ready_join_return": [
+    "0x384",
+    "0x390",
+    "0x3e0",
+    "0x3e4"
+  ],
+  "output_acquire_publish_wait_stores": [
+    "0x43c",
+    "0x8cc",
+    "0x8d8",
+    "0x8dc",
+    "0x904"
+  ],
+  "static_vec_sites": {
+    "DCCI": 3,
+    "MOV_OUT_TO_UB_ALIGN_V2.b8": 2,
+    "SET_FLAG.MTE2.V": 1,
+    "SET_FLAG.MTE3.V": 7,
+    "SET_CROSS_CORE_V": 6,
+    "WAIT_FLAG_V.MTE2": 1,
+    "WAIT_FLAG_DEV.S": 5,
+    "SET_FLAG_V.S": 31,
+    "WAIT_FLAG.V.S": 31,
+    "DSB": 30,
+    "WAIT_FLAG_V.MTE3": 8,
+    "SET_FLAG_V.MTE3": 5,
+    "WAIT_FLAG.V.MTE3": 5,
+    "MOV_UB_TO_OUT_ALIGN_V2": 10,
+    "SET_FLAG.MTE3.S": 1,
+    "WAIT_FLAG.MTE3.S": 1,
+    "SMEM_BAR.VST_VLD": 28,
+    "VSQRT.f32": 2,
+    "VDIV.f32": 4,
+    "VMULA.f32": 18,
+    "VSCATTER.b32": 66
+  }
+}

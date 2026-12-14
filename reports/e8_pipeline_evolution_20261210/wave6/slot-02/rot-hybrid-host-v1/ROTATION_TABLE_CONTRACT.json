@@ -1,0 +1,47 @@
+{
+  "symbol": "e8_wave5_full",
+  "arguments": "same7GMptr+4u32",
+  "matrix_extent": 139648,
+  "canonical_Pi": "Pi[out,in]=oracle.rotate(I).T; BF16exact\u00b11; PiPiT=256I",
+  "AIC_formula": "rawBF16[16,256]@PiT_BF16[256,256] -> FP32UNSCALEDrotation[16,256]",
+  "normalization": "AIVNormalizeSum/Divideeachinheritedpathapplies1/16 exactlyonce; PiisNOTscaledby1/16",
+  "physical_Pi_view": "4contiguousNDpanels, eachPiT[:,panel*64:panel*64+64],shape256x64,32768B/panel; originalcanonicalPiTlogicalvaluesunchanged",
+  "L1_residency": "Pi128KiBloadedoncebeforestriploop,4ZNpanels;perN64L0Btile32768B",
+  "workspace": {
+    "slots": 4,
+    "slot_bytes": 16384,
+    "total_bytes": 65536,
+    "AIV_half_bytes": 8192,
+    "AIV_half_offset": "subblock*8192",
+    "descriptor": "NONE"
+  },
+  "diagnostics": {
+    "bytes": 384,
+    "rows": "[0,8*strips,8*strips]",
+    "blocks": "[0,256*strips,256*strips]"
+  },
+  "M64_prototype_offset": 131072,
+  "M64_prototype_kind": "actualfrozenFP32scaledweights,NOTFP8gaincustomtable",
+  "suffix_hash": "65e8b92e8de32046abf52c11a46bdb00bb559e12f2db736f8d7eb470bcfe0d0d",
+  "prototype_hash": "1f19eeb04a06e4cf9bb368e56d34b5a2cf12f813f0bf89a81839bd3e4ff6b088",
+  "table_sha256": "f130aa77e8eae0ba923634bf48fcf6c5eb9030350e741528a7e9c4eca9601fdb",
+  "reference_files_unchanged": {
+    "channel_metadata_u32.bin": true,
+    "codebook_q2_i8.bin": true,
+    "codebook_scaled_f32.bin": true,
+    "codebook_shell_u8.bin": true,
+    "labels_u16.bin": true,
+    "metadata.bin": true,
+    "normalized_f32.bin": true,
+    "prototype_bias_f32.bin": true,
+    "prototype_f32.bin": true,
+    "prototype_q2_f32.bin": true,
+    "raw_bf16.bin": true,
+    "reconstruction_f32.bin": true,
+    "reference_channels_u32.bin": true,
+    "sigma_f32.bin": true
+  },
+  "gate": 0.995,
+  "host_verification": "PASSall4096regular+88historical+67fresh under4FP32accumproxies;actualCubeISAverificationpending",
+  "model_launched": false
+}

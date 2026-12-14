@@ -1,0 +1,2032 @@
+{
+  "name": "norm",
+  "n": 8,
+  "active": 68308,
+  "total": 72982,
+  "elf": "8b30378f4f44a9e14e9899853542418d0a4ef605ec6b4e7333c881f80b59a9a8",
+  "native": "/home/dmin/work/e8_polish_20261214/slot-01/runs/norm-n8-trace-20261214T074456Z/actual",
+  "cube": {
+    "mmad": [
+      [
+        8364,
+        "dtype:BF16F32"
+      ],
+      [
+        8500,
+        "dtype:BF16F32"
+      ],
+      [
+        8628,
+        "dtype:BF16F32"
+      ],
+      [
+        8756,
+        "dtype:BF16F32"
+      ],
+      [
+        8949,
+        "dtype:BF16F32"
+      ],
+      [
+        9077,
+        "dtype:BF16F32"
+      ],
+      [
+        9205,
+        "dtype:BF16F32"
+      ],
+      [
+        9334,
+        "dtype:BF16F32"
+      ],
+      [
+        9527,
+        "dtype:BF16F32"
+      ],
+      [
+        9655,
+        "dtype:BF16F32"
+      ],
+      [
+        9783,
+        "dtype:BF16F32"
+      ],
+      [
+        9912,
+        "dtype:BF16F32"
+      ],
+      [
+        10105,
+        "dtype:BF16F32"
+      ],
+      [
+        10233,
+        "dtype:BF16F32"
+      ],
+      [
+        10361,
+        "dtype:BF16F32"
+      ],
+      [
+        10490,
+        "dtype:BF16F32"
+      ],
+      [
+        19391,
+        "dtype:BF16F32"
+      ],
+      [
+        19456,
+        "dtype:BF16F32"
+      ],
+      [
+        19640,
+        "dtype:BF16F32"
+      ],
+      [
+        19769,
+        "dtype:BF16F32"
+      ],
+      [
+        26788,
+        "dtype:BF16F32"
+      ],
+      [
+        26853,
+        "dtype:BF16F32"
+      ],
+      [
+        27037,
+        "dtype:BF16F32"
+      ],
+      [
+        27166,
+        "dtype:BF16F32"
+      ],
+      [
+        33898,
+        "dtype:BF16F32"
+      ],
+      [
+        33963,
+        "dtype:BF16F32"
+      ],
+      [
+        34147,
+        "dtype:BF16F32"
+      ],
+      [
+        34276,
+        "dtype:BF16F32"
+      ],
+      [
+        41250,
+        "dtype:BF16F32"
+      ],
+      [
+        41315,
+        "dtype:BF16F32"
+      ],
+      [
+        41499,
+        "dtype:BF16F32"
+      ],
+      [
+        41628,
+        "dtype:BF16F32"
+      ]
+    ],
+    "fix": [
+      8874,
+      9573,
+      19298,
+      26695,
+      33805,
+      41157,
+      48267,
+      55729
+    ],
+    "boot": [
+      2118
+    ],
+    "events": [
+      [
+        2118,
+        "WAIT_FLAG_DEV.S",
+        "PIPE:SCALAR, XT:X8=0x8, "
+      ],
+      [
+        9456,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X7=0xa, "
+      ],
+      [
+        19181,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X7=0xa, "
+      ],
+      [
+        26578,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X7=0xa, "
+      ],
+      [
+        33688,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X7=0xa, "
+      ],
+      [
+        41040,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X13=0xa, "
+      ],
+      [
+        48150,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X13=0xa, "
+      ],
+      [
+        55612,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X1=0xa, "
+      ],
+      [
+        62774,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X0=0xa, "
+      ]
+    ],
+    "waits": [
+      {
+        "id": 8,
+        "pop": 2118,
+        "retire": 2118,
+        "span": 0
+      },
+      {
+        "id": 10,
+        "pop": 8283,
+        "retire": 9456,
+        "span": 1173
+      },
+      {
+        "id": 10,
+        "pop": 8869,
+        "retire": 19181,
+        "span": 10312
+      },
+      {
+        "id": 10,
+        "pop": 9446,
+        "retire": 26578,
+        "span": 17132
+      },
+      {
+        "id": 10,
+        "pop": 10025,
+        "retire": 33688,
+        "span": 23663
+      },
+      {
+        "id": 10,
+        "pop": 19316,
+        "retire": 41040,
+        "span": 21724
+      },
+      {
+        "id": 10,
+        "pop": 26705,
+        "retire": 48150,
+        "span": 21445
+      },
+      {
+        "id": 10,
+        "pop": 33815,
+        "retire": 55612,
+        "span": 21797
+      },
+      {
+        "id": 10,
+        "pop": 33822,
+        "retire": 62774,
+        "span": 28952
+      }
+    ],
+    "rotation": [
+      8874,
+      9573,
+      19298,
+      26695,
+      33805,
+      41157,
+      48267,
+      55729
+    ],
+    "projection": []
+  },
+  "lanes": [
+    {
+      "vf": [
+        [
+          9445,
+          "SnapshotVF",
+          555
+        ],
+        [
+          11405,
+          "NormalizeSchedule",
+          1911
+        ],
+        [
+          12087,
+          "CanonicalVF",
+          652
+        ],
+        [
+          13219,
+          "MipsVF",
+          1094
+        ],
+        [
+          13925,
+          "RestoreVF",
+          670
+        ],
+        [
+          14657,
+          "LookupVF",
+          694
+        ],
+        [
+          15307,
+          "CanonicalVF",
+          623
+        ],
+        [
+          15712,
+          "MipsVF",
+          387
+        ],
+        [
+          15889,
+          "RestoreVF",
+          155
+        ],
+        [
+          16081,
+          "LookupVF",
+          169
+        ],
+        [
+          16338,
+          "CanonicalVF",
+          234
+        ],
+        [
+          16740,
+          "MipsVF",
+          390
+        ],
+        [
+          16920,
+          "RestoreVF",
+          160
+        ],
+        [
+          17136,
+          "LookupVF",
+          194
+        ],
+        [
+          17387,
+          "CanonicalVF",
+          229
+        ],
+        [
+          17796,
+          "MipsVF",
+          387
+        ],
+        [
+          17966,
+          "RestoreVF",
+          157
+        ],
+        [
+          18168,
+          "LookupVF",
+          184
+        ],
+        [
+          18905,
+          "SnapshotVF",
+          454
+        ],
+        [
+          20897,
+          "NormalizeSchedule",
+          1957
+        ],
+        [
+          21571,
+          "CanonicalVF",
+          648
+        ],
+        [
+          22311,
+          "MipsVF",
+          713
+        ],
+        [
+          22493,
+          "RestoreVF",
+          157
+        ],
+        [
+          22707,
+          "LookupVF",
+          186
+        ],
+        [
+          22954,
+          "CanonicalVF",
+          229
+        ],
+        [
+          23362,
+          "MipsVF",
+          390
+        ],
+        [
+          23537,
+          "RestoreVF",
+          160
+        ],
+        [
+          23753,
+          "LookupVF",
+          191
+        ],
+        [
+          24012,
+          "CanonicalVF",
+          234
+        ],
+        [
+          24410,
+          "MipsVF",
+          387
+        ],
+        [
+          24584,
+          "RestoreVF",
+          157
+        ],
+        [
+          24794,
+          "LookupVF",
+          186
+        ],
+        [
+          25047,
+          "CanonicalVF",
+          229
+        ],
+        [
+          25459,
+          "MipsVF",
+          390
+        ],
+        [
+          25638,
+          "RestoreVF",
+          160
+        ],
+        [
+          25842,
+          "LookupVF",
+          193
+        ],
+        [
+          26438,
+          "SnapshotVF",
+          564
+        ],
+        [
+          28382,
+          "NormalizeSchedule",
+          1909
+        ],
+        [
+          28642,
+          "CanonicalVF",
+          234
+        ],
+        [
+          29058,
+          "MipsVF",
+          390
+        ],
+        [
+          29237,
+          "RestoreVF",
+          160
+        ],
+        [
+          29455,
+          "LookupVF",
+          194
+        ],
+        [
+          30052,
+          "CanonicalVF",
+          576
+        ],
+        [
+          30447,
+          "MipsVF",
+          387
+        ],
+        [
+          30623,
+          "RestoreVF",
+          157
+        ],
+        [
+          30831,
+          "LookupVF",
+          183
+        ],
+        [
+          31090,
+          "CanonicalVF",
+          234
+        ],
+        [
+          31503,
+          "MipsVF",
+          390
+        ],
+        [
+          31680,
+          "RestoreVF",
+          160
+        ],
+        [
+          31881,
+          "LookupVF",
+          190
+        ],
+        [
+          32133,
+          "CanonicalVF",
+          229
+        ],
+        [
+          32544,
+          "MipsVF",
+          387
+        ],
+        [
+          32714,
+          "RestoreVF",
+          157
+        ],
+        [
+          32913,
+          "LookupVF",
+          184
+        ],
+        [
+          33526,
+          "SnapshotVF",
+          571
+        ],
+        [
+          35499,
+          "NormalizeSchedule",
+          1938
+        ],
+        [
+          36208,
+          "CanonicalVF",
+          683
+        ],
+        [
+          36917,
+          "MipsVF",
+          682
+        ],
+        [
+          37099,
+          "RestoreVF",
+          157
+        ],
+        [
+          37310,
+          "LookupVF",
+          183
+        ],
+        [
+          37557,
+          "CanonicalVF",
+          229
+        ],
+        [
+          37965,
+          "MipsVF",
+          390
+        ],
+        [
+          38140,
+          "RestoreVF",
+          160
+        ],
+        [
+          38358,
+          "LookupVF",
+          193
+        ],
+        [
+          38617,
+          "CanonicalVF",
+          234
+        ],
+        [
+          39015,
+          "MipsVF",
+          387
+        ],
+        [
+          39189,
+          "RestoreVF",
+          157
+        ],
+        [
+          39399,
+          "LookupVF",
+          185
+        ],
+        [
+          39652,
+          "CanonicalVF",
+          229
+        ],
+        [
+          40064,
+          "MipsVF",
+          390
+        ],
+        [
+          40243,
+          "RestoreVF",
+          160
+        ],
+        [
+          40449,
+          "LookupVF",
+          195
+        ],
+        [
+          41029,
+          "SnapshotVF",
+          548
+        ],
+        [
+          42911,
+          "NormalizeSchedule",
+          1847
+        ],
+        [
+          43171,
+          "CanonicalVF",
+          234
+        ],
+        [
+          43587,
+          "MipsVF",
+          390
+        ],
+        [
+          43766,
+          "RestoreVF",
+          160
+        ],
+        [
+          43985,
+          "LookupVF",
+          195
+        ],
+        [
+          44664,
+          "CanonicalVF",
+          658
+        ],
+        [
+          45059,
+          "MipsVF",
+          387
+        ],
+        [
+          45235,
+          "RestoreVF",
+          157
+        ],
+        [
+          45445,
+          "LookupVF",
+          185
+        ],
+        [
+          45704,
+          "CanonicalVF",
+          234
+        ],
+        [
+          46117,
+          "MipsVF",
+          390
+        ],
+        [
+          46294,
+          "RestoreVF",
+          160
+        ],
+        [
+          46497,
+          "LookupVF",
+          192
+        ],
+        [
+          46749,
+          "CanonicalVF",
+          229
+        ],
+        [
+          47160,
+          "MipsVF",
+          387
+        ],
+        [
+          47330,
+          "RestoreVF",
+          157
+        ],
+        [
+          47530,
+          "LookupVF",
+          185
+        ],
+        [
+          48139,
+          "SnapshotVF",
+          567
+        ],
+        [
+          50139,
+          "NormalizeSchedule",
+          1965
+        ],
+        [
+          50821,
+          "CanonicalVF",
+          656
+        ],
+        [
+          51480,
+          "MipsVF",
+          632
+        ],
+        [
+          51662,
+          "RestoreVF",
+          157
+        ],
+        [
+          51874,
+          "LookupVF",
+          184
+        ],
+        [
+          52121,
+          "CanonicalVF",
+          229
+        ],
+        [
+          52529,
+          "MipsVF",
+          390
+        ],
+        [
+          52704,
+          "RestoreVF",
+          160
+        ],
+        [
+          52917,
+          "LookupVF",
+          188
+        ],
+        [
+          53176,
+          "CanonicalVF",
+          234
+        ],
+        [
+          53574,
+          "MipsVF",
+          387
+        ],
+        [
+          53748,
+          "RestoreVF",
+          157
+        ],
+        [
+          53957,
+          "LookupVF",
+          184
+        ],
+        [
+          54210,
+          "CanonicalVF",
+          229
+        ],
+        [
+          54622,
+          "MipsVF",
+          390
+        ],
+        [
+          54801,
+          "RestoreVF",
+          160
+        ],
+        [
+          55001,
+          "LookupVF",
+          189
+        ],
+        [
+          55601,
+          "SnapshotVF",
+          568
+        ],
+        [
+          57561,
+          "NormalizeSchedule",
+          1925
+        ],
+        [
+          57821,
+          "CanonicalVF",
+          234
+        ],
+        [
+          58237,
+          "MipsVF",
+          390
+        ],
+        [
+          58416,
+          "RestoreVF",
+          160
+        ],
+        [
+          58634,
+          "LookupVF",
+          194
+        ],
+        [
+          59289,
+          "CanonicalVF",
+          634
+        ],
+        [
+          59684,
+          "MipsVF",
+          387
+        ],
+        [
+          59860,
+          "RestoreVF",
+          157
+        ],
+        [
+          60071,
+          "LookupVF",
+          186
+        ],
+        [
+          60330,
+          "CanonicalVF",
+          234
+        ],
+        [
+          60743,
+          "MipsVF",
+          390
+        ],
+        [
+          60920,
+          "RestoreVF",
+          160
+        ],
+        [
+          61121,
+          "LookupVF",
+          190
+        ],
+        [
+          61373,
+          "CanonicalVF",
+          229
+        ],
+        [
+          61784,
+          "MipsVF",
+          387
+        ],
+        [
+          61954,
+          "RestoreVF",
+          157
+        ],
+        [
+          62153,
+          "LookupVF",
+          184
+        ],
+        [
+          62763,
+          "SnapshotVF",
+          564
+        ],
+        [
+          64667,
+          "NormalizeSchedule",
+          1846
+        ],
+        [
+          65379,
+          "CanonicalVF",
+          670
+        ],
+        [
+          66132,
+          "MipsVF",
+          710
+        ],
+        [
+          66323,
+          "RestoreVF",
+          157
+        ],
+        [
+          66547,
+          "LookupVF",
+          186
+        ],
+        [
+          66804,
+          "CanonicalVF",
+          229
+        ],
+        [
+          67216,
+          "MipsVF",
+          390
+        ],
+        [
+          67395,
+          "RestoreVF",
+          160
+        ],
+        [
+          67611,
+          "LookupVF",
+          188
+        ],
+        [
+          67872,
+          "CanonicalVF",
+          234
+        ],
+        [
+          68276,
+          "MipsVF",
+          387
+        ],
+        [
+          68451,
+          "RestoreVF",
+          157
+        ],
+        [
+          68654,
+          "LookupVF",
+          183
+        ],
+        [
+          68908,
+          "CanonicalVF",
+          229
+        ],
+        [
+          69321,
+          "MipsVF",
+          390
+        ],
+        [
+          69502,
+          "RestoreVF",
+          160
+        ],
+        [
+          69711,
+          "LookupVF",
+          195
+        ]
+      ],
+      "labels": [
+        18621,
+        26341,
+        33492,
+        40963,
+        48118,
+        55477,
+        62610,
+        70247
+      ],
+      "sigma": [
+        18752,
+        26347,
+        33494,
+        40972,
+        48120,
+        55479,
+        62717,
+        70249
+      ],
+      "q": [],
+      "intervals": [
+        {
+          "SnapshotVF": 454,
+          "NormalizeSchedule": 1957,
+          "CanonicalVF": 1340,
+          "MipsVF": 1880,
+          "RestoreVF": 634,
+          "LookupVF": 756,
+          "outside": 653,
+          "interval": 7674
+        },
+        {
+          "SnapshotVF": 564,
+          "NormalizeSchedule": 1909,
+          "CanonicalVF": 1273,
+          "MipsVF": 1554,
+          "RestoreVF": 634,
+          "LookupVF": 751,
+          "outside": 386,
+          "interval": 7071
+        },
+        {
+          "SnapshotVF": 571,
+          "NormalizeSchedule": 1938,
+          "CanonicalVF": 1375,
+          "MipsVF": 1849,
+          "RestoreVF": 634,
+          "LookupVF": 756,
+          "outside": 413,
+          "interval": 7536
+        },
+        {
+          "SnapshotVF": 548,
+          "NormalizeSchedule": 1847,
+          "CanonicalVF": 1355,
+          "MipsVF": 1554,
+          "RestoreVF": 634,
+          "LookupVF": 757,
+          "outside": 386,
+          "interval": 7081
+        },
+        {
+          "SnapshotVF": 567,
+          "NormalizeSchedule": 1965,
+          "CanonicalVF": 1348,
+          "MipsVF": 1799,
+          "RestoreVF": 634,
+          "LookupVF": 745,
+          "outside": 413,
+          "interval": 7471
+        },
+        {
+          "SnapshotVF": 568,
+          "NormalizeSchedule": 1925,
+          "CanonicalVF": 1331,
+          "MipsVF": 1554,
+          "RestoreVF": 634,
+          "LookupVF": 754,
+          "outside": 386,
+          "interval": 7152
+        },
+        {
+          "SnapshotVF": 564,
+          "NormalizeSchedule": 1846,
+          "CanonicalVF": 1362,
+          "MipsVF": 1877,
+          "RestoreVF": 634,
+          "LookupVF": 752,
+          "outside": 523,
+          "interval": 7558
+        }
+      ],
+      "waits": [
+        {
+          "id": 9,
+          "pop": 8883,
+          "retire": 8883,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 18442,
+          "retire": 18442,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 25865,
+          "retire": 25865,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 32947,
+          "retire": 32947,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 40472,
+          "retire": 40472,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 47564,
+          "retire": 47564,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 55024,
+          "retire": 55024,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 62192,
+          "retire": 62192,
+          "span": 0
+        }
+      ],
+      "within_vf": {}
+    },
+    {
+      "vf": [
+        [
+          9331,
+          "SnapshotVF",
+          441
+        ],
+        [
+          11427,
+          "NormalizeSchedule",
+          2047
+        ],
+        [
+          12190,
+          "CanonicalVF",
+          733
+        ],
+        [
+          13344,
+          "MipsVF",
+          1116
+        ],
+        [
+          14015,
+          "RestoreVF",
+          635
+        ],
+        [
+          14700,
+          "LookupVF",
+          647
+        ],
+        [
+          15443,
+          "CanonicalVF",
+          716
+        ],
+        [
+          15848,
+          "MipsVF",
+          387
+        ],
+        [
+          16027,
+          "RestoreVF",
+          157
+        ],
+        [
+          16232,
+          "LookupVF",
+          182
+        ],
+        [
+          16489,
+          "CanonicalVF",
+          234
+        ],
+        [
+          16891,
+          "MipsVF",
+          390
+        ],
+        [
+          17071,
+          "RestoreVF",
+          160
+        ],
+        [
+          17287,
+          "LookupVF",
+          194
+        ],
+        [
+          17538,
+          "CanonicalVF",
+          229
+        ],
+        [
+          17947,
+          "MipsVF",
+          387
+        ],
+        [
+          18117,
+          "RestoreVF",
+          157
+        ],
+        [
+          18324,
+          "LookupVF",
+          189
+        ],
+        [
+          19170,
+          "SnapshotVF",
+          563
+        ],
+        [
+          21061,
+          "NormalizeSchedule",
+          1856
+        ],
+        [
+          21798,
+          "CanonicalVF",
+          711
+        ],
+        [
+          22520,
+          "MipsVF",
+          695
+        ],
+        [
+          22702,
+          "RestoreVF",
+          157
+        ],
+        [
+          22915,
+          "LookupVF",
+          185
+        ],
+        [
+          23162,
+          "CanonicalVF",
+          229
+        ],
+        [
+          23570,
+          "MipsVF",
+          390
+        ],
+        [
+          23745,
+          "RestoreVF",
+          160
+        ],
+        [
+          23963,
+          "LookupVF",
+          193
+        ],
+        [
+          24222,
+          "CanonicalVF",
+          234
+        ],
+        [
+          24620,
+          "MipsVF",
+          387
+        ],
+        [
+          24794,
+          "RestoreVF",
+          157
+        ],
+        [
+          25000,
+          "LookupVF",
+          182
+        ],
+        [
+          25253,
+          "CanonicalVF",
+          229
+        ],
+        [
+          25665,
+          "MipsVF",
+          390
+        ],
+        [
+          25844,
+          "RestoreVF",
+          160
+        ],
+        [
+          26050,
+          "LookupVF",
+          195
+        ],
+        [
+          26567,
+          "SnapshotVF",
+          485
+        ],
+        [
+          28559,
+          "NormalizeSchedule",
+          1957
+        ],
+        [
+          28819,
+          "CanonicalVF",
+          234
+        ],
+        [
+          29235,
+          "MipsVF",
+          390
+        ],
+        [
+          29414,
+          "RestoreVF",
+          160
+        ],
+        [
+          29627,
+          "LookupVF",
+          189
+        ],
+        [
+          30283,
+          "CanonicalVF",
+          635
+        ],
+        [
+          30678,
+          "MipsVF",
+          387
+        ],
+        [
+          30854,
+          "RestoreVF",
+          157
+        ],
+        [
+          31061,
+          "LookupVF",
+          182
+        ],
+        [
+          31320,
+          "CanonicalVF",
+          234
+        ],
+        [
+          31733,
+          "MipsVF",
+          390
+        ],
+        [
+          31910,
+          "RestoreVF",
+          160
+        ],
+        [
+          32111,
+          "LookupVF",
+          190
+        ],
+        [
+          32363,
+          "CanonicalVF",
+          229
+        ],
+        [
+          32774,
+          "MipsVF",
+          387
+        ],
+        [
+          32944,
+          "RestoreVF",
+          157
+        ],
+        [
+          33139,
+          "LookupVF",
+          180
+        ],
+        [
+          33677,
+          "SnapshotVF",
+          496
+        ],
+        [
+          35526,
+          "NormalizeSchedule",
+          1814
+        ],
+        [
+          36189,
+          "CanonicalVF",
+          637
+        ],
+        [
+          36868,
+          "MipsVF",
+          652
+        ],
+        [
+          37050,
+          "RestoreVF",
+          157
+        ],
+        [
+          37263,
+          "LookupVF",
+          185
+        ],
+        [
+          37510,
+          "CanonicalVF",
+          229
+        ],
+        [
+          37918,
+          "MipsVF",
+          390
+        ],
+        [
+          38093,
+          "RestoreVF",
+          160
+        ],
+        [
+          38311,
+          "LookupVF",
+          193
+        ],
+        [
+          38570,
+          "CanonicalVF",
+          234
+        ],
+        [
+          38968,
+          "MipsVF",
+          387
+        ],
+        [
+          39142,
+          "RestoreVF",
+          157
+        ],
+        [
+          39352,
+          "LookupVF",
+          185
+        ],
+        [
+          39605,
+          "CanonicalVF",
+          229
+        ],
+        [
+          40017,
+          "MipsVF",
+          390
+        ],
+        [
+          40196,
+          "RestoreVF",
+          160
+        ],
+        [
+          40402,
+          "LookupVF",
+          195
+        ],
+        [
+          40992,
+          "SnapshotVF",
+          558
+        ],
+        [
+          42872,
+          "NormalizeSchedule",
+          1845
+        ],
+        [
+          43132,
+          "CanonicalVF",
+          234
+        ],
+        [
+          43548,
+          "MipsVF",
+          390
+        ],
+        [
+          43727,
+          "RestoreVF",
+          160
+        ],
+        [
+          43944,
+          "LookupVF",
+          193
+        ],
+        [
+          44599,
+          "CanonicalVF",
+          634
+        ],
+        [
+          44994,
+          "MipsVF",
+          387
+        ],
+        [
+          45170,
+          "RestoreVF",
+          157
+        ],
+        [
+          45380,
+          "LookupVF",
+          185
+        ],
+        [
+          45639,
+          "CanonicalVF",
+          234
+        ],
+        [
+          46052,
+          "MipsVF",
+          390
+        ],
+        [
+          46229,
+          "RestoreVF",
+          160
+        ],
+        [
+          46431,
+          "LookupVF",
+          191
+        ],
+        [
+          46683,
+          "CanonicalVF",
+          229
+        ],
+        [
+          47094,
+          "MipsVF",
+          387
+        ],
+        [
+          47264,
+          "RestoreVF",
+          157
+        ],
+        [
+          47463,
+          "LookupVF",
+          184
+        ],
+        [
+          47949,
+          "SnapshotVF",
+          444
+        ],
+        [
+          49962,
+          "NormalizeSchedule",
+          1978
+        ],
+        [
+          50696,
+          "CanonicalVF",
+          708
+        ],
+        [
+          51398,
+          "MipsVF",
+          675
+        ],
+        [
+          51580,
+          "RestoreVF",
+          157
+        ],
+        [
+          51794,
+          "LookupVF",
+          186
+        ],
+        [
+          52041,
+          "CanonicalVF",
+          229
+        ],
+        [
+          52449,
+          "MipsVF",
+          390
+        ],
+        [
+          52624,
+          "RestoreVF",
+          160
+        ],
+        [
+          52841,
+          "LookupVF",
+          192
+        ],
+        [
+          53100,
+          "CanonicalVF",
+          234
+        ],
+        [
+          53498,
+          "MipsVF",
+          387
+        ],
+        [
+          53672,
+          "RestoreVF",
+          157
+        ],
+        [
+          53881,
+          "LookupVF",
+          184
+        ],
+        [
+          54134,
+          "CanonicalVF",
+          229
+        ],
+        [
+          54546,
+          "MipsVF",
+          390
+        ],
+        [
+          54725,
+          "RestoreVF",
+          160
+        ],
+        [
+          54929,
+          "LookupVF",
+          193
+        ],
+        [
+          55430,
+          "SnapshotVF",
+          469
+        ],
+        [
+          57362,
+          "NormalizeSchedule",
+          1897
+        ],
+        [
+          57622,
+          "CanonicalVF",
+          234
+        ],
+        [
+          58038,
+          "MipsVF",
+          390
+        ],
+        [
+          58217,
+          "RestoreVF",
+          160
+        ],
+        [
+          58434,
+          "LookupVF",
+          193
+        ],
+        [
+          59138,
+          "CanonicalVF",
+          683
+        ],
+        [
+          59533,
+          "MipsVF",
+          387
+        ],
+        [
+          59709,
+          "RestoreVF",
+          157
+        ],
+        [
+          59919,
+          "LookupVF",
+          185
+        ],
+        [
+          60178,
+          "CanonicalVF",
+          234
+        ],
+        [
+          60591,
+          "MipsVF",
+          390
+        ],
+        [
+          60768,
+          "RestoreVF",
+          160
+        ],
+        [
+          60973,
+          "LookupVF",
+          194
+        ],
+        [
+          61225,
+          "CanonicalVF",
+          229
+        ],
+        [
+          61636,
+          "MipsVF",
+          387
+        ],
+        [
+          61806,
+          "RestoreVF",
+          157
+        ],
+        [
+          62002,
+          "LookupVF",
+          181
+        ],
+        [
+          62543,
+          "SnapshotVF",
+          495
+        ],
+        [
+          64415,
+          "NormalizeSchedule",
+          1814
+        ],
+        [
+          65153,
+          "CanonicalVF",
+          696
+        ],
+        [
+          65883,
+          "MipsVF",
+          687
+        ],
+        [
+          66074,
+          "RestoreVF",
+          157
+        ],
+        [
+          66295,
+          "LookupVF",
+          183
+        ],
+        [
+          66552,
+          "CanonicalVF",
+          229
+        ],
+        [
+          66964,
+          "MipsVF",
+          390
+        ],
+        [
+          67143,
+          "RestoreVF",
+          160
+        ],
+        [
+          67365,
+          "LookupVF",
+          194
+        ],
+        [
+          67626,
+          "CanonicalVF",
+          234
+        ],
+        [
+          68030,
+          "MipsVF",
+          387
+        ],
+        [
+          68205,
+          "RestoreVF",
+          157
+        ],
+        [
+          68409,
+          "LookupVF",
+          184
+        ],
+        [
+          68663,
+          "CanonicalVF",
+          229
+        ],
+        [
+          69076,
+          "MipsVF",
+          390
+        ],
+        [
+          69257,
+          "RestoreVF",
+          160
+        ],
+        [
+          69460,
+          "LookupVF",
+          189
+        ]
+      ],
+      "labels": [
+        18879,
+        26524,
+        33677,
+        40847,
+        47917,
+        55439,
+        62521,
+        69949
+      ],
+      "sigma": [
+        18881,
+        26526,
+        33689,
+        40849,
+        48030,
+        55486,
+        62587,
+        69951
+      ],
+      "q": [],
+      "intervals": [
+        {
+          "SnapshotVF": 563,
+          "NormalizeSchedule": 1856,
+          "CanonicalVF": 1403,
+          "MipsVF": 1862,
+          "RestoreVF": 634,
+          "LookupVF": 755,
+          "outside": 653,
+          "interval": 7726
+        },
+        {
+          "SnapshotVF": 485,
+          "NormalizeSchedule": 1957,
+          "CanonicalVF": 1332,
+          "MipsVF": 1554,
+          "RestoreVF": 634,
+          "LookupVF": 741,
+          "outside": 386,
+          "interval": 7089
+        },
+        {
+          "SnapshotVF": 496,
+          "NormalizeSchedule": 1814,
+          "CanonicalVF": 1329,
+          "MipsVF": 1819,
+          "RestoreVF": 634,
+          "LookupVF": 758,
+          "outside": 413,
+          "interval": 7263
+        },
+        {
+          "SnapshotVF": 558,
+          "NormalizeSchedule": 1845,
+          "CanonicalVF": 1331,
+          "MipsVF": 1554,
+          "RestoreVF": 634,
+          "LookupVF": 753,
+          "outside": 386,
+          "interval": 7061
+        },
+        {
+          "SnapshotVF": 444,
+          "NormalizeSchedule": 1978,
+          "CanonicalVF": 1400,
+          "MipsVF": 1842,
+          "RestoreVF": 634,
+          "LookupVF": 755,
+          "outside": 413,
+          "interval": 7466
+        },
+        {
+          "SnapshotVF": 469,
+          "NormalizeSchedule": 1897,
+          "CanonicalVF": 1380,
+          "MipsVF": 1554,
+          "RestoreVF": 634,
+          "LookupVF": 753,
+          "outside": 386,
+          "interval": 7073
+        },
+        {
+          "SnapshotVF": 495,
+          "NormalizeSchedule": 1814,
+          "CanonicalVF": 1388,
+          "MipsVF": 1854,
+          "RestoreVF": 634,
+          "LookupVF": 750,
+          "outside": 523,
+          "interval": 7458
+        }
+      ],
+      "waits": [
+        {
+          "id": 9,
+          "pop": 8883,
+          "retire": 8883,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 18598,
+          "retire": 18598,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 26073,
+          "retire": 26073,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 33173,
+          "retire": 33173,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 40425,
+          "retire": 40425,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 47497,
+          "retire": 47497,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 54952,
+          "retire": 54952,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 62041,
+          "retire": 62041,
+          "span": 0
+        }
+      ],
+      "within_vf": {}
+    }
+  ],
+  "paired_labels": [
+    18879,
+    26524,
+    33677,
+    40963,
+    48118,
+    55477,
+    62610,
+    70247
+  ],
+  "interior_label_delta": [
+    7153,
+    7286,
+    7155,
+    7359,
+    7133
+  ],
+  "mean_vf": {
+    "CanonicalVF": 1345.4,
+    "LookupVF": 752.3,
+    "MipsVF": 1663.3,
+    "NormalizeSchedule": 1907.5,
+    "RestoreVF": 634,
+    "SnapshotVF": 527,
+    "interval": 7226.3,
+    "outside": 396.8
+  }
+}

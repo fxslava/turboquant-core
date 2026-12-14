@@ -1,0 +1,195 @@
+{
+  "late": [
+    {
+      "nodes": 0,
+      "paired_per_leg_or_local": {},
+      "wait_before_next_set": 0,
+      "ownership_edges": 0
+    },
+    {
+      "nodes": 574,
+      "paired_per_leg_or_local": {
+        "C": 23,
+        "mode2": 6,
+        "0": 27,
+        "1": 27
+      },
+      "wait_before_next_set": 52,
+      "ownership_edges": 57
+    },
+    {
+      "nodes": 1086,
+      "paired_per_leg_or_local": {
+        "C": 40,
+        "mode2": 10,
+        "0": 51,
+        "1": 51
+      },
+      "wait_before_next_set": 111,
+      "ownership_edges": 118
+    },
+    {
+      "nodes": 1578,
+      "paired_per_leg_or_local": {
+        "C": 54,
+        "mode2": 14,
+        "0": 74,
+        "1": 74
+      },
+      "wait_before_next_set": 175,
+      "ownership_edges": 184
+    },
+    {
+      "nodes": 2070,
+      "paired_per_leg_or_local": {
+        "C": 68,
+        "mode2": 18,
+        "0": 97,
+        "1": 97
+      },
+      "wait_before_next_set": 239,
+      "ownership_edges": 250
+    },
+    {
+      "nodes": 2562,
+      "paired_per_leg_or_local": {
+        "C": 82,
+        "mode2": 22,
+        "0": 120,
+        "1": 120
+      },
+      "wait_before_next_set": 303,
+      "ownership_edges": 316
+    },
+    {
+      "nodes": 3054,
+      "paired_per_leg_or_local": {
+        "C": 96,
+        "mode2": 26,
+        "0": 143,
+        "1": 143
+      },
+      "wait_before_next_set": 367,
+      "ownership_edges": 382
+    },
+    {
+      "nodes": 3546,
+      "paired_per_leg_or_local": {
+        "C": 110,
+        "mode2": 30,
+        "0": 166,
+        "1": 166
+      },
+      "wait_before_next_set": 431,
+      "ownership_edges": 448
+    },
+    {
+      "nodes": 4038,
+      "paired_per_leg_or_local": {
+        "C": 124,
+        "mode2": 34,
+        "0": 189,
+        "1": 189
+      },
+      "wait_before_next_set": 495,
+      "ownership_edges": 514
+    }
+  ],
+  "early": [
+    {
+      "nodes": 0,
+      "paired_per_leg_or_local": {},
+      "wait_before_next_set": 0,
+      "ownership_edges": 0
+    },
+    {
+      "nodes": 574,
+      "paired_per_leg_or_local": {
+        "mode2": 6,
+        "C": 23,
+        "0": 27,
+        "1": 27
+      },
+      "wait_before_next_set": 52,
+      "ownership_edges": 57
+    },
+    {
+      "nodes": 1086,
+      "paired_per_leg_or_local": {
+        "mode2": 10,
+        "C": 40,
+        "0": 51,
+        "1": 51
+      },
+      "wait_before_next_set": 111,
+      "ownership_edges": 118
+    },
+    {
+      "nodes": 1578,
+      "paired_per_leg_or_local": {
+        "mode2": 14,
+        "C": 54,
+        "0": 74,
+        "1": 74
+      },
+      "wait_before_next_set": 175,
+      "ownership_edges": 184
+    },
+    {
+      "nodes": 2070,
+      "paired_per_leg_or_local": {
+        "mode2": 18,
+        "C": 68,
+        "0": 97,
+        "1": 97
+      },
+      "wait_before_next_set": 239,
+      "ownership_edges": 250
+    },
+    {
+      "nodes": 2562,
+      "paired_per_leg_or_local": {
+        "mode2": 22,
+        "C": 82,
+        "0": 120,
+        "1": 120
+      },
+      "wait_before_next_set": 303,
+      "ownership_edges": 316
+    },
+    {
+      "nodes": 3054,
+      "paired_per_leg_or_local": {
+        "mode2": 26,
+        "C": 96,
+        "0": 143,
+        "1": 143
+      },
+      "wait_before_next_set": 367,
+      "ownership_edges": 382
+    },
+    {
+      "nodes": 3546,
+      "paired_per_leg_or_local": {
+        "mode2": 30,
+        "C": 110,
+        "0": 166,
+        "1": 166
+      },
+      "wait_before_next_set": 431,
+      "ownership_edges": 448
+    },
+    {
+      "nodes": 4038,
+      "paired_per_leg_or_local": {
+        "mode2": 34,
+        "C": 124,
+        "0": 189,
+        "1": 189
+      },
+      "wait_before_next_set": 495,
+      "ownership_edges": 514
+    }
+  ],
+  "missing_before_reuse_detected": "('unbalanced', ('mode2', 0, 10))"
+}

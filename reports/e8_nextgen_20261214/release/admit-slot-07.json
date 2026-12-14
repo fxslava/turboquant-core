@@ -1,0 +1,12 @@
+{
+  "owner": "codex_e8_release_20261214",
+  "generation": 10,
+  "slots": [
+    "slot-06",
+    "slot-07",
+    "slot-08"
+  ],
+  "phase": "admit-slot-07",
+  "updated_utc": "2026-12-14T08:07:49.326427+00:00",
+  "report": "C:\\Ascend\\turboquant-core\\reports\\e8_nextgen_20261214\\release"
+}

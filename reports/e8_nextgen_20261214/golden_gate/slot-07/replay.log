@@ -1,0 +1,8 @@
+golden-scatter-1-20261214T085722Z
+scatter 1 PASS 16607 {'cosine': 0.9999999999999999, 'max_relative_l2': 0.0, 'bf16_diff': 0, 'label_diff': 0, 'first_label_diffs': [], 'sigma_diff': 0}
+golden-scatter-2-20261214T085730Z
+scatter 2 PASS 23169 {'cosine': 0.9999999999999999, 'max_relative_l2': 0.0, 'bf16_diff': 0, 'label_diff': 0, 'first_label_diffs': [], 'sigma_diff': 0}
+golden-scatter-4-20261214T085744Z
+scatter 4 PASS 35404 {'cosine': 0.9999999999999999, 'max_relative_l2': 0.0, 'bf16_diff': 0, 'label_diff': 0, 'first_label_diffs': [], 'sigma_diff': 0}
+golden-scatter-8-20261214T085810Z
+scatter 8 PASS 59232 {'cosine': 0.9999999999999998, 'max_relative_l2': 0.0, 'bf16_diff': 0, 'label_diff': 0, 'first_label_diffs': [], 'sigma_diff': 1}

@@ -1,0 +1,74 @@
+[
+  {
+    "symbol": "_ZN9e8_vectorL10SnapshotVFEPU3AS6fS1_.vector.thread",
+    "origin": "slot-01",
+    "words": 7,
+    "sha256_displayed_hex": "0e7878a2b1a172695901950ec1b23cefa19d1da2002ffae4db82ff2fe1a0a0e7"
+  },
+  {
+    "symbol": "_ZN11e8_producerL17NormalizeScheduleEPU3AS6fS1_S1_S1_.vector.thread",
+    "origin": "slot-01",
+    "words": 307,
+    "sha256_displayed_hex": "a27c56f7684344806022eb7bdbaa8ccacfbf55121ade0e82fa9cf5719196943b"
+  },
+  {
+    "symbol": "_ZN12e8_fullorbitL16EncodeScheduleVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread",
+    "origin": "slot-02",
+    "words": 1346,
+    "sha256_displayed_hex": "c6544a9e15f15c2c2149b39ab07b9b61634139735765d7073e66a444aecfd0eb"
+  },
+  {
+    "symbol": "_ZN12e8_fullorbitL16EncodeScheduleVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread.1",
+    "origin": "slot-02",
+    "words": 1346,
+    "sha256_displayed_hex": "3bf947be306c16e166602d9844b46da8e55a03de5e771bec3a0ff87a580153d5"
+  },
+  {
+    "symbol": "_ZN9e8_vectorL10SnapshotVFEPU3AS6fS1_.vector.thread.1",
+    "origin": "slot-01",
+    "words": 7,
+    "sha256_displayed_hex": "3760f8c2ad30cc0e2fc34d61e6cf87277abe459848f5f8942480e050b71469a9"
+  },
+  {
+    "symbol": "_ZN11e8_producerL17NormalizeScheduleEPU3AS6fS1_S1_S1_.vector.thread.1",
+    "origin": "slot-01",
+    "words": 307,
+    "sha256_displayed_hex": "7daa70ab69374e4b7d8a03aa61bbe0581658786f468ac1d4896ea4aceee7983e"
+  },
+  {
+    "symbol": "_ZN12e8_fullorbitL16EncodeScheduleVFIN15e8_wave5_vector6LayoutILj1EEEEEvPU3AS6hj.vector.thread",
+    "origin": "slot-02",
+    "words": 1346,
+    "sha256_displayed_hex": "1ef073c4e969915b2b734fb96c8c7fed698755613af5539067a5452db93a58c5"
+  },
+  {
+    "symbol": "_ZN12e8_fullorbitL16EncodeScheduleVFIN15e8_wave5_vector6LayoutILj1EEEEEvPU3AS6hj.vector.thread.1",
+    "origin": "slot-02",
+    "words": 1346,
+    "sha256_displayed_hex": "709d25b5a9de72a407b1c30a038311a8625326bf4ffc58d1f686465980ed1e5c"
+  },
+  {
+    "symbol": "_ZN12e8_fullorbitL16EncodeScheduleVFIN15e8_wave5_vector6LayoutILj1EEEEEvPU3AS6hj.vector.thread.2",
+    "origin": "slot-02",
+    "words": 1346,
+    "sha256_displayed_hex": "e36145b12bc5c280638699b89c7eca860a8381db320564a9abc91e11c374d3a7"
+  },
+  {
+    "symbol": "_ZN12e8_fullorbitL16EncodeScheduleVFIN15e8_wave5_vector6LayoutILj1EEEEEvPU3AS6hj.vector.thread.3",
+    "origin": "slot-02",
+    "words": 1346,
+    "sha256_displayed_hex": "f52e98f03f8486e66b828b0c5a27d0a85e967417a48f9ac68b3fabcfdb6c9b01"
+  },
+  {
+    "symbol": "_ZN12e8_fullorbitL16EncodeScheduleVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread.10",
+    "origin": "slot-02",
+    "words": 1346,
+    "sha256_displayed_hex": "a6c8dcac746c452be8ba84871fe58c736b419079960d58fdd9a9227793fe2f06"
+  },
+  {
+    "symbol": "_ZN12e8_fullorbitL16EncodeScheduleVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread.11",
+    "origin": "slot-02",
+    "words": 1346,
+    "sha256_displayed_hex": "612fe78795cbe6130dbaf9b869f67adde78416c6d121ff50915e5b04d709a90e"
+  }
+]

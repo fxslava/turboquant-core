@@ -1,0 +1,28 @@
+{
+  "status": "STRICT_HOST_BUILD_PASS",
+  "exit_code": 0,
+  "seconds": 3.0554255539999957,
+  "cap_seconds": 90,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--name",
+    "e8-pool-slot02-host-build",
+    "--mount",
+    "type=bind,source=/home/dmin/work/e8_nextgen_20261214/slot-02,target=/host",
+    "--entrypoint",
+    "bash",
+    "sha256:4f78ac408902e0f63baf2294da86bfde62211788492cffb8f54026d9238214bc",
+    "-ec",
+    "source /usr/local/Ascend/cann-9.2.1/set_env.sh; g++ -std=c++17 -O2 -Wall -Wextra -Werror -I/usr/local/Ascend/cann-9.2.1/include /host/e8_fullorbit_runner_rot_hybrid.cpp -L/usr/local/Ascend/cann-9.2.1/lib64 -L/usr/local/Ascend/cann-9.2.1/tools/simulator/dav_3510/lib -Wl,--allow-shlib-undefined -lascendcl -Wl,--no-as-needed -lruntime_camodel -lnpu_drv_camodel -lmodel_top -Wl,--as-needed -ldl -pthread -o /host/e8_fullorbit_runner_rot_hybrid; readelf -d /host/e8_fullorbit_runner_rot_hybrid > /host/READELF_DYNAMIC.txt; nm -D --defined-only /host/e8_fullorbit_runner_rot_hybrid > /host/DYNAMIC_DEFINED.txt"
+  ],
+  "source_sha256": "3b54fe9040f0c9390bcb7ed607deede318584ad058316b83d4ac60983936cd02",
+  "model_launched": false,
+  "runner_sha256": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+  "four_model_libraries_present": true,
+  "runpath_present": false,
+  "regex_dynamic_symbols_present": false
+}

@@ -1,0 +1,28 @@
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Compiler cache: none found
+-- Golden fixtures need preparation: build tq_generate_goldens with a CPU-torch Python, or set TQ_GOLDEN_DUMP_ROOT to a complete fixture directory. See tests/README.md.
+-- TurboQuant target guide: cmake --build /work/contracts --target tq_help
+-- Configuring done (1.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /work/contracts
+[ 20%] Building CXX object CMakeFiles/turboquant_host.dir/src/turboquant/common/turboquant_tiling.cpp.o
+[ 40%] Building CXX object CMakeFiles/turboquant_host.dir/src/turboquant/common/turboquant_telemetry.cpp.o
+[ 60%] Linking CXX static library lib/libturboquant_host.a
+[ 60%] Built target turboquant_host
+[ 80%] Building CXX object CMakeFiles/test_contract_gates.dir/tests/cpu/test_contract_gates.cpp.o
+[100%] Linking CXX executable bin/test_contract_gates
+[100%] Built target test_contract_gates
+test_contract_gates
+  strip geometry: 16 tokens, 8 chunks, rings 4/2/2
+  host tiling: 13 geometries, dispatch odometer and descriptors, 5 refusals
+  launch guards: 2 admitted, 5 refused
+  mode-2 channels: prefill ids 8/9/10, skew bound 3 <= 15; decode flags 0..9, join 10, reserved from 11
+  marked graph: 7 strip counts audited; 64 strips = 512 bursts, 512 Mmad groups, 258 rendezvous (1 strip = 8/8/6)
+  recurrence: shared phases in order on both entry points
+  probed recurrence: the argmax probe sits between max and exponentiate
+PASS test_contract_gates: UB arena 146432 bytes (transient pool 32768, basis 46432, reducer 3360), host tiling, launch guards, mode-2 channels, marked-graph token balance over 1..64 strips, shared recurrence

@@ -1,0 +1,27 @@
+{
+  "reference_s": 0.014174017000000205,
+  "host_check_s": 0.5954190310000005,
+  "regular": 4096,
+  "distinct_permutations": 40320,
+  "signed_tie_and_zero_patterns": 65536,
+  "book_inverse": 56881,
+  "guarded_soa_halves": 16,
+  "staged_sha256": {
+    "prototype_bias_f32.bin": "9630ae2c2f865522c6196ae5e92bc900afcc9e1449295927c387bd8d8ff2f104",
+    "reconstruction_f32.bin": "a1ecb8b5997cd4e276d9cad0bc2da1246efc2bb91013d16e0c0f026d9888c22e",
+    "tables.bin": "f130aa77e8eae0ba923634bf48fcf6c5eb9030350e741528a7e9c4eca9601fdb",
+    "codebook_scaled_f32.bin": "8fe2fbe517ab4701f439c1e1b72f46bb51e329cb35b8dfb270f2106dc4d398b5",
+    "normalized_f32.bin": "d2bfbe38096dacfe839734d8a910659e3ba238bc52bd39878ce14352dc599a79",
+    "aux.bin": "885623de7fa4237dc1865b0b036dc6d862a0045be99308bb48f5a3259ece3ac0",
+    "raw_bf16.bin": "53607ab7ab7b9de1be4fe5d421ea01b9e26c4039c2e7cf5eca205919b0b79fe3",
+    "labels_u16.bin": "f34614e60146064772dc67422e10314250c27e81de168876af39ffe36c509839",
+    "prototype_f32.bin": "1f19eeb04a06e4cf9bb368e56d34b5a2cf12f813f0bf89a81839bd3e4ff6b088",
+    "sigma_f32.bin": "bc0e2ed01b24cfe5955d35b85440dc9a4d3fc9ec742bac20f8e7d91e97b96c04",
+    "channel_metadata_u32.bin": "34622446d05ee4effaa9f3182a1cae3ef72ad0749d5c170c5a559c32056be7c1",
+    "codebook_q2_i8.bin": "3aaa98404501f245255a82e5a70722bc03c65f0ca99e6e0dcb39adcedc784b1c",
+    "metadata.bin": "27410236df84bc3e7d480fc683e352c35809b3075bc211fc2f1612041b685e10",
+    "codebook_shell_u8.bin": "20263251e029baa0311bf8dd295f4613d02d7538cd3a3d93e9e18215160c91f9",
+    "reference_channels_u32.bin": "30fc1bed6061959fb5c6565afef7176007134e03294ef6f6653a3d2e05e52056",
+    "prototype_q2_f32.bin": "da00d34a1042b20ed81f6483b2749c0d4e98db6c279d8311a0a568d30b701e50"
+  }
+}

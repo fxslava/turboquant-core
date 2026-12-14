@@ -1,0 +1,222 @@
+{
+  "name": "combined",
+  "n": 1,
+  "active": 16682,
+  "total": 20211,
+  "elf": "f1048aa36dcc9941f00537596a3ade49e26129d8ecb2bfa1545091068efd82e5",
+  "native": "/home/dmin/work/e8_polish_20261214/slot-03/runs/combined-n1-trace-20261214T074707Z/actual",
+  "cube": {
+    "mmad": [
+      [
+        8237,
+        "dtype:BF16F32"
+      ],
+      [
+        8366,
+        "dtype:BF16F32"
+      ],
+      [
+        8495,
+        "dtype:BF16F32"
+      ],
+      [
+        8624,
+        "dtype:BF16F32"
+      ]
+    ],
+    "fix": [
+      8742
+    ],
+    "boot": [
+      1969
+    ],
+    "events": [
+      [
+        1969,
+        "WAIT_FLAG_DEV.S",
+        "PIPE:SCALAR, XT:X8=0x8, "
+      ],
+      [
+        9270,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X1=0xa, "
+      ]
+    ],
+    "waits": [
+      {
+        "id": 8,
+        "pop": 1969,
+        "retire": 1969,
+        "span": 0
+      },
+      {
+        "id": 10,
+        "pop": 1983,
+        "retire": 9270,
+        "span": 7287
+      }
+    ],
+    "rotation": [
+      8742
+    ],
+    "projection": []
+  },
+  "lanes": [
+    {
+      "vf": [
+        [
+          9259,
+          "SnapshotVF",
+          501
+        ],
+        [
+          11283,
+          "NormalizeSchedule",
+          1977
+        ],
+        [
+          12958,
+          "EncodeScheduleVF",
+          1643
+        ],
+        [
+          14598,
+          "EncodeScheduleVF",
+          1623
+        ],
+        [
+          16312,
+          "EncodeScheduleVF",
+          1697
+        ],
+        [
+          18009,
+          "EncodeScheduleVF",
+          1682
+        ]
+      ],
+      "labels": [
+        18521
+      ],
+      "sigma": [
+        18523
+      ],
+      "q": [],
+      "intervals": [],
+      "waits": [
+        {
+          "id": 9,
+          "pop": 8751,
+          "retire": 8751,
+          "span": 0
+        }
+      ],
+      "within_vf": {
+        "12958": {
+          "CanonicalVF": 629,
+          "MipsVF": 666,
+          "RestoreVF": 179,
+          "LookupVF": 169
+        },
+        "14598": {
+          "CanonicalVF": 570,
+          "MipsVF": 785,
+          "RestoreVF": 98,
+          "LookupVF": 170
+        },
+        "16312": {
+          "CanonicalVF": 608,
+          "MipsVF": 692,
+          "RestoreVF": 200,
+          "LookupVF": 197
+        },
+        "18009": {
+          "CanonicalVF": 560,
+          "MipsVF": 821,
+          "RestoreVF": 106,
+          "LookupVF": 195
+        }
+      }
+    },
+    {
+      "vf": [
+        [
+          9213,
+          "SnapshotVF",
+          455
+        ],
+        [
+          11142,
+          "NormalizeSchedule",
+          1882
+        ],
+        [
+          12845,
+          "EncodeScheduleVF",
+          1671
+        ],
+        [
+          14540,
+          "EncodeScheduleVF",
+          1678
+        ],
+        [
+          16223,
+          "EncodeScheduleVF",
+          1666
+        ],
+        [
+          17893,
+          "EncodeScheduleVF",
+          1655
+        ]
+      ],
+      "labels": [
+        18329
+      ],
+      "sigma": [
+        18359
+      ],
+      "q": [],
+      "intervals": [],
+      "waits": [
+        {
+          "id": 9,
+          "pop": 8751,
+          "retire": 8751,
+          "span": 0
+        }
+      ],
+      "within_vf": {
+        "12845": {
+          "CanonicalVF": 632,
+          "MipsVF": 712,
+          "RestoreVF": 133,
+          "LookupVF": 194
+        },
+        "14540": {
+          "CanonicalVF": 628,
+          "MipsVF": 749,
+          "RestoreVF": 106,
+          "LookupVF": 195
+        },
+        "16223": {
+          "CanonicalVF": 632,
+          "MipsVF": 727,
+          "RestoreVF": 112,
+          "LookupVF": 195
+        },
+        "17893": {
+          "CanonicalVF": 598,
+          "MipsVF": 693,
+          "RestoreVF": 167,
+          "LookupVF": 197
+        }
+      }
+    }
+  ],
+  "paired_labels": [
+    18521
+  ],
+  "interior_label_delta": []
+}

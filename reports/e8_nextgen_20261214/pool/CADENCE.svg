@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="850" viewBox="0 0 1240 850" font-family="Segoe UI, sans-serif"><rect width="100%" height="100%" fill="#f7fafb"/>
+<text x="40" y="40" text-anchor="start" font-size="27" fill="#102f44" font-weight="700">E8    /    Eight-strip cadence</text>
+<text x="40" y="66" text-anchor="start" font-size="16" fill="#102f44" font-weight="400">Ascend 950PR   ·   One Cube and two vector cores   ·   Model ticks   ·   16 × 256 BF16 per strip</text>
+<text x="40" y="111" text-anchor="start" font-size="19" fill="#102f44" font-weight="600">Mean time between final label VFs</text>
+<text x="40" y="134" text-anchor="start" font-size="14" fill="#102f44" font-weight="400">Ten lane intervals ending at strips 2–6. Segments group reported VF durations by function.</text>
+<text x="40" y="173" text-anchor="start" font-size="15" fill="#102f44" font-weight="600">Wave 6</text>
+<rect x="180" y="154" width="174.84" height="27" rx="1" fill="#446491"><title>2,622.6 ticks</title></rect>
+<text x="267.42" y="172" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">2,623</text>
+<rect x="354.84000000000003" y="154" width="61.973333333333336" height="27" rx="1" fill="#007d71"><title>929.6 ticks</title></rect>
+<text x="385.8266666666667" y="172" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">930</text>
+<rect x="416.8133333333334" y="154" width="300.85333333333335" height="27" rx="1" fill="#d58d2d"><title>4,512.8 ticks</title></rect>
+<text x="567.24" y="172" text-anchor="middle" font-size="13" fill="#102f44" font-weight="600">4,513</text>
+<rect x="717.6666666666667" y="154" width="293.28" height="27" rx="1" fill="#854b91"><title>4,399.2 ticks</title></rect>
+<text x="864.3066666666667" y="172" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">4,399</text>
+<rect x="1010.9466666666667" y="154" width="53.986666666666665" height="27" rx="1" fill="#abbcc6"><title>809.8 ticks</title></rect>
+<text x="1037.94" y="172" text-anchor="middle" font-size="13" fill="#102f44" font-weight="600">810</text>
+<text x="1190" y="173" text-anchor="end" font-size="15" fill="#102f44" font-weight="600">13,274.0</text>
+<text x="40" y="209" text-anchor="start" font-size="15" fill="#102f44" font-weight="600">Direct · late</text>
+<rect x="180" y="190" width="301.5" height="27" rx="1" fill="#446491"><title>4,522.5 ticks</title></rect>
+<text x="330.75" y="208" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">4,522</text>
+<rect x="481.5" y="190" width="122.73333333333333" height="27" rx="1" fill="#007d71"><title>1,841.0 ticks</title></rect>
+<text x="542.8666666666667" y="208" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">1,841</text>
+<rect x="604.2333333333333" y="190" width="148.8" height="27" rx="1" fill="#d58d2d"><title>2,232.0 ticks</title></rect>
+<text x="678.6333333333333" y="208" text-anchor="middle" font-size="13" fill="#102f44" font-weight="600">2,232</text>
+<rect x="753.0333333333333" y="190" width="154.8" height="27" rx="1" fill="#854b91"><title>2,322.0 ticks</title></rect>
+<text x="830.4333333333333" y="208" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">2,322</text>
+<rect x="907.8333333333333" y="190" width="29.573333333333334" height="27" rx="1" fill="#abbcc6"><title>443.6 ticks</title></rect>
+<text x="1190" y="209" text-anchor="end" font-size="15" fill="#102f44" font-weight="600">11,361.1</text>
+<text x="40" y="245" text-anchor="start" font-size="15" fill="#102f44" font-weight="600">Direct · early</text>
+<rect x="180" y="226" width="299.73333333333335" height="27" rx="1" fill="#446491"><title>4,496.0 ticks</title></rect>
+<text x="329.8666666666667" y="244" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">4,496</text>
+<rect x="479.73333333333335" y="226" width="122.72666666666667" height="27" rx="1" fill="#007d71"><title>1,840.9 ticks</title></rect>
+<text x="541.0966666666667" y="244" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">1,841</text>
+<rect x="602.46" y="226" width="149.09333333333333" height="27" rx="1" fill="#d58d2d"><title>2,236.4 ticks</title></rect>
+<text x="677.0066666666667" y="244" text-anchor="middle" font-size="13" fill="#102f44" font-weight="600">2,236</text>
+<rect x="751.5533333333334" y="226" width="154.85333333333335" height="27" rx="1" fill="#854b91"><title>2,322.8 ticks</title></rect>
+<text x="828.98" y="244" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">2,323</text>
+<rect x="906.4066666666668" y="226" width="29.573333333333334" height="27" rx="1" fill="#abbcc6"><title>443.6 ticks</title></rect>
+<text x="1190" y="245" text-anchor="end" font-size="15" fill="#102f44" font-weight="600">11,339.7</text>
+<text x="40" y="281" text-anchor="start" font-size="15" fill="#102f44" font-weight="600">Projection</text>
+<rect x="180" y="262" width="299.05333333333334" height="27" rx="1" fill="#446491"><title>4,485.8 ticks</title></rect>
+<text x="329.52666666666664" y="280" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">4,486</text>
+<rect x="479.05333333333334" y="262" width="183.62" height="27" rx="1" fill="#007d71"><title>2,754.3 ticks</title></rect>
+<text x="570.8633333333333" y="280" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">2,754</text>
+<rect x="662.6733333333334" y="262" width="240.07333333333332" height="27" rx="1" fill="#d58d2d"><title>3,601.1 ticks</title></rect>
+<text x="782.71" y="280" text-anchor="middle" font-size="13" fill="#102f44" font-weight="600">3,601</text>
+<rect x="902.7466666666667" y="262" width="155.82000000000002" height="27" rx="1" fill="#854b91"><title>2,337.3 ticks</title></rect>
+<text x="980.6566666666666" y="280" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">2,337</text>
+<rect x="1058.5666666666666" y="262" width="35.42666666666666" height="27" rx="1" fill="#abbcc6"><title>531.4 ticks</title></rect>
+<text x="1190" y="281" text-anchor="end" font-size="15" fill="#102f44" font-weight="600">13,709.9</text>
+<rect x="40" y="310" width="13" height="13" rx="1" fill="#446491"><title></title></rect>
+<text x="61" y="322" text-anchor="start" font-size="14" fill="#102f44" font-weight="400">Snapshot, norm and layout</text>
+<rect x="329" y="310" width="13" height="13" rx="1" fill="#007d71"><title></title></rect>
+<text x="350" y="322" text-anchor="start" font-size="14" fill="#102f44" font-weight="400">Canonical sort</text>
+<rect x="528" y="310" width="13" height="13" rx="1" fill="#d58d2d"><title></title></rect>
+<text x="549" y="322" text-anchor="start" font-size="14" fill="#102f44" font-weight="400">Search or pack + select</text>
+<rect x="786" y="310" width="13" height="13" rx="1" fill="#854b91"><title></title></rect>
+<text x="807" y="322" text-anchor="start" font-size="14" fill="#102f44" font-weight="400">Restore and label</text>
+<rect x="1030" y="310" width="13" height="13" rx="1" fill="#abbcc6"><title></title></rect>
+<text x="1051" y="322" text-anchor="start" font-size="14" fill="#102f44" font-weight="400">Outside VFs</text>
+<text x="40" y="375" text-anchor="start" font-size="19" fill="#102f44" font-weight="600">Retirement events by strip</text>
+<text x="40" y="397" text-anchor="start" font-size="14" fill="#102f44" font-weight="400">Each mark is one event, measured from the first role start in its own FULLLOG run. The two AIVs run concurrently.</text>
+<rect x="180.0" y="428" width="1" height="351" rx="1" fill="#d7e2e8"><title></title></rect>
+<text x="180.0" y="422" text-anchor="middle" font-size="13" fill="#102f44" font-weight="500">0k</text>
+<rect x="346.66666666666663" y="428" width="1" height="351" rx="1" fill="#d7e2e8"><title></title></rect>
+<text x="346.66666666666663" y="422" text-anchor="middle" font-size="13" fill="#102f44" font-weight="500">20k</text>
+<rect x="513.3333333333333" y="428" width="1" height="351" rx="1" fill="#d7e2e8"><title></title></rect>
+<text x="513.3333333333333" y="422" text-anchor="middle" font-size="13" fill="#102f44" font-weight="500">40k</text>
+<rect x="680.0" y="428" width="1" height="351" rx="1" fill="#d7e2e8"><title></title></rect>
+<text x="680.0" y="422" text-anchor="middle" font-size="13" fill="#102f44" font-weight="500">60k</text>
+<rect x="846.6666666666666" y="428" width="1" height="351" rx="1" fill="#d7e2e8"><title></title></rect>
+<text x="846.6666666666666" y="422" text-anchor="middle" font-size="13" fill="#102f44" font-weight="500">80k</text>
+<rect x="1013.3333333333334" y="428" width="1" height="351" rx="1" fill="#d7e2e8"><title></title></rect>
+<text x="1013.3333333333334" y="422" text-anchor="middle" font-size="13" fill="#102f44" font-weight="500">100k</text>
+<rect x="1180.0" y="428" width="1" height="351" rx="1" fill="#d7e2e8"><title></title></rect>
+<text x="1180.0" y="422" text-anchor="middle" font-size="13" fill="#102f44" font-weight="500">120k</text>
+<text x="40" y="454" text-anchor="start" font-size="15" fill="#102f44" font-weight="600">Direct · late</text>
+<text x="164" y="454" text-anchor="end" font-size="13" fill="#102f44" font-weight="600">R</text>
+<rect x="180" y="449" width="1000" height="1" rx="1" fill="#d7e2e8"><title></title></rect>
+<rect x="236.29166666666666" y="441" width="4" height="16" rx="1" fill="#446491"><title>R0 at 6,995</title></rect>
+<rect x="242.275" y="441" width="4" height="16" rx="1" fill="#446491"><title>R1 at 7,713</title></rect>
+<rect x="341.31666666666666" y="441" width="4" height="16" rx="1" fill="#446491"><title>R2 at 19,598</title></rect>
+<rect x="434.15833333333336" y="441" width="4" height="16" rx="1" fill="#446491"><title>R3 at 30,739</title></rect>
+<rect x="529.4" y="441" width="4" height="16" rx="1" fill="#446491"><title>R4 at 42,168</title></rect>
+<rect x="626.0" y="441" width="4" height="16" rx="1" fill="#446491"><title>R5 at 53,760</title></rect>
+<rect x="719.075" y="441" width="4" height="16" rx="1" fill="#446491"><title>R6 at 64,929</title></rect>
+<rect x="813.2416666666667" y="441" width="4" height="16" rx="1" fill="#446491"><title>R7 at 76,229</title></rect>
+<text x="164" y="520" text-anchor="end" font-size="13" fill="#102f44" font-weight="600">Labels</text>
+<rect x="180" y="515" width="1000" height="1" rx="1" fill="#d7e2e8"><title></title></rect>
+<rect x="337.3" y="507" width="4" height="16" rx="1" fill="#854b91"><title>Labels0 at 19,116</title></rect>
+<text x="344.3" y="520" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">0</text>
+<rect x="431.4083333333333" y="507" width="4" height="16" rx="1" fill="#854b91"><title>Labels1 at 30,409</title></rect>
+<text x="438.4083333333333" y="520" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">1</text>
+<rect x="527.7916666666667" y="507" width="4" height="16" rx="1" fill="#854b91"><title>Labels2 at 41,975</title></rect>
+<text x="534.7916666666667" y="520" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">2</text>
+<rect x="623.5833333333333" y="507" width="4" height="16" rx="1" fill="#854b91"><title>Labels3 at 53,470</title></rect>
+<text x="630.5833333333333" y="520" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">3</text>
+<rect x="717.5583333333333" y="507" width="4" height="16" rx="1" fill="#854b91"><title>Labels4 at 64,747</title></rect>
+<text x="724.5583333333333" y="520" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">4</text>
+<rect x="811.075" y="507" width="4" height="16" rx="1" fill="#854b91"><title>Labels5 at 75,969</title></rect>
+<text x="818.075" y="520" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">5</text>
+<rect x="905.4416666666667" y="507" width="4" height="16" rx="1" fill="#854b91"><title>Labels6 at 87,293</title></rect>
+<text x="912.4416666666667" y="520" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">6</text>
+<rect x="1001.6833333333333" y="507" width="4" height="16" rx="1" fill="#854b91"><title>Labels7 at 98,842</title></rect>
+<text x="1008.6833333333333" y="520" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">7</text>
+<text x="40" y="571" text-anchor="start" font-size="15" fill="#102f44" font-weight="600">Direct · early</text>
+<text x="164" y="571" text-anchor="end" font-size="13" fill="#102f44" font-weight="600">R</text>
+<rect x="180" y="566" width="1000" height="1" rx="1" fill="#d7e2e8"><title></title></rect>
+<rect x="236.35" y="558" width="4" height="16" rx="1" fill="#446491"><title>R0 at 7,002</title></rect>
+<rect x="242.33333333333331" y="558" width="4" height="16" rx="1" fill="#446491"><title>R1 at 7,720</title></rect>
+<rect x="341.20833333333337" y="558" width="4" height="16" rx="1" fill="#446491"><title>R2 at 19,585</title></rect>
+<rect x="434.60833333333335" y="558" width="4" height="16" rx="1" fill="#446491"><title>R3 at 30,793</title></rect>
+<rect x="529.7416666666667" y="558" width="4" height="16" rx="1" fill="#446491"><title>R4 at 42,209</title></rect>
+<rect x="625.85" y="558" width="4" height="16" rx="1" fill="#446491"><title>R5 at 53,742</title></rect>
+<rect x="718.6333333333333" y="558" width="4" height="16" rx="1" fill="#446491"><title>R6 at 64,876</title></rect>
+<rect x="812.8" y="558" width="4" height="16" rx="1" fill="#446491"><title>R7 at 76,176</title></rect>
+<text x="164" y="637" text-anchor="end" font-size="13" fill="#102f44" font-weight="600">Labels</text>
+<rect x="180" y="632" width="1000" height="1" rx="1" fill="#d7e2e8"><title></title></rect>
+<rect x="337.19166666666666" y="624" width="4" height="16" rx="1" fill="#854b91"><title>Labels0 at 19,103</title></rect>
+<text x="344.19166666666666" y="637" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">0</text>
+<rect x="431.70833333333337" y="624" width="4" height="16" rx="1" fill="#854b91"><title>Labels1 at 30,445</title></rect>
+<text x="438.70833333333337" y="637" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">1</text>
+<rect x="527.8916666666667" y="624" width="4" height="16" rx="1" fill="#854b91"><title>Labels2 at 41,987</title></rect>
+<text x="534.8916666666667" y="637" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">2</text>
+<rect x="623.2833333333333" y="624" width="4" height="16" rx="1" fill="#854b91"><title>Labels3 at 53,434</title></rect>
+<text x="630.2833333333333" y="637" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">3</text>
+<rect x="717.1166666666667" y="624" width="4" height="16" rx="1" fill="#854b91"><title>Labels4 at 64,694</title></rect>
+<text x="724.1166666666667" y="637" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">4</text>
+<rect x="810.6666666666666" y="624" width="4" height="16" rx="1" fill="#854b91"><title>Labels5 at 75,920</title></rect>
+<text x="817.6666666666666" y="637" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">5</text>
+<rect x="905.4333333333333" y="624" width="4" height="16" rx="1" fill="#854b91"><title>Labels6 at 87,292</title></rect>
+<text x="912.4333333333333" y="637" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">6</text>
+<rect x="1001.35" y="624" width="4" height="16" rx="1" fill="#854b91"><title>Labels7 at 98,802</title></rect>
+<text x="1008.35" y="637" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">7</text>
+<text x="40" y="688" text-anchor="start" font-size="15" fill="#102f44" font-weight="600">Projection</text>
+<text x="164" y="688" text-anchor="end" font-size="13" fill="#102f44" font-weight="600">R</text>
+<rect x="180" y="683" width="1000" height="1" rx="1" fill="#d7e2e8"><title></title></rect>
+<rect x="235.08333333333334" y="675" width="4" height="16" rx="1" fill="#446491"><title>R0 at 6,850</title></rect>
+<rect x="240.875" y="675" width="4" height="16" rx="1" fill="#446491"><title>R1 at 7,545</title></rect>
+<rect x="406.08333333333337" y="675" width="4" height="16" rx="1" fill="#446491"><title>R2 at 27,370</title></rect>
+<rect x="521.1166666666667" y="675" width="4" height="16" rx="1" fill="#446491"><title>R3 at 41,174</title></rect>
+<rect x="635.2333333333333" y="675" width="4" height="16" rx="1" fill="#446491"><title>R4 at 54,868</title></rect>
+<rect x="749.2" y="675" width="4" height="16" rx="1" fill="#446491"><title>R5 at 68,544</title></rect>
+<rect x="862.2583333333333" y="675" width="4" height="16" rx="1" fill="#446491"><title>R6 at 82,111</title></rect>
+<rect x="976.2333333333333" y="675" width="4" height="16" rx="1" fill="#446491"><title>R7 at 95,788</title></rect>
+<text x="164" y="710" text-anchor="end" font-size="13" fill="#102f44" font-weight="600">Q</text>
+<rect x="180" y="705" width="1000" height="1" rx="1" fill="#d7e2e8"><title></title></rect>
+<rect x="309.2416666666667" y="697" width="4" height="16" rx="1" fill="#007d71"><title>Q0 at 15,749</title></rect>
+<rect x="382.06666666666666" y="697" width="4" height="16" rx="1" fill="#007d71"><title>Q1 at 24,488</title></rect>
+<rect x="497.5833333333333" y="697" width="4" height="16" rx="1" fill="#007d71"><title>Q2 at 38,350</title></rect>
+<rect x="611.35" y="697" width="4" height="16" rx="1" fill="#007d71"><title>Q3 at 52,002</title></rect>
+<rect x="724.9083333333333" y="697" width="4" height="16" rx="1" fill="#007d71"><title>Q4 at 65,629</title></rect>
+<rect x="838.4416666666667" y="697" width="4" height="16" rx="1" fill="#007d71"><title>Q5 at 79,253</title></rect>
+<rect x="952.6416666666667" y="697" width="4" height="16" rx="1" fill="#007d71"><title>Q6 at 92,957</title></rect>
+<rect x="1067.9" y="697" width="4" height="16" rx="1" fill="#007d71"><title>Q7 at 106,788</title></rect>
+<text x="164" y="732" text-anchor="end" font-size="13" fill="#102f44" font-weight="600">P</text>
+<rect x="180" y="727" width="1000" height="1" rx="1" fill="#d7e2e8"><title></title></rect>
+<rect x="318.66666666666663" y="719" width="4" height="16" rx="1" fill="#d58d2d"><title>P0 at 16,880</title></rect>
+<rect x="434.675" y="719" width="4" height="16" rx="1" fill="#d58d2d"><title>P1 at 30,801</title></rect>
+<rect x="549.65" y="719" width="4" height="16" rx="1" fill="#d58d2d"><title>P2 at 44,598</title></rect>
+<rect x="662.5666666666666" y="719" width="4" height="16" rx="1" fill="#d58d2d"><title>P3 at 58,148</title></rect>
+<rect x="776.8666666666667" y="719" width="4" height="16" rx="1" fill="#d58d2d"><title>P4 at 71,864</title></rect>
+<rect x="889.3083333333333" y="719" width="4" height="16" rx="1" fill="#d58d2d"><title>P5 at 85,357</title></rect>
+<rect x="1002.4416666666667" y="719" width="4" height="16" rx="1" fill="#d58d2d"><title>P6 at 98,933</title></rect>
+<rect x="1093.475" y="719" width="4" height="16" rx="1" fill="#d58d2d"><title>P7 at 109,857</title></rect>
+<text x="164" y="754" text-anchor="end" font-size="13" fill="#102f44" font-weight="600">Labels</text>
+<rect x="180" y="749" width="1000" height="1" rx="1" fill="#d7e2e8"><title></title></rect>
+<rect x="428.93333333333334" y="741" width="4" height="16" rx="1" fill="#854b91"><title>Labels0 at 30,112</title></rect>
+<text x="435.93333333333334" y="754" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">0</text>
+<rect x="544.6" y="741" width="4" height="16" rx="1" fill="#854b91"><title>Labels1 at 43,992</title></rect>
+<text x="551.6" y="754" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">1</text>
+<rect x="659.4583333333333" y="741" width="4" height="16" rx="1" fill="#854b91"><title>Labels2 at 57,775</title></rect>
+<text x="666.4583333333333" y="754" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">2</text>
+<rect x="773.1083333333333" y="741" width="4" height="16" rx="1" fill="#854b91"><title>Labels3 at 71,413</title></rect>
+<text x="780.1083333333333" y="754" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">3</text>
+<rect x="885.4083333333333" y="741" width="4" height="16" rx="1" fill="#854b91"><title>Labels4 at 84,889</title></rect>
+<text x="892.4083333333333" y="754" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">4</text>
+<rect x="999.7916666666666" y="741" width="4" height="16" rx="1" fill="#854b91"><title>Labels5 at 98,615</title></rect>
+<text x="1006.7916666666666" y="754" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">5</text>
+<rect x="1116.1416666666667" y="741" width="4" height="16" rx="1" fill="#854b91"><title>Labels6 at 112,577</title></rect>
+<text x="1123.1416666666667" y="754" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">6</text>
+<rect x="1151.9166666666665" y="741" width="4" height="16" rx="1" fill="#854b91"><title>Labels7 at 116,870</title></rect>
+<text x="1158.9166666666665" y="754" text-anchor="start" font-size="12" fill="#102f44" font-weight="500">7</text>
+<text x="40" y="805" text-anchor="start" font-size="14" fill="#102f44" font-weight="600">R = rotation FIX to UB     ·     Q = later of the two L1 writes     ·     P = score FIX to UB     ·     Labels = later of the two label writes</text>
+<text x="40" y="829" text-anchor="start" font-size="14" fill="#102f44" font-weight="400">The final projection drains without another rotation, shortening its last label interval. Use LOGOFF runs to compare marginal cost.</text>
+</svg>

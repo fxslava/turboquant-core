@@ -1,0 +1,3 @@
+set -eu
+cd "$(dirname "$0")"
+docker run --rm --name e8-release-slot08-contract --network none --label e8.owner=codex_e8_release_20261214 --mount type=bind,source=/mnt/c/Ascend/turboquant-core,target=/workspace,readonly --mount type=bind,source=/home/dmin/work/e8_release_20261214/slot-08,target=/work --entrypoint bash sha256:4f78ac408902e0f63baf2294da86bfde62211788492cffb8f54026d9238214bc -ec 'cmake -S /workspace -B /work/contracts -DTQ_BUILD_KERNELS=OFF -DTQ_BUILD_E8_KERNELS=OFF && cmake --build /work/contracts --target test_contract_gates -j2 && /work/contracts/bin/test_contract_gates' > slot-08/contract.log 2>&1

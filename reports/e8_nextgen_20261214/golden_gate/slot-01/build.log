@@ -1,0 +1,43 @@
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Compiler cache: none found
+-- Golden fixtures need preparation: build tq_generate_goldens with a CPU-torch Python, or set TQ_GOLDEN_DUMP_ROOT to a complete fixture directory. See tests/README.md.
+-- System processor: x86_64
+-- CMAKE_ASC_COMPILER: /usr/local/Ascend/cann-9.2.1/bin/bisheng
+-- ASCEND_CANN_PACKAGE_LINUX_PATH: /usr/local/Ascend/cann-9.2.1/x86_64-linux
+-- CMAKE_ASC_LLD_LINKER: /usr/local/Ascend/cann-9.2.1/x86_64-linux/ccec_compiler/bin/ld.lld
+-- ASC Simulator enabled: /usr/local/Ascend/cann-9.2.1/tools/simulator/dav_3510/lib
+-- TurboQuant target guide: cmake --build /job/build --target tq_help
+-- Configuring done (1.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /job/build
+[ 12%] Building ASC object cmake/device/CMakeFiles/tq_prefill_sim.dir/__/__/src/turboquant/ingress/native/turboquant_reshape_batch.cpp.o
+[ 25%] Building CXX object CMakeFiles/turboquant_host.dir/src/turboquant/common/turboquant_tiling.cpp.o
+[ 50%] Building ASC object cmake/device/CMakeFiles/tq_prefill_sim.dir/__/__/src/turboquant/ingress/native/turboquant_reshape_batch_wide.cpp.o
+[ 50%] Building CXX object CMakeFiles/turboquant_host.dir/src/turboquant/common/turboquant_telemetry.cpp.o
+[ 62%] Linking CXX static library lib/libturboquant_host.a
+[ 62%] Built target turboquant_host
+[ 75%] Linking ASC shared library ../../lib/libtq_prefill_sim.so
+[ 75%] Built target tq_prefill_sim
+[ 87%] Building CXX object cmake/device/CMakeFiles/test_golden_prefill_strip_sim.dir/__/__/tests/npu/test_golden_dump.cpp.o
+[100%] Linking CXX executable ../../bin/test_golden_prefill_strip_sim
+[100%] Built target test_golden_prefill_strip_sim
+[ 12%] Building ASC object cmake/device/CMakeFiles/tq_prefill_nz_sim.dir/__/__/src/turboquant/ingress/native/turboquant_reshape_batch.cpp.o
+[ 25%] Building ASC object cmake/device/CMakeFiles/tq_prefill_nz_sim.dir/__/__/src/turboquant/ingress/native/turboquant_reshape_batch_wide.cpp.o
+[ 62%] Built target turboquant_host
+[ 75%] Linking ASC shared library ../../lib/libtq_prefill_nz_sim.so
+[ 75%] Built target tq_prefill_nz_sim
+[ 87%] Building CXX object cmake/device/CMakeFiles/test_golden_prefill_nz_sim.dir/__/__/tests/npu/test_golden_dump.cpp.o
+[100%] Linking CXX executable ../../bin/test_golden_prefill_nz_sim
+[100%] Built target test_golden_prefill_nz_sim
+[ 14%] Building ASC object cmake/device/CMakeFiles/tq_scatter_sim.dir/__/__/src/turboquant/ingress/native/turboquant_reshape_scatter.cpp.o
+[ 57%] Built target turboquant_host
+[ 71%] Linking ASC shared library ../../lib/libtq_scatter_sim.so
+[ 71%] Built target tq_scatter_sim
+[ 85%] Building CXX object cmake/device/CMakeFiles/test_golden_scatter_sim.dir/__/__/tests/npu/test_golden_dump.cpp.o
+[100%] Linking CXX executable ../../bin/test_golden_scatter_sim
+[100%] Built target test_golden_scatter_sim

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" font-family="Segoe UI, sans-serif">
+<rect x="0" y="0" width="1240" height="760" rx="2" fill="#f8fafc"/>
+<text x="42" y="49" text-anchor="start" font-size="29" fill="#18364a" font-weight="700">E8 direct delivery    /    AIV optimization</text>
+<text x="42" y="78" text-anchor="start" font-size="17" fill="#18364a" font-weight="400">Ascend 950PR   ·   One Cube and two vector cores   ·   16 × 256 BF16 per strip   ·   Lower ticks are better</text>
+<text x="42" y="128" text-anchor="start" font-size="20" fill="#18364a" font-weight="600">Active ticks per additional strip</text>
+<text x="1192" y="128" text-anchor="end" font-size="15" fill="#18364a" font-weight="400">LOGOFF    (N8 − N4) / 4</text>
+<text x="42" y="164" text-anchor="start" font-size="16" fill="#18364a" font-weight="600">Direct late</text>
+<rect x="190" y="148" width="773.2241379310345" height="20" rx="2" fill="#203f5b"/>
+<text x="1090" y="164" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">11,211.75</text>
+<text x="1192" y="164" text-anchor="end" font-size="15" fill="#294860" font-weight="600">base</text>
+<text x="42" y="470" text-anchor="start" font-size="16" fill="#18364a" font-weight="600">Direct late</text>
+<rect x="190" y="454" width="311.8965517241379" height="20" rx="2" fill="#446491"/>
+<text x="345.94827586206895" y="469" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">4,522</text>
+<rect x="501.8965517241379" y="454" width="126.96551724137932" height="20" rx="2" fill="#007d71"/>
+<text x="565.3793103448276" y="469" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">1,841</text>
+<rect x="628.8620689655172" y="454" width="153.93103448275863" height="20" rx="2" fill="#d58d2d"/>
+<text x="705.8275862068965" y="469" text-anchor="middle" font-size="13" fill="#102c41" font-weight="600">2,232</text>
+<rect x="782.7931034482758" y="454" width="160.13793103448276" height="20" rx="2" fill="#854b91"/>
+<text x="862.8620689655172" y="469" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">2,322</text>
+<rect x="942.9310344827586" y="454" width="30.593103448275862" height="20" rx="2" fill="#abbcc6"/>
+<text x="1090" y="470" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">11,361.1</text>
+<text x="1192" y="470" text-anchor="end" font-size="15" fill="#18364a" font-weight="400">22 VFs</text>
+<text x="42" y="195" text-anchor="start" font-size="16" fill="#18364a" font-weight="400">Norm</text>
+<rect x="190" y="179" width="499.1896551724138" height="20" rx="2" fill="#91acbf"/>
+<text x="1090" y="195" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">7,238.25</text>
+<text x="1192" y="195" text-anchor="end" font-size="15" fill="#294860" font-weight="600">-35.44%</text>
+<text x="42" y="501" text-anchor="start" font-size="16" fill="#18364a" font-weight="400">Norm</text>
+<rect x="190" y="485" width="167.89655172413794" height="20" rx="2" fill="#446491"/>
+<text x="273.94827586206895" y="500" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">2,434</text>
+<rect x="357.8965517241379" y="485" width="92.78620689655173" height="20" rx="2" fill="#007d71"/>
+<text x="404.28965517241375" y="500" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">1,345</text>
+<rect x="450.68275862068964" y="485" width="114.7103448275862" height="20" rx="2" fill="#d58d2d"/>
+<text x="508.03793103448277" y="500" text-anchor="middle" font-size="13" fill="#102c41" font-weight="600">1,663</text>
+<rect x="565.3931034482758" y="485" width="95.60689655172413" height="20" rx="2" fill="#854b91"/>
+<text x="613.1965517241379" y="500" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">1,386</text>
+<rect x="661.0" y="485" width="27.36551724137931" height="20" rx="2" fill="#abbcc6"/>
+<text x="1090" y="501" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">7,226.3</text>
+<text x="1192" y="501" text-anchor="end" font-size="15" fill="#18364a" font-weight="400">18 VFs</text>
+<text x="42" y="226" text-anchor="start" font-size="16" fill="#18364a" font-weight="400">Cluster</text>
+<rect x="190" y="210" width="806.2068965517242" height="20" rx="2" fill="#91acbf"/>
+<text x="1090" y="226" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">11,690.00</text>
+<text x="1192" y="226" text-anchor="end" font-size="15" fill="#294860" font-weight="600">+4.27%</text>
+<text x="42" y="532" text-anchor="start" font-size="16" fill="#18364a" font-weight="400">Cluster</text>
+<rect x="190" y="516" width="313.91034482758624" height="20" rx="2" fill="#446491"/>
+<text x="346.9551724137931" y="531" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">4,552</text>
+<rect x="503.91034482758624" y="516" width="168.27586206896552" height="20" rx="2" fill="#007d71"/>
+<text x="588.048275862069" y="531" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">2,440</text>
+<rect x="672.1862068965518" y="516" width="206.848275862069" height="20" rx="2" fill="#d58d2d"/>
+<text x="775.6103448275862" y="531" text-anchor="middle" font-size="13" fill="#102c41" font-weight="600">2,999</text>
+<rect x="879.0344827586207" y="516" width="89.46206896551723" height="20" rx="2" fill="#854b91"/>
+<text x="923.7655172413793" y="531" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">1,297</text>
+<rect x="968.4965517241379" y="516" width="12.427586206896551" height="20" rx="2" fill="#abbcc6"/>
+<text x="1090" y="532" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">11,468.4</text>
+<text x="1192" y="532" text-anchor="end" font-size="15" fill="#18364a" font-weight="400">10 VFs</text>
+<text x="42" y="257" text-anchor="start" font-size="16" fill="#18364a" font-weight="400">Combined</text>
+<rect x="190" y="241" width="660.2758620689655" height="20" rx="2" fill="#91acbf"/>
+<text x="1090" y="257" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">9,574.00</text>
+<text x="1192" y="257" text-anchor="end" font-size="15" fill="#294860" font-weight="600">-14.61%</text>
+<text x="42" y="563" text-anchor="start" font-size="16" fill="#18364a" font-weight="400">Combined</text>
+<rect x="190" y="547" width="166.15862068965518" height="20" rx="2" fill="#446491"/>
+<text x="273.0793103448276" y="562" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">2,409</text>
+<rect x="356.1586206896552" y="547" width="171.78620689655173" height="20" rx="2" fill="#007d71"/>
+<text x="442.05172413793105" y="562" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">2,491</text>
+<rect x="527.9448275862069" y="547" width="203.15862068965518" height="20" rx="2" fill="#d58d2d"/>
+<text x="629.5241379310345" y="562" text-anchor="middle" font-size="13" fill="#102c41" font-weight="600">2,946</text>
+<rect x="731.1034482758621" y="547" width="94.95172413793105" height="20" rx="2" fill="#854b91"/>
+<text x="778.5793103448276" y="562" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">1,377</text>
+<rect x="826.0551724137931" y="547" width="8.63448275862069" height="20" rx="2" fill="#abbcc6"/>
+<text x="1090" y="563" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">9,348.0</text>
+<text x="1192" y="563" text-anchor="end" font-size="15" fill="#18364a" font-weight="400">6 VFs</text>
+<text x="42" y="288" text-anchor="start" font-size="16" fill="#18364a" font-weight="400">Balanced</text>
+<rect x="190" y="272" width="632.948275862069" height="20" rx="2" fill="#91acbf"/>
+<text x="1090" y="288" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">9,177.75</text>
+<text x="1192" y="288" text-anchor="end" font-size="15" fill="#294860" font-weight="600">-18.14%</text>
+<text x="42" y="594" text-anchor="start" font-size="16" fill="#18364a" font-weight="400">Balanced</text>
+<rect x="190" y="578" width="169.27586206896552" height="20" rx="2" fill="#446491"/>
+<text x="274.6379310344828" y="593" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">2,454</text>
+<rect x="359.2758620689655" y="578" width="81.91034482758621" height="20" rx="2" fill="#007d71"/>
+<text x="400.2310344827586" y="593" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">1,188</text>
+<rect x="441.18620689655177" y="578" width="128.58620689655172" height="20" rx="2" fill="#d58d2d"/>
+<text x="505.47931034482764" y="593" text-anchor="middle" font-size="13" fill="#102c41" font-weight="600">1,864</text>
+<rect x="569.7724137931035" y="578" width="221.21379310344827" height="20" rx="2" fill="#854b91"/>
+<text x="680.3793103448277" y="593" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">3,208</text>
+<rect x="790.9862068965517" y="578" width="23.13103448275862" height="20" rx="2" fill="#abbcc6"/>
+<text x="1090" y="594" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">9,049.7</text>
+<text x="1192" y="594" text-anchor="end" font-size="15" fill="#18364a" font-weight="400">14 VFs</text>
+<text x="42" y="319" text-anchor="start" font-size="16" fill="#18364a" font-weight="400">Drain</text>
+<rect x="190" y="303" width="499.1896551724138" height="20" rx="2" fill="#91acbf"/>
+<text x="1090" y="319" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">7,238.25</text>
+<text x="1192" y="319" text-anchor="end" font-size="15" fill="#294860" font-weight="600">-35.44%</text>
+<text x="42" y="625" text-anchor="start" font-size="16" fill="#18364a" font-weight="400">Drain</text>
+<rect x="190" y="609" width="167.89655172413794" height="20" rx="2" fill="#446491"/>
+<text x="273.94827586206895" y="624" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">2,434</text>
+<rect x="357.8965517241379" y="609" width="92.78620689655173" height="20" rx="2" fill="#007d71"/>
+<text x="404.28965517241375" y="624" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">1,345</text>
+<rect x="450.68275862068964" y="609" width="114.7103448275862" height="20" rx="2" fill="#d58d2d"/>
+<text x="508.03793103448277" y="624" text-anchor="middle" font-size="13" fill="#102c41" font-weight="600">1,663</text>
+<rect x="565.3931034482758" y="609" width="95.60689655172413" height="20" rx="2" fill="#854b91"/>
+<text x="613.1965517241379" y="624" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">1,386</text>
+<rect x="661.0" y="609" width="27.36551724137931" height="20" rx="2" fill="#abbcc6"/>
+<text x="1090" y="625" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">7,226.3</text>
+<text x="1192" y="625" text-anchor="end" font-size="15" fill="#18364a" font-weight="400">18 VFs</text>
+<text x="42" y="350" text-anchor="start" font-size="16" fill="#18364a" font-weight="600">Sorted</text>
+<rect x="190" y="334" width="421.9310344827586" height="20" rx="2" fill="#007d71"/>
+<text x="1090" y="350" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">6,118.00</text>
+<text x="1192" y="350" text-anchor="end" font-size="15" fill="#007d71" font-weight="600">-45.43%</text>
+<text x="42" y="656" text-anchor="start" font-size="16" fill="#18364a" font-weight="600">Sorted</text>
+<rect x="190" y="640" width="143.4758620689655" height="20" rx="2" fill="#446491"/>
+<text x="261.73793103448276" y="655" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">2,080</text>
+<rect x="333.4758620689655" y="640" width="40.689655172413794" height="20" rx="2" fill="#007d71"/>
+<text x="353.82068965517243" y="655" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">590</text>
+<rect x="374.1655172413793" y="640" width="107.39310344827587" height="20" rx="2" fill="#d58d2d"/>
+<text x="427.8620689655172" y="655" text-anchor="middle" font-size="13" fill="#102c41" font-weight="600">1,557</text>
+<rect x="481.5586206896552" y="640" width="95.65517241379311" height="20" rx="2" fill="#854b91"/>
+<text x="529.3862068965517" y="655" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">1,387</text>
+<rect x="577.2137931034483" y="640" width="28.482758620689655" height="20" rx="2" fill="#abbcc6"/>
+<text x="1090" y="656" text-anchor="end" font-size="16" fill="#18364a" font-weight="600">6,027.6</text>
+<text x="1192" y="656" text-anchor="end" font-size="15" fill="#18364a" font-weight="400">18 VFs</text>
+<text x="42" y="402" text-anchor="start" font-size="20" fill="#18364a" font-weight="600">Interior ticks per vector core</text>
+<text x="1192" y="402" text-anchor="end" font-size="15" fill="#18364a" font-weight="400">FULLLOG    Mean of ten intervals</text>
+<rect x="42" y="421" width="14" height="14" rx="2" fill="#446491"/>
+<text x="64" y="434" text-anchor="start" font-size="15" fill="#18364a" font-weight="400">Snapshot, normalization and layout</text>
+<rect x="374" y="421" width="14" height="14" rx="2" fill="#007d71"/>
+<text x="396" y="434" text-anchor="start" font-size="15" fill="#18364a" font-weight="400">Stable sort</text>
+<rect x="552" y="421" width="14" height="14" rx="2" fill="#d58d2d"/>
+<text x="574" y="434" text-anchor="start" font-size="15" fill="#18364a" font-weight="400">SIMD20 search</text>
+<rect x="764" y="421" width="14" height="14" rx="2" fill="#854b91"/>
+<text x="786" y="434" text-anchor="start" font-size="15" fill="#18364a" font-weight="400">Restore and lookup</text>
+<rect x="1030" y="421" width="14" height="14" rx="2" fill="#abbcc6"/>
+<text x="1052" y="434" text-anchor="start" font-size="15" fill="#18364a" font-weight="400">Outside VFs</text>
+<text x="42" y="704" text-anchor="start" font-size="15" fill="#18364a" font-weight="400">Interior bars use intervals between final label VFs ending at strips 2–6. Within fused VFs, store retirements separate the stages.</text>
+<text x="42" y="730" text-anchor="start" font-size="15" fill="#18364a" font-weight="400">Ticks include scheduling effects. The chart compares simulator runs on the same inputs and does not estimate silicon throughput.</text>
+</svg>

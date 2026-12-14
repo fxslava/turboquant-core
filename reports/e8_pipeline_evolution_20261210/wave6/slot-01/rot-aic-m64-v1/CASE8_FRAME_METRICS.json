@@ -1,0 +1,8267 @@
+{
+  "strips": 8,
+  "trace_directory": "/home/dmin/work/e8_pipeline_evolution_20261210/wave6/slot-02/rot-hybrid-host-v1/runs/strips8-rot-hybrid-fulllog-20261211T160126Z/actual",
+  "elf_sha256": "4b31e53ebc1391e4ebe42d4dc22271700e893bcc30b1bb7946160d74af4c4ee6",
+  "roles": {
+    "AIC": {
+      "entry_pc": "0x10d0d000",
+      "first_admission": 1562,
+      "end_retirement": [
+        100606
+      ]
+    },
+    "AIV0": {
+      "entry_pc": "0x10d0d800",
+      "first_admission": 1517,
+      "end_retirement": [
+        127513
+      ]
+    },
+    "AIV1": {
+      "entry_pc": "0x10d0d800",
+      "first_admission": 1528,
+      "end_retirement": [
+        128044
+      ]
+    }
+  },
+  "interval_order": [
+    "guaranteed-frame",
+    "possible-frame"
+  ],
+  "frames": {
+    "AIC": [
+      {
+        "strip": 0,
+        "slot": 0,
+        "start": {
+          "start_ticks": [
+            3297,
+            7981
+          ],
+          "pop": 3297,
+          "ccu_execute": null,
+          "retirement": 7981
+        },
+        "end": 9764,
+        "raw": {
+          "isa_offset": "0x2d4",
+          "id": 951,
+          "opcode": "MOV_OUT_TO_L1_MULTI_ND2NZ",
+          "first_issue_attempt": 2799,
+          "popped": 3297,
+          "retired": 7981,
+          "operands": "Src:OUT, Dst:L1, XD:X0=0x20200, XN:X15=0x164b6da00, XM:X4=0x10000000002000, XT:X16=0x100, Dtype:B16, Id:951 id: 24",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "l0a": {
+          "isa_offset": "0x380",
+          "id": 1050,
+          "opcode": "LOAD_2Dv2",
+          "first_issue_attempt": 2814,
+          "popped": 7983,
+          "retired": 8044,
+          "operands": "Src:L1, Dst:L0A, XD:X19=0, XN:X4=0x20200, XM:X21=0x100100000000, XT:X20=0x10001, Dtype:F16, Id:1050 id: 27",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "mmad": [
+          {
+            "isa_offset": "0x3b8",
+            "id": 1076,
+            "opcode": "MMAD",
+            "first_issue_attempt": 2823,
+            "popped": 8190,
+            "retired": 8279,
+            "operands": "dtype:BF16F32 XD:0x0 XN:0x0 XM:0x0 XT:0xa000000040100010 id: 1076",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x3d8",
+            "id": 1084,
+            "opcode": "MMAD",
+            "first_issue_attempt": 2827,
+            "popped": 8334,
+            "retired": 8423,
+            "operands": "dtype:BF16F32 XD:0x1000 XN:0x0 XM:0x8000 XT:0xa000000040100010 id: 1084",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x3f4",
+            "id": 1091,
+            "opcode": "MMAD",
+            "first_issue_attempt": 2831,
+            "popped": 8462,
+            "retired": 8551,
+            "operands": "dtype:BF16F32 XD:0x2000 XN:0x0 XM:0x0 XT:0xa000000040100010 id: 1091",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x400",
+            "id": 1270,
+            "opcode": "MMAD",
+            "first_issue_attempt": 3347,
+            "popped": 8590,
+            "retired": 8679,
+            "operands": "dtype:BF16F32 XD:0x3000 XN:0x0 XM:0x8000 XT:0xa000000040100010 id: 1270",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ],
+        "fix": {
+          "isa_offset": "0x330",
+          "id": 1433,
+          "opcode": "FIX_L0C_TO_DST",
+          "first_issue_attempt": 8216,
+          "popped": 8884,
+          "retired": 9761,
+          "operands": "Src:L0C32, Dst:OUT, XD:X0=0x164ba3e00, XN:X6=0, XM:X16=0x10000101000, XT:X15=0x80000000010, Id:1433 id: 41",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "ready": [
+          {
+            "isa_offset": "0x338",
+            "id": 1435,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 8217,
+            "popped": 8217,
+            "retired": 9763,
+            "operands": "PIPE:FIXP, XT:X4=0, sync_id:0, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x340",
+            "id": 1437,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 8218,
+            "popped": 8218,
+            "retired": 9764,
+            "operands": "PIPE:FIXP, XT:X4=0x10, sync_id:16, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ]
+      },
+      {
+        "strip": 1,
+        "slot": 1,
+        "start": {
+          "start_ticks": [
+            4318,
+            8292
+          ],
+          "pop": 4318,
+          "ccu_execute": null,
+          "retirement": 8292
+        },
+        "end": 10445,
+        "raw": {
+          "isa_offset": "0x454",
+          "id": 1293,
+          "opcode": "MOV_OUT_TO_L1_MULTI_ND2NZ",
+          "first_issue_attempt": 3363,
+          "popped": 4318,
+          "retired": 8292,
+          "operands": "Src:OUT, Dst:L1, XD:X29=0x22400, XN:X4=0x164b6fa00, XM:X15=0x10000000002000, XT:X0=0x100, Dtype:B16, Id:1293 id: 26",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "l0a": {
+          "isa_offset": "0x4ec",
+          "id": 1313,
+          "opcode": "LOAD_2Dv2",
+          "first_issue_attempt": 3375,
+          "popped": 8428,
+          "retired": 8622,
+          "operands": "Src:L1, Dst:L0A, XD:X29=0x2000, XN:X4=0x22400, XM:X21=0x100100000000, XT:X20=0x10001, Dtype:F16, Id:1313 id: 34",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "mmad": [
+          {
+            "isa_offset": "0x52c",
+            "id": 1329,
+            "opcode": "MMAD",
+            "first_issue_attempt": 3385,
+            "popped": 8752,
+            "retired": 8841,
+            "operands": "dtype:BF16F32 XD:0x4000 XN:0x2000 XM:0x0 XT:0xa000000040100010 id: 1329",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x550",
+            "id": 1338,
+            "opcode": "MMAD",
+            "first_issue_attempt": 3390,
+            "popped": 8913,
+            "retired": 9002,
+            "operands": "dtype:BF16F32 XD:0x5000 XN:0x2000 XM:0x8000 XT:0xa000000040100010 id: 1338",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x574",
+            "id": 1347,
+            "opcode": "MMAD",
+            "first_issue_attempt": 3394,
+            "popped": 9041,
+            "retired": 9130,
+            "operands": "dtype:BF16F32 XD:0x6000 XN:0x2000 XM:0x0 XT:0xa000000040100010 id: 1347",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x588",
+            "id": 1352,
+            "opcode": "MMAD",
+            "first_issue_attempt": 8190,
+            "popped": 9169,
+            "retired": 9258,
+            "operands": "dtype:BF16F32 XD:0x7000 XN:0x2000 XM:0x8000 XT:0xa000000040100010 id: 1352",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ],
+        "fix": {
+          "isa_offset": "0x4c4",
+          "id": 1595,
+          "opcode": "FIX_L0C_TO_DST",
+          "first_issue_attempt": 8787,
+          "popped": 9443,
+          "retired": 10442,
+          "operands": "Src:L0C32, Dst:OUT, XD:X16=0x164ba7e00, XN:X29=0x4000, XM:X15=0x10000101000, XT:X0=0x80000000010, Id:1595 id: 47",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "ready": [
+          {
+            "isa_offset": "0x338",
+            "id": 1598,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 8788,
+            "popped": 8788,
+            "retired": 10444,
+            "operands": "PIPE:FIXP, XT:X4=0x1, sync_id:1, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x340",
+            "id": 1600,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 8789,
+            "popped": 8789,
+            "retired": 10445,
+            "operands": "PIPE:FIXP, XT:X4=0x11, sync_id:17, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ]
+      },
+      {
+        "strip": 2,
+        "slot": 2,
+        "start": {
+          "start_ticks": [
+            8208,
+            8881
+          ],
+          "pop": 8208,
+          "ccu_execute": null,
+          "retirement": 8881
+        },
+        "end": 12556,
+        "raw": {
+          "isa_offset": "0x5dc",
+          "id": 1415,
+          "opcode": "MOV_OUT_TO_L1_MULTI_ND2NZ",
+          "first_issue_attempt": 8207,
+          "popped": 8208,
+          "retired": 8881,
+          "operands": "Src:OUT, Dst:L1, XD:X4=0x20200, XN:X0=0x164b71a00, XM:X15=0x10000000002000, XT:X29=0x100, Dtype:B16, Id:1415 id: 31",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "l0a": {
+          "isa_offset": "0x380",
+          "id": 1476,
+          "opcode": "LOAD_2Dv2",
+          "first_issue_attempt": 8230,
+          "popped": 9007,
+          "retired": 9201,
+          "operands": "Src:L1, Dst:L0A, XD:X19=0, XN:X4=0x20200, XM:X21=0x100100000000, XT:X20=0x10001, Dtype:F16, Id:1476 id: 43",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "mmad": [
+          {
+            "isa_offset": "0x3b8",
+            "id": 1490,
+            "opcode": "MMAD",
+            "first_issue_attempt": 8462,
+            "popped": 9765,
+            "retired": 9854,
+            "operands": "dtype:BF16F32 XD:0x0 XN:0x0 XM:0x0 XT:0xa000000040100010 id: 1490",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x3d8",
+            "id": 1498,
+            "opcode": "MMAD",
+            "first_issue_attempt": 8590,
+            "popped": 9830,
+            "retired": 9919,
+            "operands": "dtype:BF16F32 XD:0x1000 XN:0x0 XM:0x8000 XT:0xa000000040100010 id: 1498",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x3f4",
+            "id": 1505,
+            "opcode": "MMAD",
+            "first_issue_attempt": 8655,
+            "popped": 10014,
+            "retired": 10103,
+            "operands": "dtype:BF16F32 XD:0x2000 XN:0x0 XM:0x0 XT:0xa000000040100010 id: 1505",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x400",
+            "id": 1508,
+            "opcode": "MMAD",
+            "first_issue_attempt": 8752,
+            "popped": 10143,
+            "retired": 10232,
+            "operands": "dtype:BF16F32 XD:0x3000 XN:0x0 XM:0x8000 XT:0xa000000040100010 id: 1508",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ],
+        "fix": {
+          "isa_offset": "0x330",
+          "id": 1725,
+          "opcode": "FIX_L0C_TO_DST",
+          "first_issue_attempt": 9791,
+          "popped": 11593,
+          "retired": 12553,
+          "operands": "Src:L0C32, Dst:OUT, XD:X0=0x164babe00, XN:X6=0, XM:X16=0x10000101000, XT:X15=0x80000000010, Id:1725 id: 65",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "ready": [
+          {
+            "isa_offset": "0x338",
+            "id": 1727,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 9792,
+            "popped": 9792,
+            "retired": 12555,
+            "operands": "PIPE:FIXP, XT:X4=0x2, sync_id:2, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x340",
+            "id": 1729,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 9793,
+            "popped": 9793,
+            "retired": 12556,
+            "operands": "PIPE:FIXP, XT:X4=0x12, sync_id:18, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ]
+      },
+      {
+        "strip": 3,
+        "slot": 3,
+        "start": {
+          "start_ticks": [
+            8770,
+            9440
+          ],
+          "pop": 8770,
+          "ccu_execute": null,
+          "retirement": 9440
+        },
+        "end": 13417,
+        "raw": {
+          "isa_offset": "0x454",
+          "id": 1568,
+          "opcode": "MOV_OUT_TO_L1_MULTI_ND2NZ",
+          "first_issue_attempt": 8769,
+          "popped": 8770,
+          "retired": 9440,
+          "operands": "Src:OUT, Dst:L1, XD:X29=0x22400, XN:X4=0x164b73a00, XM:X15=0x10000000002000, XT:X0=0x100, Dtype:B16, Id:1568 id: 38",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "l0a": {
+          "isa_offset": "0x4ec",
+          "id": 1617,
+          "opcode": "LOAD_2Dv2",
+          "first_issue_attempt": 8799,
+          "popped": 9924,
+          "retired": 10175,
+          "operands": "Src:L1, Dst:L0A, XD:X29=0x2000, XN:X4=0x22400, XM:X21=0x100100000000, XT:X20=0x10001, Dtype:F16, Id:1617 id: 54",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "mmad": [
+          {
+            "isa_offset": "0x52c",
+            "id": 1633,
+            "opcode": "MMAD",
+            "first_issue_attempt": 9041,
+            "popped": 10446,
+            "retired": 10535,
+            "operands": "dtype:BF16F32 XD:0x4000 XN:0x2000 XM:0x0 XT:0xa000000040100010 id: 1633",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x550",
+            "id": 1642,
+            "opcode": "MMAD",
+            "first_issue_attempt": 9169,
+            "popped": 10511,
+            "retired": 10600,
+            "operands": "dtype:BF16F32 XD:0x5000 XN:0x2000 XM:0x8000 XT:0xa000000040100010 id: 1642",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x574",
+            "id": 1651,
+            "opcode": "MMAD",
+            "first_issue_attempt": 9763,
+            "popped": 10695,
+            "retired": 10784,
+            "operands": "dtype:BF16F32 XD:0x6000 XN:0x2000 XM:0x0 XT:0xa000000040100010 id: 1651",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x588",
+            "id": 1656,
+            "opcode": "MMAD",
+            "first_issue_attempt": 9766,
+            "popped": 10824,
+            "retired": 10913,
+            "operands": "dtype:BF16F32 XD:0x7000 XN:0x2000 XM:0x8000 XT:0xa000000040100010 id: 1656",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ],
+        "fix": {
+          "isa_offset": "0x4c4",
+          "id": 1887,
+          "opcode": "FIX_L0C_TO_DST",
+          "first_issue_attempt": 10481,
+          "popped": 12437,
+          "retired": 13414,
+          "operands": "Src:L0C32, Dst:OUT, XD:X16=0x164bafe00, XN:X29=0x4000, XM:X15=0x10000101000, XT:X0=0x80000000010, Id:1887 id: 69",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "ready": [
+          {
+            "isa_offset": "0x338",
+            "id": 1890,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 10482,
+            "popped": 10482,
+            "retired": 13416,
+            "operands": "PIPE:FIXP, XT:X4=0x3, sync_id:3, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x340",
+            "id": 1892,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 10483,
+            "popped": 10483,
+            "retired": 13417,
+            "operands": "PIPE:FIXP, XT:X4=0x13, sync_id:19, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ]
+      },
+      {
+        "strip": 4,
+        "slot": 0,
+        "start": {
+          "start_ticks": [
+            9783,
+            11590
+          ],
+          "pop": 9783,
+          "ccu_execute": null,
+          "retirement": 11590
+        },
+        "end": 14235,
+        "raw": {
+          "isa_offset": "0x5dc",
+          "id": 1707,
+          "opcode": "MOV_OUT_TO_L1_MULTI_ND2NZ",
+          "first_issue_attempt": 9782,
+          "popped": 9783,
+          "retired": 11590,
+          "operands": "Src:OUT, Dst:L1, XD:X4=0x20200, XN:X0=0x164b75a00, XM:X15=0x10000000002000, XT:X29=0x100, Dtype:B16, Id:1707 id: 51",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "l0a": {
+          "isa_offset": "0x380",
+          "id": 1768,
+          "opcode": "LOAD_2Dv2",
+          "first_issue_attempt": 9805,
+          "popped": 11592,
+          "retired": 11653,
+          "operands": "Src:L1, Dst:L0A, XD:X19=0, XN:X4=0x20200, XM:X21=0x100100000000, XT:X20=0x10001, Dtype:F16, Id:1768 id: 63",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "mmad": [
+          {
+            "isa_offset": "0x3b8",
+            "id": 1782,
+            "opcode": "MMAD",
+            "first_issue_attempt": 10014,
+            "popped": 12557,
+            "retired": 12646,
+            "operands": "dtype:BF16F32 XD:0x0 XN:0x0 XM:0x0 XT:0xa000000040100010 id: 1782",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x3d8",
+            "id": 1790,
+            "opcode": "MMAD",
+            "first_issue_attempt": 10143,
+            "popped": 12622,
+            "retired": 12711,
+            "operands": "dtype:BF16F32 XD:0x1000 XN:0x0 XM:0x8000 XT:0xa000000040100010 id: 1790",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x3f4",
+            "id": 1797,
+            "opcode": "MMAD",
+            "first_issue_attempt": 10444,
+            "popped": 12806,
+            "retired": 12895,
+            "operands": "dtype:BF16F32 XD:0x2000 XN:0x0 XM:0x0 XT:0xa000000040100010 id: 1797",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x400",
+            "id": 1800,
+            "opcode": "MMAD",
+            "first_issue_attempt": 10446,
+            "popped": 12935,
+            "retired": 13024,
+            "operands": "dtype:BF16F32 XD:0x3000 XN:0x0 XM:0x8000 XT:0xa000000040100010 id: 1800",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ],
+        "fix": {
+          "isa_offset": "0x330",
+          "id": 4534,
+          "opcode": "FIX_L0C_TO_DST",
+          "first_issue_attempt": 12592,
+          "popped": 13265,
+          "retired": 14232,
+          "operands": "Src:L0C32, Dst:OUT, XD:X0=0x164ba3e00, XN:X6=0, XM:X16=0x10000101000, XT:X15=0x80000000010, Id:4534 id: 78",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "ready": [
+          {
+            "isa_offset": "0x338",
+            "id": 4536,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 12593,
+            "popped": 12593,
+            "retired": 14234,
+            "operands": "PIPE:FIXP, XT:X4=0, sync_id:0, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x340",
+            "id": 4541,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 12594,
+            "popped": 12594,
+            "retired": 14235,
+            "operands": "PIPE:FIXP, XT:X4=0x10, sync_id:16, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ]
+      },
+      {
+        "strip": 5,
+        "slot": 1,
+        "start": {
+          "start_ticks": [
+            10464,
+            12434
+          ],
+          "pop": 10464,
+          "ccu_execute": null,
+          "retirement": 12434
+        },
+        "end": 15045,
+        "raw": {
+          "isa_offset": "0x454",
+          "id": 1860,
+          "opcode": "MOV_OUT_TO_L1_MULTI_ND2NZ",
+          "first_issue_attempt": 10463,
+          "popped": 10464,
+          "retired": 12434,
+          "operands": "Src:OUT, Dst:L1, XD:X29=0x22400, XN:X4=0x164b77a00, XM:X15=0x10000000002000, XT:X0=0x100, Dtype:B16, Id:1860 id: 60",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "l0a": {
+          "isa_offset": "0x4ec",
+          "id": 1909,
+          "opcode": "LOAD_2Dv2",
+          "first_issue_attempt": 10493,
+          "popped": 12716,
+          "retired": 12967,
+          "operands": "Src:L1, Dst:L0A, XD:X29=0x2000, XN:X4=0x22400, XM:X21=0x100100000000, XT:X20=0x10001, Dtype:F16, Id:1909 id: 74",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "mmad": [
+          {
+            "isa_offset": "0x52c",
+            "id": 1925,
+            "opcode": "MMAD",
+            "first_issue_attempt": 10695,
+            "popped": 13418,
+            "retired": 13507,
+            "operands": "dtype:BF16F32 XD:0x4000 XN:0x2000 XM:0x0 XT:0xa000000040100010 id: 1925",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x550",
+            "id": 1934,
+            "opcode": "MMAD",
+            "first_issue_attempt": 10824,
+            "popped": 13483,
+            "retired": 13572,
+            "operands": "dtype:BF16F32 XD:0x5000 XN:0x2000 XM:0x8000 XT:0xa000000040100010 id: 1934",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x574",
+            "id": 1943,
+            "opcode": "MMAD",
+            "first_issue_attempt": 12555,
+            "popped": 13667,
+            "retired": 13756,
+            "operands": "dtype:BF16F32 XD:0x6000 XN:0x2000 XM:0x0 XT:0xa000000040100010 id: 1943",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x588",
+            "id": 1948,
+            "opcode": "MMAD",
+            "first_issue_attempt": 12558,
+            "popped": 13796,
+            "retired": 13885,
+            "operands": "dtype:BF16F32 XD:0x7000 XN:0x2000 XM:0x8000 XT:0xa000000040100010 id: 1948",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ],
+        "fix": {
+          "isa_offset": "0x4c4",
+          "id": 6196,
+          "opcode": "FIX_L0C_TO_DST",
+          "first_issue_attempt": 13460,
+          "popped": 14157,
+          "retired": 15042,
+          "operands": "Src:L0C32, Dst:OUT, XD:X16=0x164ba7e00, XN:X29=0x4000, XM:X15=0x10000101000, XT:X0=0x80000000010, Id:6196 id: 87",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "ready": [
+          {
+            "isa_offset": "0x338",
+            "id": 6199,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 13461,
+            "popped": 13461,
+            "retired": 15044,
+            "operands": "PIPE:FIXP, XT:X4=0x1, sync_id:1, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x340",
+            "id": 6201,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 13462,
+            "popped": 13462,
+            "retired": 15045,
+            "operands": "PIPE:FIXP, XT:X4=0x11, sync_id:17, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ]
+      },
+      {
+        "strip": 6,
+        "slot": 2,
+        "start": {
+          "start_ticks": [
+            12575,
+            13262
+          ],
+          "pop": 12575,
+          "ccu_execute": null,
+          "retirement": 13262
+        },
+        "end": 33915,
+        "raw": {
+          "isa_offset": "0x5dc",
+          "id": 4416,
+          "opcode": "MOV_OUT_TO_L1_MULTI_ND2NZ",
+          "first_issue_attempt": 12574,
+          "popped": 12575,
+          "retired": 13262,
+          "operands": "Src:OUT, Dst:L1, XD:X4=0x20200, XN:X0=0x164b79a00, XM:X15=0x10000000002000, XT:X29=0x100, Dtype:B16, Id:4416 id: 71",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "l0a": {
+          "isa_offset": "0x380",
+          "id": 4598,
+          "opcode": "LOAD_2Dv2",
+          "first_issue_attempt": 12606,
+          "popped": 13577,
+          "retired": 13828,
+          "operands": "Src:L1, Dst:L0A, XD:X19=0, XN:X4=0x20200, XM:X21=0x100100000000, XT:X20=0x10001, Dtype:F16, Id:4598 id: 83",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "mmad": [
+          {
+            "isa_offset": "0x3b8",
+            "id": 4614,
+            "opcode": "MMAD",
+            "first_issue_attempt": 12806,
+            "popped": 14236,
+            "retired": 14325,
+            "operands": "dtype:BF16F32 XD:0x0 XN:0x0 XM:0x0 XT:0xa000000040100010 id: 4614",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x3d8",
+            "id": 4622,
+            "opcode": "MMAD",
+            "first_issue_attempt": 12935,
+            "popped": 14301,
+            "retired": 14390,
+            "operands": "dtype:BF16F32 XD:0x1000 XN:0x0 XM:0x8000 XT:0xa000000040100010 id: 4622",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x3f4",
+            "id": 4629,
+            "opcode": "MMAD",
+            "first_issue_attempt": 13416,
+            "popped": 14485,
+            "retired": 14574,
+            "operands": "dtype:BF16F32 XD:0x2000 XN:0x0 XM:0x0 XT:0xa000000040100010 id: 4629",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x400",
+            "id": 4632,
+            "opcode": "MMAD",
+            "first_issue_attempt": 13418,
+            "popped": 14614,
+            "retired": 14703,
+            "operands": "dtype:BF16F32 XD:0x3000 XN:0x0 XM:0x8000 XT:0xa000000040100010 id: 4632",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ],
+        "fix": {
+          "isa_offset": "0x330",
+          "id": 9447,
+          "opcode": "FIX_L0C_TO_DST",
+          "first_issue_attempt": 14258,
+          "popped": 33029,
+          "retired": 33912,
+          "operands": "Src:L0C32, Dst:OUT, XD:X0=0x164babe00, XN:X6=0, XM:X16=0x10000101000, XT:X15=0x80000000010, Id:9447 id: 102",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "ready": [
+          {
+            "isa_offset": "0x338",
+            "id": 9449,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 14259,
+            "popped": 14259,
+            "retired": 33914,
+            "operands": "PIPE:FIXP, XT:X4=0x2, sync_id:2, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x340",
+            "id": 9458,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 14260,
+            "popped": 14260,
+            "retired": 33915,
+            "operands": "PIPE:FIXP, XT:X4=0x12, sync_id:18, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ]
+      },
+      {
+        "strip": 7,
+        "slot": 3,
+        "start": {
+          "start_ticks": [
+            13436,
+            14154
+          ],
+          "pop": 13436,
+          "ccu_execute": null,
+          "retirement": 14154
+        },
+        "end": 48282,
+        "raw": {
+          "isa_offset": "0x454",
+          "id": 6125,
+          "opcode": "MOV_OUT_TO_L1_MULTI_ND2NZ",
+          "first_issue_attempt": 13435,
+          "popped": 13436,
+          "retired": 14154,
+          "operands": "Src:OUT, Dst:L1, XD:X29=0x22400, XN:X4=0x164b7ba00, XM:X15=0x10000000002000, XT:X0=0x100, Dtype:B16, Id:6125 id: 80",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "l0a": {
+          "isa_offset": "0x4ec",
+          "id": 6218,
+          "opcode": "LOAD_2Dv2",
+          "first_issue_attempt": 13471,
+          "popped": 14395,
+          "retired": 14646,
+          "operands": "Src:L1, Dst:L0A, XD:X29=0x2000, XN:X4=0x22400, XM:X21=0x100100000000, XT:X20=0x10001, Dtype:F16, Id:6218 id: 90",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "mmad": [
+          {
+            "isa_offset": "0x52c",
+            "id": 6246,
+            "opcode": "MMAD",
+            "first_issue_attempt": 13667,
+            "popped": 15046,
+            "retired": 15135,
+            "operands": "dtype:BF16F32 XD:0x4000 XN:0x2000 XM:0x0 XT:0xa000000040100010 id: 6246",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x550",
+            "id": 6270,
+            "opcode": "MMAD",
+            "first_issue_attempt": 13796,
+            "popped": 15111,
+            "retired": 15200,
+            "operands": "dtype:BF16F32 XD:0x5000 XN:0x2000 XM:0x8000 XT:0xa000000040100010 id: 6270",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x574",
+            "id": 6290,
+            "opcode": "MMAD",
+            "first_issue_attempt": 14234,
+            "popped": 15295,
+            "retired": 15384,
+            "operands": "dtype:BF16F32 XD:0x6000 XN:0x2000 XM:0x0 XT:0xa000000040100010 id: 6290",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x588",
+            "id": 6301,
+            "opcode": "MMAD",
+            "first_issue_attempt": 14237,
+            "popped": 15424,
+            "retired": 15513,
+            "operands": "dtype:BF16F32 XD:0x7000 XN:0x2000 XM:0x8000 XT:0xa000000040100010 id: 6301",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ],
+        "fix": {
+          "isa_offset": "0x694",
+          "id": 9634,
+          "opcode": "FIX_L0C_TO_DST",
+          "first_issue_attempt": 14299,
+          "popped": 47415,
+          "retired": 48279,
+          "operands": "Src:L0C32, Dst:OUT, XD:X3=0x164bafe00, XN:X4=0x4000, XM:X6=0x10000101000, XT:X5=0x80000000010, Id:9634 id: 110",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "ready": [
+          {
+            "isa_offset": "0x6f4",
+            "id": 9656,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 14301,
+            "popped": 14301,
+            "retired": 48281,
+            "operands": "PIPE:FIXP, XT:X0=0x3, sync_id:3, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          },
+          {
+            "isa_offset": "0x6fc",
+            "id": 9658,
+            "opcode": "SET_INTRA_BLOCK",
+            "first_issue_attempt": 14302,
+            "popped": 14302,
+            "retired": 48282,
+            "operands": "PIPE:FIXP, XT:X0=0x13, sync_id:19, ",
+            "ccu_vf_dispatch": null,
+            "model_reported_vf_real_ticks": null
+          }
+        ]
+      }
+    ],
+    "AIV0": [
+      {
+        "strip": 0,
+        "slot": 0,
+        "start": {
+          "start_ticks": [
+            9774,
+            11458
+          ],
+          "pop": 9774,
+          "ccu_execute": null,
+          "retirement": 11458
+        },
+        "end": 32581,
+        "input": {
+          "isa_offset": "0x1470",
+          "id": 759,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 3083,
+          "popped": 9774,
+          "retired": 11458,
+          "operands": "Src:OUT, Dst:UB, XD:X0=0x2040, XN:X5=0x164ba3e00, XM:X7=0x400004000000010, XT:X8=0x20000000002000, Dtype:B32, Id:759 id: 48",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x1530",
+          "id": 1119,
+          "opcode": "VF",
+          "first_issue_attempt": 3107,
+          "popped": 11462,
+          "retired": 12007,
+          "operands": "addr: 0x10d12000,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 3107,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x21c8",
+          "id": 44146,
+          "opcode": "VF",
+          "first_issue_attempt": 31689,
+          "popped": 31691,
+          "retired": 31756,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 31690,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          11458,
+          31756
+        ],
+        "vector_command_envelopes": [
+          [
+            11462,
+            12007
+          ],
+          [
+            12040,
+            12705
+          ],
+          [
+            12731,
+            14331
+          ],
+          [
+            14342,
+            15552
+          ],
+          [
+            15605,
+            16260
+          ],
+          [
+            16283,
+            17885
+          ],
+          [
+            17908,
+            18488
+          ],
+          [
+            18499,
+            18951
+          ],
+          [
+            18961,
+            19482
+          ],
+          [
+            19492,
+            20106
+          ],
+          [
+            20116,
+            20714
+          ],
+          [
+            20724,
+            21249
+          ],
+          [
+            21259,
+            21831
+          ],
+          [
+            21841,
+            22398
+          ],
+          [
+            22408,
+            23005
+          ],
+          [
+            23013,
+            23422
+          ],
+          [
+            23432,
+            23887
+          ],
+          [
+            23919,
+            24154
+          ],
+          [
+            24178,
+            25301
+          ],
+          [
+            25324,
+            25486
+          ],
+          [
+            25497,
+            25595
+          ],
+          [
+            25605,
+            25718
+          ],
+          [
+            25728,
+            25834
+          ],
+          [
+            25844,
+            25947
+          ],
+          [
+            25957,
+            26053
+          ],
+          [
+            26063,
+            26157
+          ],
+          [
+            26167,
+            26253
+          ],
+          [
+            26263,
+            26340
+          ],
+          [
+            26348,
+            26410
+          ],
+          [
+            26421,
+            26486
+          ],
+          [
+            26518,
+            26749
+          ],
+          [
+            26773,
+            27894
+          ],
+          [
+            27917,
+            28079
+          ],
+          [
+            28090,
+            28228
+          ],
+          [
+            28238,
+            28352
+          ],
+          [
+            28362,
+            28468
+          ],
+          [
+            28478,
+            28581
+          ],
+          [
+            28591,
+            28687
+          ],
+          [
+            28697,
+            28790
+          ],
+          [
+            28800,
+            28886
+          ],
+          [
+            28896,
+            28972
+          ],
+          [
+            28980,
+            29041
+          ],
+          [
+            29052,
+            29115
+          ],
+          [
+            29147,
+            29382
+          ],
+          [
+            29406,
+            30529
+          ],
+          [
+            30552,
+            30716
+          ],
+          [
+            30727,
+            30865
+          ],
+          [
+            30875,
+            30988
+          ],
+          [
+            30998,
+            31104
+          ],
+          [
+            31114,
+            31217
+          ],
+          [
+            31227,
+            31323
+          ],
+          [
+            31333,
+            31427
+          ],
+          [
+            31437,
+            31523
+          ],
+          [
+            31533,
+            31610
+          ],
+          [
+            31618,
+            31680
+          ],
+          [
+            31691,
+            31756
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x2aac",
+          "id": 45530,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 32088,
+          "popped": 32089,
+          "retired": 32581,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb4c00, XN:X7=0xed20, XM:X2=0x400000010, XT:X0=0x2000000000200, Dtype:B8, Id:45530 id: 96",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x2ad4",
+          "id": 45560,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 32093,
+          "popped": 32094,
+          "retired": 32583,
+          "operands": "Src:UB, Dst:OUT, XD:X2=0x164bb4400, XN:X7=0xef20, XM:X4=0x40000010, XT:X0=0x200000000020, Dtype:B8, Id:45560 id: 97",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 1,
+        "slot": 1,
+        "start": {
+          "start_ticks": [
+            10455,
+            12334
+          ],
+          "pop": 10455,
+          "ccu_execute": null,
+          "retirement": 12334
+        },
+        "end": 46817,
+        "input": {
+          "isa_offset": "0x14a4",
+          "id": 772,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 3089,
+          "popped": 10455,
+          "retired": 12334,
+          "operands": "Src:OUT, Dst:UB, XD:X5=0x4060, XN:X4=0x164ba7e00, XM:X2=0x400004000000010, XT:X8=0x20000000002000, Dtype:B32, Id:772 id: 57",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x2b10",
+          "id": 45576,
+          "opcode": "VF",
+          "first_issue_attempt": 32105,
+          "popped": 32106,
+          "retired": 33168,
+          "operands": "addr: 0x10d13c00,instr_num: 0x27,, vf_execute_time: 1062, vf_real_execute_time: 1062",
+          "ccu_vf_dispatch": 32105,
+          "model_reported_vf_real_ticks": 1062
+        },
+        "last_label_vf": {
+          "isa_offset": "0x3170",
+          "id": 87498,
+          "opcode": "VF",
+          "first_issue_attempt": 46235,
+          "popped": 46236,
+          "retired": 46301,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 46235,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          31756,
+          46301
+        ],
+        "vector_command_envelopes": [
+          [
+            32106,
+            33168
+          ],
+          [
+            33193,
+            33470
+          ],
+          [
+            33486,
+            34577
+          ],
+          [
+            34583,
+            35673
+          ],
+          [
+            35710,
+            35944
+          ],
+          [
+            35967,
+            37104
+          ],
+          [
+            37130,
+            37301
+          ],
+          [
+            37315,
+            37461
+          ],
+          [
+            37471,
+            37584
+          ],
+          [
+            37594,
+            37700
+          ],
+          [
+            37710,
+            37814
+          ],
+          [
+            37824,
+            37920
+          ],
+          [
+            37930,
+            38023
+          ],
+          [
+            38033,
+            38119
+          ],
+          [
+            38129,
+            38206
+          ],
+          [
+            38212,
+            38272
+          ],
+          [
+            38282,
+            38345
+          ],
+          [
+            38385,
+            38614
+          ],
+          [
+            38638,
+            39776
+          ],
+          [
+            39802,
+            39965
+          ],
+          [
+            39979,
+            40121
+          ],
+          [
+            40131,
+            40244
+          ],
+          [
+            40254,
+            40360
+          ],
+          [
+            40370,
+            40474
+          ],
+          [
+            40484,
+            40580
+          ],
+          [
+            40590,
+            40683
+          ],
+          [
+            40693,
+            40779
+          ],
+          [
+            40789,
+            40865
+          ],
+          [
+            40871,
+            40932
+          ],
+          [
+            40942,
+            41007
+          ],
+          [
+            41042,
+            41276
+          ],
+          [
+            41299,
+            42436
+          ],
+          [
+            42462,
+            42621
+          ],
+          [
+            42635,
+            42765
+          ],
+          [
+            42775,
+            42888
+          ],
+          [
+            42898,
+            43004
+          ],
+          [
+            43014,
+            43118
+          ],
+          [
+            43128,
+            43224
+          ],
+          [
+            43234,
+            43327
+          ],
+          [
+            43337,
+            43423
+          ],
+          [
+            43433,
+            43510
+          ],
+          [
+            43516,
+            43576
+          ],
+          [
+            43586,
+            43649
+          ],
+          [
+            43684,
+            43913
+          ],
+          [
+            43936,
+            45074
+          ],
+          [
+            45100,
+            45263
+          ],
+          [
+            45277,
+            45415
+          ],
+          [
+            45425,
+            45538
+          ],
+          [
+            45548,
+            45654
+          ],
+          [
+            45664,
+            45768
+          ],
+          [
+            45778,
+            45874
+          ],
+          [
+            45884,
+            45977
+          ],
+          [
+            45987,
+            46073
+          ],
+          [
+            46083,
+            46159
+          ],
+          [
+            46165,
+            46226
+          ],
+          [
+            46236,
+            46301
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x3260",
+          "id": 87885,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 46342,
+          "popped": 46344,
+          "retired": 46817,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb5000, XN:X3=0xef60, XM:X2=0x400000010, XT:X0=0x2000000000200, Dtype:B8, Id:87885 id: 104",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x3280",
+          "id": 87893,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 46347,
+          "popped": 46348,
+          "retired": 46886,
+          "operands": "Src:UB, Dst:OUT, XD:X10=0x164bb4440, XN:X3=0xf160, XM:X2=0x40000010, XT:X0=0x200000000020, Dtype:B8, Id:87893 id: 105",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 2,
+        "slot": 2,
+        "start": {
+          "start_ticks": [
+            32072,
+            32753
+          ],
+          "pop": 32072,
+          "ccu_execute": null,
+          "retirement": 32753
+        },
+        "end": 60081,
+        "input": {
+          "isa_offset": "0x2a44",
+          "id": 45468,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 32071,
+          "popped": 32072,
+          "retired": 32753,
+          "operands": "Src:OUT, Dst:UB, XD:X13=0x2040, XN:X7=0x164babe00, XM:X4=0x400004000000010, XT:X0=0x20000000002000, Dtype:B32, Id:45468 id: 95",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x32c0",
+          "id": 87910,
+          "opcode": "VF",
+          "first_issue_attempt": 46360,
+          "popped": 46361,
+          "retired": 46906,
+          "operands": "addr: 0x10d12000,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 46360,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x3830",
+          "id": 129079,
+          "opcode": "VF",
+          "first_issue_attempt": 59466,
+          "popped": 59467,
+          "retired": 59532,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 59466,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          46301,
+          59532
+        ],
+        "vector_command_envelopes": [
+          [
+            46361,
+            46906
+          ],
+          [
+            46931,
+            47209
+          ],
+          [
+            47233,
+            48340
+          ],
+          [
+            48346,
+            49047
+          ],
+          [
+            49081,
+            49312
+          ],
+          [
+            49331,
+            50452
+          ],
+          [
+            50475,
+            50643
+          ],
+          [
+            50650,
+            50788
+          ],
+          [
+            50798,
+            50912
+          ],
+          [
+            50922,
+            51028
+          ],
+          [
+            51038,
+            51141
+          ],
+          [
+            51151,
+            51247
+          ],
+          [
+            51257,
+            51350
+          ],
+          [
+            51360,
+            51446
+          ],
+          [
+            51456,
+            51532
+          ],
+          [
+            51538,
+            51599
+          ],
+          [
+            51605,
+            51668
+          ],
+          [
+            51702,
+            51937
+          ],
+          [
+            51956,
+            53079
+          ],
+          [
+            53102,
+            53266
+          ],
+          [
+            53273,
+            53403
+          ],
+          [
+            53413,
+            53526
+          ],
+          [
+            53536,
+            53642
+          ],
+          [
+            53652,
+            53755
+          ],
+          [
+            53765,
+            53861
+          ],
+          [
+            53871,
+            53965
+          ],
+          [
+            53975,
+            54061
+          ],
+          [
+            54071,
+            54148
+          ],
+          [
+            54154,
+            54216
+          ],
+          [
+            54222,
+            54287
+          ],
+          [
+            54321,
+            54552
+          ],
+          [
+            54571,
+            55692
+          ],
+          [
+            55715,
+            55877
+          ],
+          [
+            55884,
+            56018
+          ],
+          [
+            56028,
+            56142
+          ],
+          [
+            56152,
+            56258
+          ],
+          [
+            56268,
+            56371
+          ],
+          [
+            56381,
+            56477
+          ],
+          [
+            56487,
+            56580
+          ],
+          [
+            56590,
+            56676
+          ],
+          [
+            56686,
+            56762
+          ],
+          [
+            56768,
+            56829
+          ],
+          [
+            56835,
+            56898
+          ],
+          [
+            56932,
+            57167
+          ],
+          [
+            57186,
+            58309
+          ],
+          [
+            58332,
+            58499
+          ],
+          [
+            58506,
+            58648
+          ],
+          [
+            58658,
+            58771
+          ],
+          [
+            58781,
+            58887
+          ],
+          [
+            58897,
+            59000
+          ],
+          [
+            59010,
+            59106
+          ],
+          [
+            59116,
+            59210
+          ],
+          [
+            59220,
+            59306
+          ],
+          [
+            59316,
+            59393
+          ],
+          [
+            59399,
+            59461
+          ],
+          [
+            59467,
+            59532
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x2aac",
+          "id": 129622,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 59584,
+          "popped": 59585,
+          "retired": 60081,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb5400, XN:X7=0xed20, XM:X2=0x400000010, XT:X0=0x2000000000200, Dtype:B8, Id:129622 id: 112",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x2ad4",
+          "id": 129632,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 59589,
+          "popped": 59590,
+          "retired": 60168,
+          "operands": "Src:UB, Dst:OUT, XD:X2=0x164bb4480, XN:X7=0xef20, XM:X4=0x40000010, XT:X0=0x200000000020, Dtype:B8, Id:129632 id: 113",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 3,
+        "slot": 3,
+        "start": {
+          "start_ticks": [
+            46325,
+            46977
+          ],
+          "pop": 46325,
+          "ccu_execute": null,
+          "retirement": 46977
+        },
+        "end": 73356,
+        "input": {
+          "isa_offset": "0x31fc",
+          "id": 87860,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 46324,
+          "popped": 46325,
+          "retired": 46977,
+          "operands": "Src:OUT, Dst:UB, XD:X8=0x4060, XN:X5=0x164bafe00, XM:X4=0x400004000000010, XT:X0=0x20000000002000, Dtype:B32, Id:87860 id: 103",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x2b10",
+          "id": 129648,
+          "opcode": "VF",
+          "first_issue_attempt": 59602,
+          "popped": 59603,
+          "retired": 60148,
+          "operands": "addr: 0x10d13c00,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 59602,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x3170",
+          "id": 171432,
+          "opcode": "VF",
+          "first_issue_attempt": 72796,
+          "popped": 72797,
+          "retired": 72862,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 72796,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          59532,
+          72862
+        ],
+        "vector_command_envelopes": [
+          [
+            59603,
+            60148
+          ],
+          [
+            60173,
+            60450
+          ],
+          [
+            60466,
+            61557
+          ],
+          [
+            61563,
+            62260
+          ],
+          [
+            62297,
+            62531
+          ],
+          [
+            62554,
+            63691
+          ],
+          [
+            63717,
+            63876
+          ],
+          [
+            63890,
+            64024
+          ],
+          [
+            64034,
+            64147
+          ],
+          [
+            64157,
+            64263
+          ],
+          [
+            64273,
+            64377
+          ],
+          [
+            64387,
+            64483
+          ],
+          [
+            64493,
+            64586
+          ],
+          [
+            64596,
+            64682
+          ],
+          [
+            64692,
+            64769
+          ],
+          [
+            64775,
+            64835
+          ],
+          [
+            64845,
+            64908
+          ],
+          [
+            64948,
+            65177
+          ],
+          [
+            65201,
+            66339
+          ],
+          [
+            66365,
+            66529
+          ],
+          [
+            66543,
+            66677
+          ],
+          [
+            66687,
+            66800
+          ],
+          [
+            66810,
+            66916
+          ],
+          [
+            66926,
+            67030
+          ],
+          [
+            67040,
+            67136
+          ],
+          [
+            67146,
+            67239
+          ],
+          [
+            67249,
+            67335
+          ],
+          [
+            67345,
+            67421
+          ],
+          [
+            67427,
+            67488
+          ],
+          [
+            67498,
+            67563
+          ],
+          [
+            67598,
+            67832
+          ],
+          [
+            67855,
+            68992
+          ],
+          [
+            69018,
+            69177
+          ],
+          [
+            69191,
+            69325
+          ],
+          [
+            69335,
+            69448
+          ],
+          [
+            69458,
+            69564
+          ],
+          [
+            69574,
+            69678
+          ],
+          [
+            69688,
+            69784
+          ],
+          [
+            69794,
+            69887
+          ],
+          [
+            69897,
+            69983
+          ],
+          [
+            69993,
+            70070
+          ],
+          [
+            70076,
+            70136
+          ],
+          [
+            70146,
+            70209
+          ],
+          [
+            70244,
+            70473
+          ],
+          [
+            70496,
+            71634
+          ],
+          [
+            71660,
+            71824
+          ],
+          [
+            71838,
+            71976
+          ],
+          [
+            71986,
+            72099
+          ],
+          [
+            72109,
+            72215
+          ],
+          [
+            72225,
+            72329
+          ],
+          [
+            72339,
+            72435
+          ],
+          [
+            72445,
+            72538
+          ],
+          [
+            72548,
+            72634
+          ],
+          [
+            72644,
+            72720
+          ],
+          [
+            72726,
+            72787
+          ],
+          [
+            72797,
+            72862
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x3260",
+          "id": 171865,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 72903,
+          "popped": 72905,
+          "retired": 73356,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb5800, XN:X3=0xef60, XM:X2=0x400000010, XT:X0=0x2000000000200, Dtype:B8, Id:171865 id: 118",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x3280",
+          "id": 171881,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 72908,
+          "popped": 72909,
+          "retired": 73474,
+          "operands": "Src:UB, Dst:OUT, XD:X10=0x164bb44c0, XN:X3=0xf160, XM:X2=0x40000010, XT:X0=0x200000000020, Dtype:B8, Id:171881 id: 119",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 4,
+        "slot": 0,
+        "start": {
+          "start_ticks": [
+            59569,
+            60264
+          ],
+          "pop": 59569,
+          "ccu_execute": null,
+          "retirement": 60264
+        },
+        "end": 86649,
+        "input": {
+          "isa_offset": "0x2a44",
+          "id": 129596,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 59567,
+          "popped": 59569,
+          "retired": 60264,
+          "operands": "Src:OUT, Dst:UB, XD:X13=0x2040, XN:X7=0x164ba3e00, XM:X4=0x400004000000010, XT:X0=0x20000000002000, Dtype:B32, Id:129596 id: 111",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x32c0",
+          "id": 171908,
+          "opcode": "VF",
+          "first_issue_attempt": 72921,
+          "popped": 72922,
+          "retired": 73467,
+          "operands": "addr: 0x10d12000,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 72921,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x3830",
+          "id": 213077,
+          "opcode": "VF",
+          "first_issue_attempt": 86047,
+          "popped": 86048,
+          "retired": 86113,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 86047,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          72862,
+          86113
+        ],
+        "vector_command_envelopes": [
+          [
+            72922,
+            73467
+          ],
+          [
+            73492,
+            73770
+          ],
+          [
+            73794,
+            74901
+          ],
+          [
+            74907,
+            75608
+          ],
+          [
+            75642,
+            75873
+          ],
+          [
+            75892,
+            77013
+          ],
+          [
+            77036,
+            77204
+          ],
+          [
+            77211,
+            77349
+          ],
+          [
+            77359,
+            77473
+          ],
+          [
+            77483,
+            77589
+          ],
+          [
+            77599,
+            77702
+          ],
+          [
+            77712,
+            77808
+          ],
+          [
+            77818,
+            77911
+          ],
+          [
+            77921,
+            78007
+          ],
+          [
+            78017,
+            78093
+          ],
+          [
+            78099,
+            78160
+          ],
+          [
+            78166,
+            78229
+          ],
+          [
+            78263,
+            78498
+          ],
+          [
+            78517,
+            79640
+          ],
+          [
+            79663,
+            79827
+          ],
+          [
+            79834,
+            79976
+          ],
+          [
+            79986,
+            80099
+          ],
+          [
+            80109,
+            80215
+          ],
+          [
+            80225,
+            80328
+          ],
+          [
+            80338,
+            80434
+          ],
+          [
+            80444,
+            80538
+          ],
+          [
+            80548,
+            80634
+          ],
+          [
+            80644,
+            80721
+          ],
+          [
+            80727,
+            80789
+          ],
+          [
+            80795,
+            80860
+          ],
+          [
+            80894,
+            81125
+          ],
+          [
+            81144,
+            82265
+          ],
+          [
+            82288,
+            82450
+          ],
+          [
+            82457,
+            82595
+          ],
+          [
+            82605,
+            82719
+          ],
+          [
+            82729,
+            82835
+          ],
+          [
+            82845,
+            82948
+          ],
+          [
+            82958,
+            83054
+          ],
+          [
+            83064,
+            83157
+          ],
+          [
+            83167,
+            83253
+          ],
+          [
+            83263,
+            83339
+          ],
+          [
+            83345,
+            83406
+          ],
+          [
+            83412,
+            83475
+          ],
+          [
+            83509,
+            83744
+          ],
+          [
+            83763,
+            84886
+          ],
+          [
+            84909,
+            85076
+          ],
+          [
+            85083,
+            85229
+          ],
+          [
+            85239,
+            85352
+          ],
+          [
+            85362,
+            85468
+          ],
+          [
+            85478,
+            85581
+          ],
+          [
+            85591,
+            85687
+          ],
+          [
+            85697,
+            85791
+          ],
+          [
+            85801,
+            85887
+          ],
+          [
+            85897,
+            85974
+          ],
+          [
+            85980,
+            86042
+          ],
+          [
+            86048,
+            86113
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x2aac",
+          "id": 213620,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 86165,
+          "popped": 86166,
+          "retired": 86649,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb5c00, XN:X7=0xed20, XM:X2=0x400000010, XT:X0=0x2000000000200, Dtype:B8, Id:213620 id: 124",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x2ad4",
+          "id": 213630,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 86170,
+          "popped": 86171,
+          "retired": 86651,
+          "operands": "Src:UB, Dst:OUT, XD:X2=0x164bb4500, XN:X7=0xef20, XM:X4=0x40000010, XT:X0=0x200000000020, Dtype:B8, Id:213630 id: 125",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 5,
+        "slot": 1,
+        "start": {
+          "start_ticks": [
+            72886,
+            73570
+          ],
+          "pop": 72886,
+          "ccu_execute": null,
+          "retirement": 73570
+        },
+        "end": 100110,
+        "input": {
+          "isa_offset": "0x31fc",
+          "id": 171806,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 72885,
+          "popped": 72886,
+          "retired": 73570,
+          "operands": "Src:OUT, Dst:UB, XD:X8=0x4060, XN:X5=0x164ba7e00, XM:X4=0x400004000000010, XT:X0=0x20000000002000, Dtype:B32, Id:171806 id: 117",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x2b10",
+          "id": 213646,
+          "opcode": "VF",
+          "first_issue_attempt": 86183,
+          "popped": 86184,
+          "retired": 86729,
+          "operands": "addr: 0x10d13c00,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 86183,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x3170",
+          "id": 255478,
+          "opcode": "VF",
+          "first_issue_attempt": 99373,
+          "popped": 99374,
+          "retired": 99439,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 99373,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          86113,
+          99439
+        ],
+        "vector_command_envelopes": [
+          [
+            86184,
+            86729
+          ],
+          [
+            86754,
+            87031
+          ],
+          [
+            87047,
+            88138
+          ],
+          [
+            88144,
+            88841
+          ],
+          [
+            88878,
+            89112
+          ],
+          [
+            89135,
+            90272
+          ],
+          [
+            90298,
+            90457
+          ],
+          [
+            90471,
+            90609
+          ],
+          [
+            90619,
+            90732
+          ],
+          [
+            90742,
+            90848
+          ],
+          [
+            90858,
+            90962
+          ],
+          [
+            90972,
+            91068
+          ],
+          [
+            91078,
+            91171
+          ],
+          [
+            91181,
+            91267
+          ],
+          [
+            91277,
+            91354
+          ],
+          [
+            91360,
+            91420
+          ],
+          [
+            91430,
+            91493
+          ],
+          [
+            91533,
+            91762
+          ],
+          [
+            91786,
+            92924
+          ],
+          [
+            92950,
+            93114
+          ],
+          [
+            93128,
+            93262
+          ],
+          [
+            93272,
+            93385
+          ],
+          [
+            93395,
+            93501
+          ],
+          [
+            93511,
+            93615
+          ],
+          [
+            93625,
+            93721
+          ],
+          [
+            93731,
+            93824
+          ],
+          [
+            93834,
+            93920
+          ],
+          [
+            93930,
+            94006
+          ],
+          [
+            94012,
+            94073
+          ],
+          [
+            94083,
+            94148
+          ],
+          [
+            94183,
+            94417
+          ],
+          [
+            94440,
+            95577
+          ],
+          [
+            95603,
+            95762
+          ],
+          [
+            95776,
+            95910
+          ],
+          [
+            95920,
+            96033
+          ],
+          [
+            96043,
+            96149
+          ],
+          [
+            96159,
+            96263
+          ],
+          [
+            96273,
+            96369
+          ],
+          [
+            96379,
+            96472
+          ],
+          [
+            96482,
+            96568
+          ],
+          [
+            96578,
+            96655
+          ],
+          [
+            96661,
+            96721
+          ],
+          [
+            96731,
+            96794
+          ],
+          [
+            96829,
+            97058
+          ],
+          [
+            97081,
+            98219
+          ],
+          [
+            98245,
+            98409
+          ],
+          [
+            98423,
+            98553
+          ],
+          [
+            98563,
+            98676
+          ],
+          [
+            98686,
+            98792
+          ],
+          [
+            98802,
+            98906
+          ],
+          [
+            98916,
+            99012
+          ],
+          [
+            99022,
+            99115
+          ],
+          [
+            99125,
+            99211
+          ],
+          [
+            99221,
+            99297
+          ],
+          [
+            99303,
+            99364
+          ],
+          [
+            99374,
+            99439
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x3260",
+          "id": 255879,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 99480,
+          "popped": 99482,
+          "retired": 100110,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb6000, XN:X3=0xef60, XM:X2=0x400000010, XT:X0=0x2000000000200, Dtype:B8, Id:255879 id: 130",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x3280",
+          "id": 255887,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 99485,
+          "popped": 99486,
+          "retired": 100112,
+          "operands": "Src:UB, Dst:OUT, XD:X10=0x164bb4540, XN:X3=0xf160, XM:X2=0x40000010, XT:X0=0x200000000020, Dtype:B8, Id:255887 id: 131",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 6,
+        "slot": 2,
+        "start": {
+          "start_ticks": [
+            86150,
+            86845
+          ],
+          "pop": 86150,
+          "ccu_execute": null,
+          "retirement": 86845
+        },
+        "end": 113154,
+        "input": {
+          "isa_offset": "0x2a44",
+          "id": 213594,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 86148,
+          "popped": 86150,
+          "retired": 86845,
+          "operands": "Src:OUT, Dst:UB, XD:X13=0x2040, XN:X7=0x164babe00, XM:X4=0x400004000000010, XT:X0=0x20000000002000, Dtype:B32, Id:213594 id: 123",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x32c0",
+          "id": 255918,
+          "opcode": "VF",
+          "first_issue_attempt": 99498,
+          "popped": 99499,
+          "retired": 100044,
+          "operands": "addr: 0x10d12000,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 99498,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x3830",
+          "id": 297027,
+          "opcode": "VF",
+          "first_issue_attempt": 112580,
+          "popped": 112581,
+          "retired": 112646,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 112580,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          99439,
+          112646
+        ],
+        "vector_command_envelopes": [
+          [
+            99499,
+            100044
+          ],
+          [
+            100069,
+            100347
+          ],
+          [
+            100371,
+            101478
+          ],
+          [
+            101484,
+            102185
+          ],
+          [
+            102219,
+            102450
+          ],
+          [
+            102469,
+            103590
+          ],
+          [
+            103613,
+            103772
+          ],
+          [
+            103779,
+            103909
+          ],
+          [
+            103919,
+            104033
+          ],
+          [
+            104043,
+            104149
+          ],
+          [
+            104159,
+            104262
+          ],
+          [
+            104272,
+            104368
+          ],
+          [
+            104378,
+            104471
+          ],
+          [
+            104481,
+            104567
+          ],
+          [
+            104577,
+            104653
+          ],
+          [
+            104659,
+            104720
+          ],
+          [
+            104726,
+            104789
+          ],
+          [
+            104823,
+            105058
+          ],
+          [
+            105077,
+            106200
+          ],
+          [
+            106223,
+            106387
+          ],
+          [
+            106394,
+            106532
+          ],
+          [
+            106542,
+            106655
+          ],
+          [
+            106665,
+            106771
+          ],
+          [
+            106781,
+            106884
+          ],
+          [
+            106894,
+            106990
+          ],
+          [
+            107000,
+            107094
+          ],
+          [
+            107104,
+            107190
+          ],
+          [
+            107200,
+            107277
+          ],
+          [
+            107283,
+            107345
+          ],
+          [
+            107351,
+            107416
+          ],
+          [
+            107450,
+            107681
+          ],
+          [
+            107700,
+            108821
+          ],
+          [
+            108844,
+            109006
+          ],
+          [
+            109013,
+            109139
+          ],
+          [
+            109149,
+            109263
+          ],
+          [
+            109273,
+            109379
+          ],
+          [
+            109389,
+            109492
+          ],
+          [
+            109502,
+            109598
+          ],
+          [
+            109608,
+            109701
+          ],
+          [
+            109711,
+            109797
+          ],
+          [
+            109807,
+            109883
+          ],
+          [
+            109889,
+            109950
+          ],
+          [
+            109956,
+            110019
+          ],
+          [
+            110053,
+            110288
+          ],
+          [
+            110307,
+            111430
+          ],
+          [
+            111453,
+            111617
+          ],
+          [
+            111624,
+            111762
+          ],
+          [
+            111772,
+            111885
+          ],
+          [
+            111895,
+            112001
+          ],
+          [
+            112011,
+            112114
+          ],
+          [
+            112124,
+            112220
+          ],
+          [
+            112230,
+            112324
+          ],
+          [
+            112334,
+            112420
+          ],
+          [
+            112430,
+            112507
+          ],
+          [
+            112513,
+            112575
+          ],
+          [
+            112581,
+            112646
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x3928",
+          "id": 297622,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 112690,
+          "popped": 112692,
+          "retired": 113154,
+          "operands": "Src:UB, Dst:OUT, XD:X3=0x164bb6400, XN:X7=0xed20, XM:X1=0x400000010, XT:X6=0x2000000000200, Dtype:B8, Id:297622 id: 135",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x394c",
+          "id": 297639,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 112695,
+          "popped": 112697,
+          "retired": 113171,
+          "operands": "Src:UB, Dst:OUT, XD:X2=0x164bb4580, XN:X4=0xef20, XM:X1=0x40000010, XT:X3=0x200000000020, Dtype:B8, Id:297639 id: 136",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 7,
+        "slot": 3,
+        "start": {
+          "start_ticks": [
+            99463,
+            100121
+          ],
+          "pop": 99463,
+          "ccu_execute": null,
+          "retirement": 100121
+        },
+        "end": 127502,
+        "input": {
+          "isa_offset": "0x31fc",
+          "id": 255842,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 99462,
+          "popped": 99463,
+          "retired": 100121,
+          "operands": "Src:OUT, Dst:UB, XD:X8=0x4060, XN:X5=0x164bafe00, XM:X4=0x400004000000010, XT:X0=0x20000000002000, Dtype:B32, Id:255842 id: 129",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x39d4",
+          "id": 297688,
+          "opcode": "VF",
+          "first_issue_attempt": 112713,
+          "popped": 112714,
+          "retired": 113259,
+          "operands": "addr: 0x10d13c00,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 112713,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x4670",
+          "id": 340037,
+          "opcode": "VF",
+          "first_issue_attempt": 126877,
+          "popped": 126878,
+          "retired": 126943,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 126877,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          112646,
+          126943
+        ],
+        "vector_command_envelopes": [
+          [
+            112714,
+            113259
+          ],
+          [
+            113292,
+            113569
+          ],
+          [
+            113596,
+            114687
+          ],
+          [
+            114698,
+            115395
+          ],
+          [
+            115848,
+            116082
+          ],
+          [
+            116105,
+            117242
+          ],
+          [
+            117265,
+            117436
+          ],
+          [
+            117804,
+            117946
+          ],
+          [
+            117956,
+            118069
+          ],
+          [
+            118079,
+            118185
+          ],
+          [
+            118195,
+            118299
+          ],
+          [
+            118309,
+            118405
+          ],
+          [
+            118415,
+            118508
+          ],
+          [
+            118518,
+            118604
+          ],
+          [
+            118614,
+            118691
+          ],
+          [
+            118867,
+            118927
+          ],
+          [
+            118937,
+            119000
+          ],
+          [
+            119032,
+            119261
+          ],
+          [
+            119284,
+            120422
+          ],
+          [
+            120445,
+            120608
+          ],
+          [
+            120619,
+            120757
+          ],
+          [
+            120767,
+            120880
+          ],
+          [
+            120890,
+            120996
+          ],
+          [
+            121006,
+            121110
+          ],
+          [
+            121120,
+            121216
+          ],
+          [
+            121226,
+            121319
+          ],
+          [
+            121329,
+            121415
+          ],
+          [
+            121425,
+            121501
+          ],
+          [
+            121510,
+            121571
+          ],
+          [
+            121581,
+            121646
+          ],
+          [
+            121678,
+            121912
+          ],
+          [
+            121935,
+            123072
+          ],
+          [
+            123095,
+            123254
+          ],
+          [
+            123265,
+            123403
+          ],
+          [
+            123413,
+            123526
+          ],
+          [
+            123536,
+            123642
+          ],
+          [
+            123652,
+            123756
+          ],
+          [
+            123766,
+            123862
+          ],
+          [
+            123872,
+            123965
+          ],
+          [
+            123975,
+            124061
+          ],
+          [
+            124071,
+            124148
+          ],
+          [
+            124157,
+            124217
+          ],
+          [
+            124227,
+            124290
+          ],
+          [
+            124322,
+            124551
+          ],
+          [
+            124574,
+            125712
+          ],
+          [
+            125735,
+            125905
+          ],
+          [
+            125916,
+            126054
+          ],
+          [
+            126064,
+            126177
+          ],
+          [
+            126187,
+            126293
+          ],
+          [
+            126303,
+            126407
+          ],
+          [
+            126417,
+            126513
+          ],
+          [
+            126523,
+            126616
+          ],
+          [
+            126626,
+            126712
+          ],
+          [
+            126722,
+            126798
+          ],
+          [
+            126807,
+            126868
+          ],
+          [
+            126878,
+            126943
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x4714",
+          "id": 340410,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 126969,
+          "popped": 126970,
+          "retired": 127502,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb6800, XN:X7=0xef60, XM:X2=0x400000010, XT:X6=0x2000000000200, Dtype:B8, Id:340410 id: 139",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x4738",
+          "id": 340419,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 126973,
+          "popped": 126975,
+          "retired": 127504,
+          "operands": "Src:UB, Dst:OUT, XD:X3=0x164bb45c0, XN:X4=0xf160, XM:X1=0x40000010, XT:X2=0x200000000020, Dtype:B8, Id:340419 id: 140",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      }
+    ],
+    "AIV1": [
+      {
+        "strip": 0,
+        "slot": 0,
+        "start": {
+          "start_ticks": [
+            9775,
+            11558
+          ],
+          "pop": 9775,
+          "ccu_execute": null,
+          "retirement": 11558
+        },
+        "end": 32862,
+        "input": {
+          "isa_offset": "0x1470",
+          "id": 1033,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 3152,
+          "popped": 9775,
+          "retired": 11558,
+          "operands": "Src:OUT, Dst:UB, XD:X0=0x2040, XN:X5=0x164ba5e00, XM:X7=0x400004000000010, XT:X8=0x20000000002000, Dtype:B32, Id:1033 id: 49",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x1530",
+          "id": 1199,
+          "opcode": "VF",
+          "first_issue_attempt": 3176,
+          "popped": 11562,
+          "retired": 12107,
+          "operands": "addr: 0x10d12000,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 3176,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x21c8",
+          "id": 44485,
+          "opcode": "VF",
+          "first_issue_attempt": 31901,
+          "popped": 31903,
+          "retired": 31968,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 31902,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          11558,
+          31968
+        ],
+        "vector_command_envelopes": [
+          [
+            11562,
+            12107
+          ],
+          [
+            12140,
+            12906
+          ],
+          [
+            12932,
+            14541
+          ],
+          [
+            14552,
+            15687
+          ],
+          [
+            15740,
+            16409
+          ],
+          [
+            16432,
+            18061
+          ],
+          [
+            18084,
+            18689
+          ],
+          [
+            18700,
+            19267
+          ],
+          [
+            19277,
+            19835
+          ],
+          [
+            19845,
+            20310
+          ],
+          [
+            20320,
+            20807
+          ],
+          [
+            20817,
+            21373
+          ],
+          [
+            21383,
+            21991
+          ],
+          [
+            22001,
+            22570
+          ],
+          [
+            22580,
+            23163
+          ],
+          [
+            23171,
+            23611
+          ],
+          [
+            23621,
+            24066
+          ],
+          [
+            24098,
+            24333
+          ],
+          [
+            24357,
+            25480
+          ],
+          [
+            25503,
+            25670
+          ],
+          [
+            25681,
+            25815
+          ],
+          [
+            25825,
+            25938
+          ],
+          [
+            25948,
+            26054
+          ],
+          [
+            26064,
+            26167
+          ],
+          [
+            26177,
+            26273
+          ],
+          [
+            26283,
+            26377
+          ],
+          [
+            26387,
+            26473
+          ],
+          [
+            26483,
+            26560
+          ],
+          [
+            26568,
+            26630
+          ],
+          [
+            26641,
+            26706
+          ],
+          [
+            26738,
+            26969
+          ],
+          [
+            26993,
+            28114
+          ],
+          [
+            28137,
+            28299
+          ],
+          [
+            28310,
+            28440
+          ],
+          [
+            28450,
+            28564
+          ],
+          [
+            28574,
+            28680
+          ],
+          [
+            28690,
+            28793
+          ],
+          [
+            28803,
+            28899
+          ],
+          [
+            28909,
+            29002
+          ],
+          [
+            29012,
+            29098
+          ],
+          [
+            29108,
+            29184
+          ],
+          [
+            29192,
+            29253
+          ],
+          [
+            29264,
+            29327
+          ],
+          [
+            29359,
+            29594
+          ],
+          [
+            29618,
+            30741
+          ],
+          [
+            30764,
+            30928
+          ],
+          [
+            30939,
+            31077
+          ],
+          [
+            31087,
+            31200
+          ],
+          [
+            31210,
+            31316
+          ],
+          [
+            31326,
+            31429
+          ],
+          [
+            31439,
+            31535
+          ],
+          [
+            31545,
+            31639
+          ],
+          [
+            31649,
+            31735
+          ],
+          [
+            31745,
+            31822
+          ],
+          [
+            31830,
+            31892
+          ],
+          [
+            31903,
+            31968
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x2aac",
+          "id": 45994,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 32300,
+          "popped": 32301,
+          "retired": 32862,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb4e00, XN:X7=0xed20, XM:X2=0x400000010, XT:X0=0x2000000000200, Dtype:B8, Id:45994 id: 99",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x2ad4",
+          "id": 46004,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 32305,
+          "popped": 32306,
+          "retired": 32864,
+          "operands": "Src:UB, Dst:OUT, XD:X2=0x164bb4420, XN:X7=0xef20, XM:X4=0x40000010, XT:X0=0x200000000020, Dtype:B8, Id:46004 id: 100",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 1,
+        "slot": 1,
+        "start": {
+          "start_ticks": [
+            10456,
+            12287
+          ],
+          "pop": 10456,
+          "ccu_execute": null,
+          "retirement": 12287
+        },
+        "end": 47296,
+        "input": {
+          "isa_offset": "0x14a4",
+          "id": 1055,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 3158,
+          "popped": 10456,
+          "retired": 12287,
+          "operands": "Src:OUT, Dst:UB, XD:X5=0x4060, XN:X4=0x164ba9e00, XM:X2=0x400004000000010, XT:X8=0x20000000002000, Dtype:B32, Id:1055 id: 58",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x2b10",
+          "id": 46020,
+          "opcode": "VF",
+          "first_issue_attempt": 32317,
+          "popped": 32318,
+          "retired": 33556,
+          "operands": "addr: 0x10d13c00,instr_num: 0x27,, vf_execute_time: 1238, vf_real_execute_time: 1238",
+          "ccu_vf_dispatch": 32317,
+          "model_reported_vf_real_ticks": 1238
+        },
+        "last_label_vf": {
+          "isa_offset": "0x3170",
+          "id": 88332,
+          "opcode": "VF",
+          "first_issue_attempt": 46628,
+          "popped": 46629,
+          "retired": 46694,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 46628,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          31968,
+          46694
+        ],
+        "vector_command_envelopes": [
+          [
+            32318,
+            33556
+          ],
+          [
+            33581,
+            33858
+          ],
+          [
+            33874,
+            34965
+          ],
+          [
+            34971,
+            36078
+          ],
+          [
+            36115,
+            36349
+          ],
+          [
+            36372,
+            37509
+          ],
+          [
+            37535,
+            37694
+          ],
+          [
+            37708,
+            37838
+          ],
+          [
+            37848,
+            37961
+          ],
+          [
+            37971,
+            38077
+          ],
+          [
+            38087,
+            38191
+          ],
+          [
+            38201,
+            38297
+          ],
+          [
+            38307,
+            38400
+          ],
+          [
+            38410,
+            38496
+          ],
+          [
+            38506,
+            38583
+          ],
+          [
+            38589,
+            38649
+          ],
+          [
+            38659,
+            38722
+          ],
+          [
+            38762,
+            38991
+          ],
+          [
+            39015,
+            40153
+          ],
+          [
+            40179,
+            40349
+          ],
+          [
+            40363,
+            40505
+          ],
+          [
+            40515,
+            40628
+          ],
+          [
+            40638,
+            40744
+          ],
+          [
+            40754,
+            40858
+          ],
+          [
+            40868,
+            40964
+          ],
+          [
+            40974,
+            41067
+          ],
+          [
+            41077,
+            41163
+          ],
+          [
+            41173,
+            41249
+          ],
+          [
+            41255,
+            41316
+          ],
+          [
+            41326,
+            41391
+          ],
+          [
+            41426,
+            41660
+          ],
+          [
+            41683,
+            42820
+          ],
+          [
+            42846,
+            43017
+          ],
+          [
+            43031,
+            43165
+          ],
+          [
+            43175,
+            43288
+          ],
+          [
+            43298,
+            43404
+          ],
+          [
+            43414,
+            43518
+          ],
+          [
+            43528,
+            43624
+          ],
+          [
+            43634,
+            43727
+          ],
+          [
+            43737,
+            43823
+          ],
+          [
+            43833,
+            43910
+          ],
+          [
+            43916,
+            43976
+          ],
+          [
+            43986,
+            44049
+          ],
+          [
+            44084,
+            44313
+          ],
+          [
+            44336,
+            45474
+          ],
+          [
+            45500,
+            45664
+          ],
+          [
+            45678,
+            45808
+          ],
+          [
+            45818,
+            45931
+          ],
+          [
+            45941,
+            46047
+          ],
+          [
+            46057,
+            46161
+          ],
+          [
+            46171,
+            46267
+          ],
+          [
+            46277,
+            46370
+          ],
+          [
+            46380,
+            46466
+          ],
+          [
+            46476,
+            46552
+          ],
+          [
+            46558,
+            46619
+          ],
+          [
+            46629,
+            46694
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x3260",
+          "id": 89144,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 46735,
+          "popped": 46737,
+          "retired": 47296,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb5200, XN:X3=0xef60, XM:X2=0x400000010, XT:X0=0x2000000000200, Dtype:B8, Id:89144 id: 107",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x3280",
+          "id": 89159,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 46740,
+          "popped": 46741,
+          "retired": 47298,
+          "operands": "Src:UB, Dst:OUT, XD:X10=0x164bb4460, XN:X3=0xf160, XM:X2=0x40000010, XT:X0=0x200000000020, Dtype:B8, Id:89159 id: 108",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 2,
+        "slot": 2,
+        "start": {
+          "start_ticks": [
+            32284,
+            33014
+          ],
+          "pop": 32284,
+          "ccu_execute": null,
+          "retirement": 33014
+        },
+        "end": 60381,
+        "input": {
+          "isa_offset": "0x2a44",
+          "id": 45968,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 32283,
+          "popped": 32284,
+          "retired": 33014,
+          "operands": "Src:OUT, Dst:UB, XD:X13=0x2040, XN:X7=0x164bade00, XM:X4=0x400004000000010, XT:X0=0x20000000002000, Dtype:B32, Id:45968 id: 98",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x32c0",
+          "id": 89198,
+          "opcode": "VF",
+          "first_issue_attempt": 46753,
+          "popped": 46754,
+          "retired": 47299,
+          "operands": "addr: 0x10d12000,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 46753,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x3830",
+          "id": 129708,
+          "opcode": "VF",
+          "first_issue_attempt": 59854,
+          "popped": 59855,
+          "retired": 59920,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 59854,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          46694,
+          59920
+        ],
+        "vector_command_envelopes": [
+          [
+            46754,
+            47299
+          ],
+          [
+            47324,
+            47602
+          ],
+          [
+            47626,
+            48733
+          ],
+          [
+            48739,
+            49440
+          ],
+          [
+            49474,
+            49705
+          ],
+          [
+            49724,
+            50845
+          ],
+          [
+            50868,
+            51030
+          ],
+          [
+            51037,
+            51167
+          ],
+          [
+            51177,
+            51291
+          ],
+          [
+            51301,
+            51407
+          ],
+          [
+            51417,
+            51520
+          ],
+          [
+            51530,
+            51626
+          ],
+          [
+            51636,
+            51729
+          ],
+          [
+            51739,
+            51825
+          ],
+          [
+            51835,
+            51911
+          ],
+          [
+            51917,
+            51978
+          ],
+          [
+            51984,
+            52047
+          ],
+          [
+            52081,
+            52316
+          ],
+          [
+            52335,
+            53458
+          ],
+          [
+            53481,
+            53645
+          ],
+          [
+            53652,
+            53794
+          ],
+          [
+            53804,
+            53917
+          ],
+          [
+            53927,
+            54033
+          ],
+          [
+            54043,
+            54146
+          ],
+          [
+            54156,
+            54252
+          ],
+          [
+            54262,
+            54356
+          ],
+          [
+            54366,
+            54452
+          ],
+          [
+            54462,
+            54539
+          ],
+          [
+            54545,
+            54607
+          ],
+          [
+            54613,
+            54678
+          ],
+          [
+            54712,
+            54943
+          ],
+          [
+            54962,
+            56083
+          ],
+          [
+            56106,
+            56268
+          ],
+          [
+            56275,
+            56413
+          ],
+          [
+            56423,
+            56537
+          ],
+          [
+            56547,
+            56653
+          ],
+          [
+            56663,
+            56766
+          ],
+          [
+            56776,
+            56872
+          ],
+          [
+            56882,
+            56975
+          ],
+          [
+            56985,
+            57071
+          ],
+          [
+            57081,
+            57157
+          ],
+          [
+            57163,
+            57224
+          ],
+          [
+            57230,
+            57293
+          ],
+          [
+            57327,
+            57562
+          ],
+          [
+            57581,
+            58704
+          ],
+          [
+            58727,
+            58891
+          ],
+          [
+            58898,
+            59036
+          ],
+          [
+            59046,
+            59159
+          ],
+          [
+            59169,
+            59275
+          ],
+          [
+            59285,
+            59388
+          ],
+          [
+            59398,
+            59494
+          ],
+          [
+            59504,
+            59598
+          ],
+          [
+            59608,
+            59694
+          ],
+          [
+            59704,
+            59781
+          ],
+          [
+            59787,
+            59849
+          ],
+          [
+            59855,
+            59920
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x2aac",
+          "id": 130880,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 59972,
+          "popped": 59973,
+          "retired": 60381,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb5600, XN:X7=0xed20, XM:X2=0x400000010, XT:X0=0x2000000000200, Dtype:B8, Id:130880 id: 115",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x2ad4",
+          "id": 130896,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 59977,
+          "popped": 59978,
+          "retired": 60549,
+          "operands": "Src:UB, Dst:OUT, XD:X2=0x164bb44a0, XN:X7=0xef20, XM:X4=0x40000010, XT:X0=0x200000000020, Dtype:B8, Id:130896 id: 116",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 3,
+        "slot": 3,
+        "start": {
+          "start_ticks": [
+            46718,
+            47400
+          ],
+          "pop": 46718,
+          "ccu_execute": null,
+          "retirement": 47400
+        },
+        "end": 73800,
+        "input": {
+          "isa_offset": "0x31fc",
+          "id": 89101,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 46717,
+          "popped": 46718,
+          "retired": 47400,
+          "operands": "Src:OUT, Dst:UB, XD:X8=0x4060, XN:X5=0x164bb1e00, XM:X4=0x400004000000010, XT:X0=0x20000000002000, Dtype:B32, Id:89101 id: 106",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x2b10",
+          "id": 130936,
+          "opcode": "VF",
+          "first_issue_attempt": 59990,
+          "popped": 59991,
+          "retired": 60536,
+          "operands": "addr: 0x10d13c00,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 59990,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x3170",
+          "id": 172365,
+          "opcode": "VF",
+          "first_issue_attempt": 73204,
+          "popped": 73205,
+          "retired": 73270,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 73204,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          59920,
+          73270
+        ],
+        "vector_command_envelopes": [
+          [
+            59991,
+            60536
+          ],
+          [
+            60561,
+            60838
+          ],
+          [
+            60854,
+            61945
+          ],
+          [
+            61951,
+            62648
+          ],
+          [
+            62685,
+            62919
+          ],
+          [
+            62942,
+            64079
+          ],
+          [
+            64105,
+            64264
+          ],
+          [
+            64278,
+            64416
+          ],
+          [
+            64426,
+            64539
+          ],
+          [
+            64549,
+            64655
+          ],
+          [
+            64665,
+            64769
+          ],
+          [
+            64779,
+            64875
+          ],
+          [
+            64885,
+            64978
+          ],
+          [
+            64988,
+            65074
+          ],
+          [
+            65084,
+            65161
+          ],
+          [
+            65167,
+            65227
+          ],
+          [
+            65237,
+            65300
+          ],
+          [
+            65340,
+            65569
+          ],
+          [
+            65593,
+            66731
+          ],
+          [
+            66757,
+            66921
+          ],
+          [
+            66935,
+            67073
+          ],
+          [
+            67083,
+            67196
+          ],
+          [
+            67206,
+            67312
+          ],
+          [
+            67322,
+            67426
+          ],
+          [
+            67436,
+            67532
+          ],
+          [
+            67542,
+            67635
+          ],
+          [
+            67645,
+            67731
+          ],
+          [
+            67741,
+            67817
+          ],
+          [
+            67823,
+            67884
+          ],
+          [
+            67894,
+            67959
+          ],
+          [
+            67994,
+            68228
+          ],
+          [
+            68251,
+            69388
+          ],
+          [
+            69414,
+            69585
+          ],
+          [
+            69599,
+            69745
+          ],
+          [
+            69755,
+            69868
+          ],
+          [
+            69878,
+            69984
+          ],
+          [
+            69994,
+            70098
+          ],
+          [
+            70108,
+            70204
+          ],
+          [
+            70214,
+            70307
+          ],
+          [
+            70317,
+            70403
+          ],
+          [
+            70413,
+            70490
+          ],
+          [
+            70496,
+            70556
+          ],
+          [
+            70566,
+            70629
+          ],
+          [
+            70664,
+            70893
+          ],
+          [
+            70916,
+            72054
+          ],
+          [
+            72080,
+            72244
+          ],
+          [
+            72258,
+            72384
+          ],
+          [
+            72394,
+            72507
+          ],
+          [
+            72517,
+            72623
+          ],
+          [
+            72633,
+            72737
+          ],
+          [
+            72747,
+            72843
+          ],
+          [
+            72853,
+            72946
+          ],
+          [
+            72956,
+            73042
+          ],
+          [
+            73052,
+            73128
+          ],
+          [
+            73134,
+            73195
+          ],
+          [
+            73205,
+            73270
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x3260",
+          "id": 173176,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 73311,
+          "popped": 73313,
+          "retired": 73800,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb5a00, XN:X3=0xef60, XM:X2=0x400000010, XT:X0=0x2000000000200, Dtype:B8, Id:173176 id: 121",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x3280",
+          "id": 173195,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 73316,
+          "popped": 73317,
+          "retired": 73806,
+          "operands": "Src:UB, Dst:OUT, XD:X10=0x164bb44e0, XN:X3=0xf160, XM:X2=0x40000010, XT:X0=0x200000000020, Dtype:B8, Id:173195 id: 122",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 4,
+        "slot": 0,
+        "start": {
+          "start_ticks": [
+            59957,
+            60642
+          ],
+          "pop": 59957,
+          "ccu_execute": null,
+          "retirement": 60642
+        },
+        "end": 87040,
+        "input": {
+          "isa_offset": "0x2a44",
+          "id": 130823,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 59955,
+          "popped": 59957,
+          "retired": 60642,
+          "operands": "Src:OUT, Dst:UB, XD:X13=0x2040, XN:X7=0x164ba5e00, XM:X4=0x400004000000010, XT:X0=0x20000000002000, Dtype:B32, Id:130823 id: 114",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x32c0",
+          "id": 173236,
+          "opcode": "VF",
+          "first_issue_attempt": 73329,
+          "popped": 73330,
+          "retired": 73875,
+          "operands": "addr: 0x10d12000,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 73329,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x3830",
+          "id": 213690,
+          "opcode": "VF",
+          "first_issue_attempt": 86425,
+          "popped": 86426,
+          "retired": 86491,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 86425,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          73270,
+          86491
+        ],
+        "vector_command_envelopes": [
+          [
+            73330,
+            73875
+          ],
+          [
+            73900,
+            74178
+          ],
+          [
+            74202,
+            75309
+          ],
+          [
+            75315,
+            76016
+          ],
+          [
+            76050,
+            76281
+          ],
+          [
+            76300,
+            77421
+          ],
+          [
+            77444,
+            77612
+          ],
+          [
+            77619,
+            77757
+          ],
+          [
+            77767,
+            77881
+          ],
+          [
+            77891,
+            77997
+          ],
+          [
+            78007,
+            78110
+          ],
+          [
+            78120,
+            78216
+          ],
+          [
+            78226,
+            78319
+          ],
+          [
+            78329,
+            78415
+          ],
+          [
+            78425,
+            78501
+          ],
+          [
+            78507,
+            78568
+          ],
+          [
+            78574,
+            78637
+          ],
+          [
+            78671,
+            78906
+          ],
+          [
+            78925,
+            80048
+          ],
+          [
+            80071,
+            80235
+          ],
+          [
+            80242,
+            80376
+          ],
+          [
+            80386,
+            80499
+          ],
+          [
+            80509,
+            80615
+          ],
+          [
+            80625,
+            80728
+          ],
+          [
+            80738,
+            80834
+          ],
+          [
+            80844,
+            80938
+          ],
+          [
+            80948,
+            81034
+          ],
+          [
+            81044,
+            81121
+          ],
+          [
+            81127,
+            81189
+          ],
+          [
+            81195,
+            81260
+          ],
+          [
+            81294,
+            81525
+          ],
+          [
+            81544,
+            82665
+          ],
+          [
+            82688,
+            82847
+          ],
+          [
+            82854,
+            82984
+          ],
+          [
+            82994,
+            83108
+          ],
+          [
+            83118,
+            83224
+          ],
+          [
+            83234,
+            83337
+          ],
+          [
+            83347,
+            83443
+          ],
+          [
+            83453,
+            83546
+          ],
+          [
+            83556,
+            83642
+          ],
+          [
+            83652,
+            83728
+          ],
+          [
+            83734,
+            83795
+          ],
+          [
+            83801,
+            83864
+          ],
+          [
+            83898,
+            84133
+          ],
+          [
+            84152,
+            85275
+          ],
+          [
+            85298,
+            85462
+          ],
+          [
+            85469,
+            85607
+          ],
+          [
+            85617,
+            85730
+          ],
+          [
+            85740,
+            85846
+          ],
+          [
+            85856,
+            85959
+          ],
+          [
+            85969,
+            86065
+          ],
+          [
+            86075,
+            86169
+          ],
+          [
+            86179,
+            86265
+          ],
+          [
+            86275,
+            86352
+          ],
+          [
+            86358,
+            86420
+          ],
+          [
+            86426,
+            86491
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x2aac",
+          "id": 214852,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 86543,
+          "popped": 86544,
+          "retired": 87040,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb5e00, XN:X7=0xed20, XM:X2=0x400000010, XT:X0=0x2000000000200, Dtype:B8, Id:214852 id: 127",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x2ad4",
+          "id": 214869,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 86548,
+          "popped": 86549,
+          "retired": 87042,
+          "operands": "Src:UB, Dst:OUT, XD:X2=0x164bb4520, XN:X7=0xef20, XM:X4=0x40000010, XT:X0=0x200000000020, Dtype:B8, Id:214869 id: 128",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 5,
+        "slot": 1,
+        "start": {
+          "start_ticks": [
+            73294,
+            73992
+          ],
+          "pop": 73294,
+          "ccu_execute": null,
+          "retirement": 73992
+        },
+        "end": 100405,
+        "input": {
+          "isa_offset": "0x31fc",
+          "id": 173139,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 73293,
+          "popped": 73294,
+          "retired": 73992,
+          "operands": "Src:OUT, Dst:UB, XD:X8=0x4060, XN:X5=0x164ba9e00, XM:X4=0x400004000000010, XT:X0=0x20000000002000, Dtype:B32, Id:173139 id: 120",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x2b10",
+          "id": 214909,
+          "opcode": "VF",
+          "first_issue_attempt": 86561,
+          "popped": 86562,
+          "retired": 87107,
+          "operands": "addr: 0x10d13c00,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 86561,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x3170",
+          "id": 256481,
+          "opcode": "VF",
+          "first_issue_attempt": 99800,
+          "popped": 99801,
+          "retired": 99866,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 99800,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          86491,
+          99866
+        ],
+        "vector_command_envelopes": [
+          [
+            86562,
+            87107
+          ],
+          [
+            87132,
+            87409
+          ],
+          [
+            87425,
+            88516
+          ],
+          [
+            88522,
+            89219
+          ],
+          [
+            89256,
+            89490
+          ],
+          [
+            89513,
+            90650
+          ],
+          [
+            90676,
+            90835
+          ],
+          [
+            90849,
+            90983
+          ],
+          [
+            90993,
+            91106
+          ],
+          [
+            91116,
+            91222
+          ],
+          [
+            91232,
+            91336
+          ],
+          [
+            91346,
+            91442
+          ],
+          [
+            91452,
+            91545
+          ],
+          [
+            91555,
+            91641
+          ],
+          [
+            91651,
+            91728
+          ],
+          [
+            91734,
+            91794
+          ],
+          [
+            91804,
+            91867
+          ],
+          [
+            91907,
+            92136
+          ],
+          [
+            92160,
+            93298
+          ],
+          [
+            93324,
+            93494
+          ],
+          [
+            93508,
+            93654
+          ],
+          [
+            93664,
+            93777
+          ],
+          [
+            93787,
+            93893
+          ],
+          [
+            93903,
+            94007
+          ],
+          [
+            94017,
+            94113
+          ],
+          [
+            94123,
+            94216
+          ],
+          [
+            94226,
+            94312
+          ],
+          [
+            94322,
+            94398
+          ],
+          [
+            94404,
+            94465
+          ],
+          [
+            94475,
+            94540
+          ],
+          [
+            94575,
+            94809
+          ],
+          [
+            94832,
+            95969
+          ],
+          [
+            95995,
+            96166
+          ],
+          [
+            96180,
+            96326
+          ],
+          [
+            96336,
+            96449
+          ],
+          [
+            96459,
+            96565
+          ],
+          [
+            96575,
+            96679
+          ],
+          [
+            96689,
+            96785
+          ],
+          [
+            96795,
+            96888
+          ],
+          [
+            96898,
+            96984
+          ],
+          [
+            96994,
+            97071
+          ],
+          [
+            97077,
+            97137
+          ],
+          [
+            97147,
+            97210
+          ],
+          [
+            97245,
+            97474
+          ],
+          [
+            97497,
+            98635
+          ],
+          [
+            98661,
+            98824
+          ],
+          [
+            98838,
+            98980
+          ],
+          [
+            98990,
+            99103
+          ],
+          [
+            99113,
+            99219
+          ],
+          [
+            99229,
+            99333
+          ],
+          [
+            99343,
+            99439
+          ],
+          [
+            99449,
+            99542
+          ],
+          [
+            99552,
+            99638
+          ],
+          [
+            99648,
+            99724
+          ],
+          [
+            99730,
+            99791
+          ],
+          [
+            99801,
+            99866
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x3260",
+          "id": 257296,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 99907,
+          "popped": 99909,
+          "retired": 100405,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb6200, XN:X3=0xef60, XM:X2=0x400000010, XT:X0=0x2000000000200, Dtype:B8, Id:257296 id: 133",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x3280",
+          "id": 257309,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 99912,
+          "popped": 99913,
+          "retired": 100426,
+          "operands": "Src:UB, Dst:OUT, XD:X10=0x164bb4560, XN:X3=0xf160, XM:X2=0x40000010, XT:X0=0x200000000020, Dtype:B8, Id:257309 id: 134",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 6,
+        "slot": 2,
+        "start": {
+          "start_ticks": [
+            86528,
+            87219
+          ],
+          "pop": 86528,
+          "ccu_execute": null,
+          "retirement": 87219
+        },
+        "end": 113548,
+        "input": {
+          "isa_offset": "0x2a44",
+          "id": 214791,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 86526,
+          "popped": 86528,
+          "retired": 87219,
+          "operands": "Src:OUT, Dst:UB, XD:X13=0x2040, XN:X7=0x164bade00, XM:X4=0x400004000000010, XT:X0=0x20000000002000, Dtype:B32, Id:214791 id: 126",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x32c0",
+          "id": 257351,
+          "opcode": "VF",
+          "first_issue_attempt": 99925,
+          "popped": 99926,
+          "retired": 100471,
+          "operands": "addr: 0x10d12000,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 99925,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x3830",
+          "id": 297968,
+          "opcode": "VF",
+          "first_issue_attempt": 113023,
+          "popped": 113024,
+          "retired": 113089,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 113023,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          99866,
+          113089
+        ],
+        "vector_command_envelopes": [
+          [
+            99926,
+            100471
+          ],
+          [
+            100496,
+            100774
+          ],
+          [
+            100798,
+            101905
+          ],
+          [
+            101911,
+            102612
+          ],
+          [
+            102646,
+            102877
+          ],
+          [
+            102896,
+            104017
+          ],
+          [
+            104040,
+            104202
+          ],
+          [
+            104209,
+            104347
+          ],
+          [
+            104357,
+            104471
+          ],
+          [
+            104481,
+            104587
+          ],
+          [
+            104597,
+            104700
+          ],
+          [
+            104710,
+            104806
+          ],
+          [
+            104816,
+            104909
+          ],
+          [
+            104919,
+            105005
+          ],
+          [
+            105015,
+            105091
+          ],
+          [
+            105097,
+            105158
+          ],
+          [
+            105164,
+            105227
+          ],
+          [
+            105261,
+            105496
+          ],
+          [
+            105515,
+            106638
+          ],
+          [
+            106661,
+            106825
+          ],
+          [
+            106832,
+            106970
+          ],
+          [
+            106980,
+            107093
+          ],
+          [
+            107103,
+            107209
+          ],
+          [
+            107219,
+            107322
+          ],
+          [
+            107332,
+            107428
+          ],
+          [
+            107438,
+            107532
+          ],
+          [
+            107542,
+            107628
+          ],
+          [
+            107638,
+            107715
+          ],
+          [
+            107721,
+            107783
+          ],
+          [
+            107789,
+            107854
+          ],
+          [
+            107888,
+            108119
+          ],
+          [
+            108138,
+            109259
+          ],
+          [
+            109282,
+            109441
+          ],
+          [
+            109448,
+            109578
+          ],
+          [
+            109588,
+            109702
+          ],
+          [
+            109712,
+            109818
+          ],
+          [
+            109828,
+            109931
+          ],
+          [
+            109941,
+            110037
+          ],
+          [
+            110047,
+            110140
+          ],
+          [
+            110150,
+            110236
+          ],
+          [
+            110246,
+            110322
+          ],
+          [
+            110328,
+            110389
+          ],
+          [
+            110395,
+            110458
+          ],
+          [
+            110492,
+            110727
+          ],
+          [
+            110746,
+            111869
+          ],
+          [
+            111892,
+            112056
+          ],
+          [
+            112063,
+            112205
+          ],
+          [
+            112215,
+            112328
+          ],
+          [
+            112338,
+            112444
+          ],
+          [
+            112454,
+            112557
+          ],
+          [
+            112567,
+            112663
+          ],
+          [
+            112673,
+            112767
+          ],
+          [
+            112777,
+            112863
+          ],
+          [
+            112873,
+            112950
+          ],
+          [
+            112956,
+            113018
+          ],
+          [
+            113024,
+            113089
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x3928",
+          "id": 299153,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 113133,
+          "popped": 113135,
+          "retired": 113548,
+          "operands": "Src:UB, Dst:OUT, XD:X3=0x164bb6600, XN:X7=0xed20, XM:X1=0x400000010, XT:X6=0x2000000000200, Dtype:B8, Id:299153 id: 137",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x394c",
+          "id": 299169,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 113138,
+          "popped": 113140,
+          "retired": 113602,
+          "operands": "Src:UB, Dst:OUT, XD:X2=0x164bb45a0, XN:X4=0xef20, XM:X1=0x40000010, XT:X3=0x200000000020, Dtype:B8, Id:299169 id: 138",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      },
+      {
+        "strip": 7,
+        "slot": 3,
+        "start": {
+          "start_ticks": [
+            99890,
+            100578
+          ],
+          "pop": 99890,
+          "ccu_execute": null,
+          "retirement": 100578
+        },
+        "end": 127976,
+        "input": {
+          "isa_offset": "0x31fc",
+          "id": 257253,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 99889,
+          "popped": 99890,
+          "retired": 100578,
+          "operands": "Src:OUT, Dst:UB, XD:X8=0x4060, XN:X5=0x164bb1e00, XM:X4=0x400004000000010, XT:X0=0x20000000002000, Dtype:B32, Id:257253 id: 132",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "first_vf": {
+          "isa_offset": "0x39d4",
+          "id": 299218,
+          "opcode": "VF",
+          "first_issue_attempt": 113156,
+          "popped": 113157,
+          "retired": 113702,
+          "operands": "addr: 0x10d13c00,instr_num: 0x27,, vf_execute_time: 545, vf_real_execute_time: 545",
+          "ccu_vf_dispatch": 113156,
+          "model_reported_vf_real_ticks": 545
+        },
+        "last_label_vf": {
+          "isa_offset": "0x4670",
+          "id": 340694,
+          "opcode": "VF",
+          "first_issue_attempt": 127474,
+          "popped": 127475,
+          "retired": 127540,
+          "operands": "addr: 0x10d13b00,instr_num: 0xd,, vf_execute_time: 65, vf_real_execute_time: 65",
+          "ccu_vf_dispatch": 127474,
+          "model_reported_vf_real_ticks": 65
+        },
+        "vector_order_window": [
+          113089,
+          127540
+        ],
+        "vector_command_envelopes": [
+          [
+            113157,
+            113702
+          ],
+          [
+            113735,
+            114012
+          ],
+          [
+            114039,
+            115130
+          ],
+          [
+            115141,
+            115838
+          ],
+          [
+            116375,
+            116609
+          ],
+          [
+            116632,
+            117769
+          ],
+          [
+            117792,
+            117951
+          ],
+          [
+            118326,
+            118464
+          ],
+          [
+            118474,
+            118587
+          ],
+          [
+            118597,
+            118703
+          ],
+          [
+            118713,
+            118817
+          ],
+          [
+            118827,
+            118923
+          ],
+          [
+            118933,
+            119026
+          ],
+          [
+            119036,
+            119122
+          ],
+          [
+            119132,
+            119209
+          ],
+          [
+            119459,
+            119519
+          ],
+          [
+            119529,
+            119592
+          ],
+          [
+            119624,
+            119853
+          ],
+          [
+            119876,
+            121014
+          ],
+          [
+            121037,
+            121207
+          ],
+          [
+            121218,
+            121360
+          ],
+          [
+            121370,
+            121483
+          ],
+          [
+            121493,
+            121599
+          ],
+          [
+            121609,
+            121713
+          ],
+          [
+            121723,
+            121819
+          ],
+          [
+            121829,
+            121922
+          ],
+          [
+            121932,
+            122018
+          ],
+          [
+            122028,
+            122104
+          ],
+          [
+            122113,
+            122174
+          ],
+          [
+            122184,
+            122249
+          ],
+          [
+            122281,
+            122515
+          ],
+          [
+            122538,
+            123675
+          ],
+          [
+            123698,
+            123857
+          ],
+          [
+            123868,
+            124006
+          ],
+          [
+            124016,
+            124129
+          ],
+          [
+            124139,
+            124245
+          ],
+          [
+            124255,
+            124359
+          ],
+          [
+            124369,
+            124465
+          ],
+          [
+            124475,
+            124568
+          ],
+          [
+            124578,
+            124664
+          ],
+          [
+            124674,
+            124751
+          ],
+          [
+            124760,
+            124820
+          ],
+          [
+            124830,
+            124893
+          ],
+          [
+            124925,
+            125154
+          ],
+          [
+            125177,
+            126315
+          ],
+          [
+            126338,
+            126502
+          ],
+          [
+            126513,
+            126651
+          ],
+          [
+            126661,
+            126774
+          ],
+          [
+            126784,
+            126890
+          ],
+          [
+            126900,
+            127004
+          ],
+          [
+            127014,
+            127110
+          ],
+          [
+            127120,
+            127213
+          ],
+          [
+            127223,
+            127309
+          ],
+          [
+            127319,
+            127395
+          ],
+          [
+            127404,
+            127465
+          ],
+          [
+            127475,
+            127540
+          ]
+        ],
+        "labels": {
+          "isa_offset": "0x4714",
+          "id": 340859,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 127566,
+          "popped": 127567,
+          "retired": 127976,
+          "operands": "Src:UB, Dst:OUT, XD:X4=0x164bb6a00, XN:X7=0xef60, XM:X2=0x400000010, XT:X6=0x2000000000200, Dtype:B8, Id:340859 id: 142",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        },
+        "sigma": {
+          "isa_offset": "0x4738",
+          "id": 340868,
+          "opcode": "MOV_SRC_TO_DST_ALIGNv2",
+          "first_issue_attempt": 127570,
+          "popped": 127572,
+          "retired": 128035,
+          "operands": "Src:UB, Dst:OUT, XD:X3=0x164bb45e0, XN:X4=0xf160, XM:X1=0x40000010, XT:X2=0x200000000020, Dtype:B8, Id:340868 id: 143",
+          "ccu_vf_dispatch": null,
+          "model_reported_vf_real_ticks": null
+        }
+      }
+    ]
+  },
+  "mode4_pairs": [
+    {
+      "strip": 0,
+      "slot": 0,
+      "lane": 0,
+      "ready_set": {
+        "isa_offset": "0x338",
+        "id": 1435,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 8217,
+        "popped": 8217,
+        "retired": 9763,
+        "operands": "PIPE:FIXP, XT:X4=0, sync_id:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x1444",
+        "id": 748,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 2614,
+        "popped": 2614,
+        "retired": 9773,
+        "operands": "PIPE:MTE2, XT:X3=0, sync_id:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x1478",
+        "id": 761,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 3084,
+        "popped": 3084,
+        "retired": 11460,
+        "operands": "PIPE:MTE2, XT:X5=0x4, sync_id:4, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x604",
+        "id": 4506,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 12584,
+        "popped": 12584,
+        "retired": 12586,
+        "operands": "PIPE:MTE2, XT:X16=0x4, sync_id:4, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": 4
+    },
+    {
+      "strip": 1,
+      "slot": 1,
+      "lane": 0,
+      "ready_set": {
+        "isa_offset": "0x338",
+        "id": 1598,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 8788,
+        "popped": 8788,
+        "retired": 10444,
+        "operands": "PIPE:FIXP, XT:X4=0x1, sync_id:1, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x149c",
+        "id": 770,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 3088,
+        "popped": 3088,
+        "retired": 10454,
+        "operands": "PIPE:MTE2, XT:X1=0x1, sync_id:1, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x14ac",
+        "id": 774,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 3090,
+        "popped": 3090,
+        "retired": 12336,
+        "operands": "PIPE:MTE2, XT:X2=0x5, sync_id:5, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x484",
+        "id": 6180,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 13451,
+        "popped": 13451,
+        "retired": 13453,
+        "operands": "PIPE:MTE2, XT:X29=0x5, sync_id:5, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": 5
+    },
+    {
+      "strip": 2,
+      "slot": 2,
+      "lane": 0,
+      "ready_set": {
+        "isa_offset": "0x338",
+        "id": 1727,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 9792,
+        "popped": 9792,
+        "retired": 12555,
+        "operands": "PIPE:FIXP, XT:X4=0x2, sync_id:2, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x2a18",
+        "id": 45441,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 32065,
+        "popped": 32065,
+        "retired": 32067,
+        "operands": "PIPE:MTE2, XT:X2=0x2, sync_id:2, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x2a54",
+        "id": 45476,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 32073,
+        "popped": 32073,
+        "retired": 32755,
+        "operands": "PIPE:MTE2, XT:X2=0x6, sync_id:6, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x604",
+        "id": 9405,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 14250,
+        "popped": 14250,
+        "retired": 32766,
+        "operands": "PIPE:MTE2, XT:X16=0x6, sync_id:6, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": 6
+    },
+    {
+      "strip": 3,
+      "slot": 3,
+      "lane": 0,
+      "ready_set": {
+        "isa_offset": "0x338",
+        "id": 1890,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 10482,
+        "popped": 10482,
+        "retired": 13416,
+        "operands": "PIPE:FIXP, XT:X4=0x3, sync_id:3, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x31d4",
+        "id": 87842,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 46318,
+        "popped": 46318,
+        "retired": 46320,
+        "operands": "PIPE:MTE2, XT:X2=0x3, sync_id:3, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x3208",
+        "id": 87863,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 46325,
+        "popped": 46325,
+        "retired": 46979,
+        "operands": "PIPE:MTE2, XT:X2=0x7, sync_id:7, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x650",
+        "id": 9602,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 14290,
+        "popped": 14290,
+        "retired": 46990,
+        "operands": "PIPE:MTE2, XT:X2=0x7, sync_id:7, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": 7
+    },
+    {
+      "strip": 4,
+      "slot": 0,
+      "lane": 0,
+      "ready_set": {
+        "isa_offset": "0x338",
+        "id": 4536,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 12593,
+        "popped": 12593,
+        "retired": 14234,
+        "operands": "PIPE:FIXP, XT:X4=0, sync_id:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x2a18",
+        "id": 129585,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 59562,
+        "popped": 59562,
+        "retired": 59564,
+        "operands": "PIPE:MTE2, XT:X2=0, sync_id:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x2a54",
+        "id": 129600,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 59570,
+        "popped": 59570,
+        "retired": 60266,
+        "operands": "PIPE:MTE2, XT:X2=0x4, sync_id:4, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x714",
+        "id": 9725,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 14310,
+        "popped": 14310,
+        "retired": 60277,
+        "operands": "PIPE:MTE2, XT:X2=0x4, sync_id:4, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": null
+    },
+    {
+      "strip": 5,
+      "slot": 1,
+      "lane": 0,
+      "ready_set": {
+        "isa_offset": "0x338",
+        "id": 6199,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 13461,
+        "popped": 13461,
+        "retired": 15044,
+        "operands": "PIPE:FIXP, XT:X4=0x1, sync_id:1, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x31d4",
+        "id": 171794,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 72879,
+        "popped": 72879,
+        "retired": 72881,
+        "operands": "PIPE:MTE2, XT:X2=0x1, sync_id:1, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x3208",
+        "id": 171815,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 72886,
+        "popped": 72886,
+        "retired": 73572,
+        "operands": "PIPE:MTE2, XT:X2=0x5, sync_id:5, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x714",
+        "id": 9739,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 14314,
+        "popped": 14314,
+        "retired": 73583,
+        "operands": "PIPE:MTE2, XT:X2=0x5, sync_id:5, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": null
+    },
+    {
+      "strip": 6,
+      "slot": 2,
+      "lane": 0,
+      "ready_set": {
+        "isa_offset": "0x338",
+        "id": 9449,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 14259,
+        "popped": 14259,
+        "retired": 33914,
+        "operands": "PIPE:FIXP, XT:X4=0x2, sync_id:2, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x2a18",
+        "id": 213583,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 86143,
+        "popped": 86143,
+        "retired": 86145,
+        "operands": "PIPE:MTE2, XT:X2=0x2, sync_id:2, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x2a54",
+        "id": 213598,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 86151,
+        "popped": 86151,
+        "retired": 86847,
+        "operands": "PIPE:MTE2, XT:X2=0x6, sync_id:6, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x714",
+        "id": 9750,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 14318,
+        "popped": 14318,
+        "retired": 86858,
+        "operands": "PIPE:MTE2, XT:X2=0x6, sync_id:6, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": null
+    },
+    {
+      "strip": 7,
+      "slot": 3,
+      "lane": 0,
+      "ready_set": {
+        "isa_offset": "0x6f4",
+        "id": 9656,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 14301,
+        "popped": 14301,
+        "retired": 48281,
+        "operands": "PIPE:FIXP, XT:X0=0x3, sync_id:3, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x31d4",
+        "id": 255832,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 99456,
+        "popped": 99456,
+        "retired": 99458,
+        "operands": "PIPE:MTE2, XT:X2=0x3, sync_id:3, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x3208",
+        "id": 255845,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 99463,
+        "popped": 99463,
+        "retired": 100123,
+        "operands": "PIPE:MTE2, XT:X2=0x7, sync_id:7, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x714",
+        "id": 9763,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 14322,
+        "popped": 14322,
+        "retired": 100134,
+        "operands": "PIPE:MTE2, XT:X2=0x7, sync_id:7, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": null
+    },
+    {
+      "strip": 0,
+      "slot": 0,
+      "lane": 1,
+      "ready_set": {
+        "isa_offset": "0x340",
+        "id": 1437,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 8218,
+        "popped": 8218,
+        "retired": 9764,
+        "operands": "PIPE:FIXP, XT:X4=0x10, sync_id:16, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x1444",
+        "id": 1022,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 2819,
+        "popped": 2819,
+        "retired": 9774,
+        "operands": "PIPE:MTE2, XT:X3=0, sync_id:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x1478",
+        "id": 1035,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 3153,
+        "popped": 3153,
+        "retired": 11560,
+        "operands": "PIPE:MTE2, XT:X5=0x4, sync_id:4, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x608",
+        "id": 4507,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 12585,
+        "popped": 12585,
+        "retired": 12588,
+        "operands": "PIPE:MTE2, XT:X0=0x14, sync_id:20, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": 4
+    },
+    {
+      "strip": 1,
+      "slot": 1,
+      "lane": 1,
+      "ready_set": {
+        "isa_offset": "0x340",
+        "id": 1600,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 8789,
+        "popped": 8789,
+        "retired": 10445,
+        "operands": "PIPE:FIXP, XT:X4=0x11, sync_id:17, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x149c",
+        "id": 1049,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 3157,
+        "popped": 3157,
+        "retired": 10455,
+        "operands": "PIPE:MTE2, XT:X1=0x1, sync_id:1, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x14ac",
+        "id": 1057,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 3159,
+        "popped": 3159,
+        "retired": 12289,
+        "operands": "PIPE:MTE2, XT:X2=0x5, sync_id:5, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x488",
+        "id": 6181,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 13452,
+        "popped": 13452,
+        "retired": 13455,
+        "operands": "PIPE:MTE2, XT:X16=0x15, sync_id:21, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": 5
+    },
+    {
+      "strip": 2,
+      "slot": 2,
+      "lane": 1,
+      "ready_set": {
+        "isa_offset": "0x340",
+        "id": 1729,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 9793,
+        "popped": 9793,
+        "retired": 12556,
+        "operands": "PIPE:FIXP, XT:X4=0x12, sync_id:18, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x2a18",
+        "id": 45957,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 32277,
+        "popped": 32277,
+        "retired": 32279,
+        "operands": "PIPE:MTE2, XT:X2=0x2, sync_id:2, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x2a54",
+        "id": 45972,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 32285,
+        "popped": 32285,
+        "retired": 33016,
+        "operands": "PIPE:MTE2, XT:X2=0x6, sync_id:6, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x608",
+        "id": 9406,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 14251,
+        "popped": 14251,
+        "retired": 33027,
+        "operands": "PIPE:MTE2, XT:X0=0x16, sync_id:22, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": 6
+    },
+    {
+      "strip": 3,
+      "slot": 3,
+      "lane": 1,
+      "ready_set": {
+        "isa_offset": "0x340",
+        "id": 1892,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 10483,
+        "popped": 10483,
+        "retired": 13417,
+        "operands": "PIPE:FIXP, XT:X4=0x13, sync_id:19, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x31d4",
+        "id": 89085,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 46711,
+        "popped": 46711,
+        "retired": 46713,
+        "operands": "PIPE:MTE2, XT:X2=0x3, sync_id:3, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x3208",
+        "id": 89105,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 46718,
+        "popped": 46718,
+        "retired": 47402,
+        "operands": "PIPE:MTE2, XT:X2=0x7, sync_id:7, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x654",
+        "id": 9603,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 14291,
+        "popped": 14291,
+        "retired": 47413,
+        "operands": "PIPE:MTE2, XT:X4=0x17, sync_id:23, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": 7
+    },
+    {
+      "strip": 4,
+      "slot": 0,
+      "lane": 1,
+      "ready_set": {
+        "isa_offset": "0x340",
+        "id": 4541,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 12594,
+        "popped": 12594,
+        "retired": 14235,
+        "operands": "PIPE:FIXP, XT:X4=0x10, sync_id:16, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x2a18",
+        "id": 130803,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 59950,
+        "popped": 59950,
+        "retired": 59952,
+        "operands": "PIPE:MTE2, XT:X2=0, sync_id:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x2a54",
+        "id": 130832,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 59958,
+        "popped": 59958,
+        "retired": 60644,
+        "operands": "PIPE:MTE2, XT:X2=0x4, sync_id:4, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x720",
+        "id": 9729,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 14312,
+        "popped": 14312,
+        "retired": 60655,
+        "operands": "PIPE:MTE2, XT:X2=0x14, sync_id:20, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": null
+    },
+    {
+      "strip": 5,
+      "slot": 1,
+      "lane": 1,
+      "ready_set": {
+        "isa_offset": "0x340",
+        "id": 6201,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 13462,
+        "popped": 13462,
+        "retired": 15045,
+        "operands": "PIPE:FIXP, XT:X4=0x11, sync_id:17, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x31d4",
+        "id": 173125,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 73287,
+        "popped": 73287,
+        "retired": 73289,
+        "operands": "PIPE:MTE2, XT:X2=0x1, sync_id:1, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x3208",
+        "id": 173143,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 73294,
+        "popped": 73294,
+        "retired": 73994,
+        "operands": "PIPE:MTE2, XT:X2=0x5, sync_id:5, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x720",
+        "id": 9743,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 14315,
+        "popped": 14315,
+        "retired": 74005,
+        "operands": "PIPE:MTE2, XT:X2=0x15, sync_id:21, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": null
+    },
+    {
+      "strip": 6,
+      "slot": 2,
+      "lane": 1,
+      "ready_set": {
+        "isa_offset": "0x340",
+        "id": 9458,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 14260,
+        "popped": 14260,
+        "retired": 33915,
+        "operands": "PIPE:FIXP, XT:X4=0x12, sync_id:18, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x2a18",
+        "id": 214770,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 86521,
+        "popped": 86521,
+        "retired": 86523,
+        "operands": "PIPE:MTE2, XT:X2=0x2, sync_id:2, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x2a54",
+        "id": 214800,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 86529,
+        "popped": 86529,
+        "retired": 87221,
+        "operands": "PIPE:MTE2, XT:X2=0x6, sync_id:6, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x720",
+        "id": 9754,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 14320,
+        "popped": 14320,
+        "retired": 87232,
+        "operands": "PIPE:MTE2, XT:X2=0x16, sync_id:22, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": null
+    },
+    {
+      "strip": 7,
+      "slot": 3,
+      "lane": 1,
+      "ready_set": {
+        "isa_offset": "0x6fc",
+        "id": 9658,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 14302,
+        "popped": 14302,
+        "retired": 48282,
+        "operands": "PIPE:FIXP, XT:X0=0x13, sync_id:19, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "ready_wait": {
+        "isa_offset": "0x31d4",
+        "id": 257237,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 99883,
+        "popped": 99883,
+        "retired": 99885,
+        "operands": "PIPE:MTE2, XT:X2=0x3, sync_id:3, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_set": {
+        "isa_offset": "0x3208",
+        "id": 257259,
+        "opcode": "SET_INTRA_BLOCK",
+        "first_issue_attempt": 99890,
+        "popped": 99890,
+        "retired": 100580,
+        "operands": "PIPE:MTE2, XT:X2=0x7, sync_id:7, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "return_wait": {
+        "isa_offset": "0x720",
+        "id": 9772,
+        "opcode": "WAIT_INTRA_BLOCK",
+        "first_issue_attempt": 14323,
+        "popped": 14323,
+        "retired": 100591,
+        "operands": "PIPE:MTE2, XT:X2=0x17, sync_id:23, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "reused_by_strip": null
+    }
+  ],
+  "per_rotation": [
+    {
+      "rotation_strip": 0,
+      "interior": false,
+      "adjacent": {
+        "aic": [
+          1783,
+          6467
+        ],
+        "aiv0": [
+          0,
+          0
+        ],
+        "aiv1": [
+          0,
+          0
+        ],
+        "either": [
+          0,
+          0
+        ],
+        "both": [
+          0,
+          0
+        ]
+      },
+      "any": {
+        "aic": [
+          1783,
+          6467
+        ],
+        "aiv0": [
+          0,
+          0
+        ],
+        "aiv1": [
+          0,
+          0
+        ],
+        "either": [
+          0,
+          0
+        ],
+        "both": [
+          0,
+          0
+        ]
+      },
+      "concurrent_search_strips": {
+        "AIV0": [],
+        "AIV1": []
+      },
+      "vector_rvecex_retirement_ticks_inside_rotation_bounds": {
+        "AIV0": [
+          0,
+          0
+        ],
+        "AIV1": [
+          0,
+          0
+        ]
+      },
+      "simultaneous_rvecex_retirement_ticks_both_lanes_inside_rotation_bounds": [
+        0,
+        0
+      ],
+      "within_mmad_command_envelope": {
+        "AIV0": 0,
+        "AIV1": 0,
+        "both_same_tick": 0
+      },
+      "mmad_retirements_same_tick_as_vector": {
+        "AIV0": [],
+        "AIV1": [],
+        "both_same_tick": []
+      }
+    },
+    {
+      "rotation_strip": 1,
+      "interior": true,
+      "adjacent": {
+        "aic": [
+          2153,
+          6127
+        ],
+        "aiv0": [
+          0,
+          671
+        ],
+        "aiv1": [
+          0,
+          670
+        ],
+        "either": [
+          0,
+          671
+        ],
+        "both": [
+          0,
+          670
+        ]
+      },
+      "any": {
+        "aic": [
+          2153,
+          6127
+        ],
+        "aiv0": [
+          0,
+          671
+        ],
+        "aiv1": [
+          0,
+          670
+        ],
+        "either": [
+          0,
+          671
+        ],
+        "both": [
+          0,
+          670
+        ]
+      },
+      "concurrent_search_strips": {
+        "AIV0": [
+          {
+            "strip": 0,
+            "rotation_lead": 1,
+            "overlap_ticks": [
+              0,
+              671
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ],
+        "AIV1": [
+          {
+            "strip": 0,
+            "rotation_lead": 1,
+            "overlap_ticks": [
+              0,
+              670
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "vector_rvecex_retirement_ticks_inside_rotation_bounds": {
+        "AIV0": [
+          0,
+          0
+        ],
+        "AIV1": [
+          0,
+          0
+        ]
+      },
+      "simultaneous_rvecex_retirement_ticks_both_lanes_inside_rotation_bounds": [
+        0,
+        0
+      ],
+      "within_mmad_command_envelope": {
+        "AIV0": 0,
+        "AIV1": 0,
+        "both_same_tick": 0
+      },
+      "mmad_retirements_same_tick_as_vector": {
+        "AIV0": [],
+        "AIV1": [],
+        "both_same_tick": []
+      }
+    },
+    {
+      "rotation_strip": 2,
+      "interior": true,
+      "adjacent": {
+        "aic": [
+          3675,
+          4348
+        ],
+        "aiv0": [
+          222,
+          2101
+        ],
+        "aiv1": [
+          269,
+          2100
+        ],
+        "either": [
+          269,
+          2101
+        ],
+        "both": [
+          222,
+          2100
+        ]
+      },
+      "any": {
+        "aic": [
+          3675,
+          4348
+        ],
+        "aiv0": [
+          1098,
+          2782
+        ],
+        "aiv1": [
+          998,
+          2781
+        ],
+        "either": [
+          1098,
+          2782
+        ],
+        "both": [
+          998,
+          2781
+        ]
+      },
+      "concurrent_search_strips": {
+        "AIV0": [
+          {
+            "strip": 0,
+            "rotation_lead": 2,
+            "overlap_ticks": [
+              1098,
+              2782
+            ],
+            "rvecex_retirements_ticks": [
+              373,
+              373
+            ]
+          },
+          {
+            "strip": 1,
+            "rotation_lead": 1,
+            "overlap_ticks": [
+              222,
+              2101
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ],
+        "AIV1": [
+          {
+            "strip": 0,
+            "rotation_lead": 2,
+            "overlap_ticks": [
+              998,
+              2781
+            ],
+            "rvecex_retirements_ticks": [
+              325,
+              325
+            ]
+          },
+          {
+            "strip": 1,
+            "rotation_lead": 1,
+            "overlap_ticks": [
+              269,
+              2100
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "vector_rvecex_retirement_ticks_inside_rotation_bounds": {
+        "AIV0": [
+          373,
+          373
+        ],
+        "AIV1": [
+          325,
+          325
+        ]
+      },
+      "simultaneous_rvecex_retirement_ticks_both_lanes_inside_rotation_bounds": [
+        193,
+        193
+      ],
+      "within_mmad_command_envelope": {
+        "AIV0": 0,
+        "AIV1": 0,
+        "both_same_tick": 0
+      },
+      "mmad_retirements_same_tick_as_vector": {
+        "AIV0": [],
+        "AIV1": [],
+        "both_same_tick": []
+      }
+    },
+    {
+      "rotation_strip": 3,
+      "interior": true,
+      "adjacent": {
+        "aic": [
+          3977,
+          4647
+        ],
+        "aiv0": [
+          0,
+          0
+        ],
+        "aiv1": [
+          0,
+          0
+        ],
+        "either": [
+          0,
+          0
+        ],
+        "both": [
+          0,
+          0
+        ]
+      },
+      "any": {
+        "aic": [
+          3977,
+          4647
+        ],
+        "aiv0": [
+          1959,
+          3643
+        ],
+        "aiv1": [
+          1859,
+          3642
+        ],
+        "either": [
+          1959,
+          3643
+        ],
+        "both": [
+          1859,
+          3642
+        ]
+      },
+      "concurrent_search_strips": {
+        "AIV0": [
+          {
+            "strip": 0,
+            "rotation_lead": 3,
+            "overlap_ticks": [
+              1959,
+              3643
+            ],
+            "rvecex_retirements_ticks": [
+              589,
+              589
+            ]
+          },
+          {
+            "strip": 1,
+            "rotation_lead": 2,
+            "overlap_ticks": [
+              1083,
+              2962
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ],
+        "AIV1": [
+          {
+            "strip": 0,
+            "rotation_lead": 3,
+            "overlap_ticks": [
+              1859,
+              3642
+            ],
+            "rvecex_retirements_ticks": [
+              486,
+              486
+            ]
+          },
+          {
+            "strip": 1,
+            "rotation_lead": 2,
+            "overlap_ticks": [
+              1130,
+              2961
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "vector_rvecex_retirement_ticks_inside_rotation_bounds": {
+        "AIV0": [
+          589,
+          589
+        ],
+        "AIV1": [
+          486,
+          486
+        ]
+      },
+      "simultaneous_rvecex_retirement_ticks_both_lanes_inside_rotation_bounds": [
+        218,
+        218
+      ],
+      "within_mmad_command_envelope": {
+        "AIV0": 0,
+        "AIV1": 0,
+        "both_same_tick": 0
+      },
+      "mmad_retirements_same_tick_as_vector": {
+        "AIV0": [],
+        "AIV1": [],
+        "both_same_tick": []
+      }
+    },
+    {
+      "rotation_strip": 4,
+      "interior": true,
+      "adjacent": {
+        "aic": [
+          2645,
+          4452
+        ],
+        "aiv0": [
+          0,
+          0
+        ],
+        "aiv1": [
+          0,
+          0
+        ],
+        "either": [
+          0,
+          0
+        ],
+        "both": [
+          0,
+          0
+        ]
+      },
+      "any": {
+        "aic": [
+          2645,
+          4452
+        ],
+        "aiv0": [
+          2645,
+          4452
+        ],
+        "aiv1": [
+          2645,
+          4452
+        ],
+        "either": [
+          2645,
+          4452
+        ],
+        "both": [
+          2645,
+          4452
+        ]
+      },
+      "concurrent_search_strips": {
+        "AIV0": [
+          {
+            "strip": 0,
+            "rotation_lead": 4,
+            "overlap_ticks": [
+              2645,
+              4452
+            ],
+            "rvecex_retirements_ticks": [
+              1077,
+              1131
+            ]
+          },
+          {
+            "strip": 1,
+            "rotation_lead": 3,
+            "overlap_ticks": [
+              1901,
+              3780
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ],
+        "AIV1": [
+          {
+            "strip": 0,
+            "rotation_lead": 4,
+            "overlap_ticks": [
+              2645,
+              4452
+            ],
+            "rvecex_retirements_ticks": [
+              1002,
+              1002
+            ]
+          },
+          {
+            "strip": 1,
+            "rotation_lead": 3,
+            "overlap_ticks": [
+              1948,
+              3779
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "vector_rvecex_retirement_ticks_inside_rotation_bounds": {
+        "AIV0": [
+          1077,
+          1131
+        ],
+        "AIV1": [
+          1002,
+          1002
+        ]
+      },
+      "simultaneous_rvecex_retirement_ticks_both_lanes_inside_rotation_bounds": [
+        517,
+        517
+      ],
+      "within_mmad_command_envelope": {
+        "AIV0": 89,
+        "AIV1": 83,
+        "both_same_tick": 15
+      },
+      "mmad_retirements_same_tick_as_vector": {
+        "AIV0": [
+          12646
+        ],
+        "AIV1": [],
+        "both_same_tick": []
+      }
+    },
+    {
+      "rotation_strip": 5,
+      "interior": true,
+      "adjacent": {
+        "aic": [
+          2611,
+          4581
+        ],
+        "aiv0": [
+          0,
+          0
+        ],
+        "aiv1": [
+          0,
+          0
+        ],
+        "either": [
+          0,
+          0
+        ],
+        "both": [
+          0,
+          0
+        ]
+      },
+      "any": {
+        "aic": [
+          2611,
+          4581
+        ],
+        "aiv0": [
+          2611,
+          4581
+        ],
+        "aiv1": [
+          2611,
+          4581
+        ],
+        "either": [
+          2611,
+          4581
+        ],
+        "both": [
+          2611,
+          4581
+        ]
+      },
+      "concurrent_search_strips": {
+        "AIV0": [
+          {
+            "strip": 0,
+            "rotation_lead": 5,
+            "overlap_ticks": [
+              2611,
+              4581
+            ],
+            "rvecex_retirements_ticks": [
+              960,
+              1286
+            ]
+          },
+          {
+            "strip": 1,
+            "rotation_lead": 4,
+            "overlap_ticks": [
+              2611,
+              4581
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ],
+        "AIV1": [
+          {
+            "strip": 0,
+            "rotation_lead": 5,
+            "overlap_ticks": [
+              2611,
+              4581
+            ],
+            "rvecex_retirements_ticks": [
+              869,
+              1194
+            ]
+          },
+          {
+            "strip": 1,
+            "rotation_lead": 4,
+            "overlap_ticks": [
+              2611,
+              4581
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "vector_rvecex_retirement_ticks_inside_rotation_bounds": {
+        "AIV0": [
+          960,
+          1286
+        ],
+        "AIV1": [
+          869,
+          1194
+        ]
+      },
+      "simultaneous_rvecex_retirement_ticks_both_lanes_inside_rotation_bounds": [
+        356,
+        549
+      ],
+      "within_mmad_command_envelope": {
+        "AIV0": 260,
+        "AIV1": 172,
+        "both_same_tick": 125
+      },
+      "mmad_retirements_same_tick_as_vector": {
+        "AIV0": [
+          13572,
+          13756,
+          13885
+        ],
+        "AIV1": [
+          13507,
+          13756,
+          13885
+        ],
+        "both_same_tick": [
+          13756,
+          13885
+        ]
+      }
+    },
+    {
+      "rotation_strip": 6,
+      "interior": true,
+      "adjacent": {
+        "aic": [
+          20653,
+          21340
+        ],
+        "aiv0": [
+          0,
+          0
+        ],
+        "aiv1": [
+          0,
+          0
+        ],
+        "either": [
+          0,
+          0
+        ],
+        "both": [
+          0,
+          0
+        ]
+      },
+      "any": {
+        "aic": [
+          20653,
+          21340
+        ],
+        "aiv0": [
+          20653,
+          21340
+        ],
+        "aiv1": [
+          20653,
+          21340
+        ],
+        "either": [
+          20653,
+          21340
+        ],
+        "both": [
+          20653,
+          21340
+        ]
+      },
+      "concurrent_search_strips": {
+        "AIV0": [
+          {
+            "strip": 0,
+            "rotation_lead": 6,
+            "overlap_ticks": [
+              19319,
+              20006
+            ],
+            "rvecex_retirements_ticks": [
+              6533,
+              6672
+            ]
+          },
+          {
+            "strip": 1,
+            "rotation_lead": 5,
+            "overlap_ticks": [
+              20653,
+              21340
+            ],
+            "rvecex_retirements_ticks": [
+              752,
+              752
+            ]
+          },
+          {
+            "strip": 2,
+            "rotation_lead": 4,
+            "overlap_ticks": [
+              1162,
+              1843
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ],
+        "AIV1": [
+          {
+            "strip": 0,
+            "rotation_lead": 6,
+            "overlap_ticks": [
+              19600,
+              20287
+            ],
+            "rvecex_retirements_ticks": [
+              6599,
+              6738
+            ]
+          },
+          {
+            "strip": 1,
+            "rotation_lead": 5,
+            "overlap_ticks": [
+              20653,
+              21340
+            ],
+            "rvecex_retirements_ticks": [
+              486,
+              486
+            ]
+          },
+          {
+            "strip": 2,
+            "rotation_lead": 4,
+            "overlap_ticks": [
+              901,
+              1631
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "vector_rvecex_retirement_ticks_inside_rotation_bounds": {
+        "AIV0": [
+          7285,
+          7424
+        ],
+        "AIV1": [
+          7085,
+          7224
+        ]
+      },
+      "simultaneous_rvecex_retirement_ticks_both_lanes_inside_rotation_bounds": [
+        4336,
+        4351
+      ],
+      "within_mmad_command_envelope": {
+        "AIV0": 62,
+        "AIV1": 127,
+        "both_same_tick": 29
+      },
+      "mmad_retirements_same_tick_as_vector": {
+        "AIV0": [],
+        "AIV1": [
+          14325
+        ],
+        "both_same_tick": []
+      }
+    },
+    {
+      "rotation_strip": 7,
+      "interior": false,
+      "adjacent": {
+        "aic": [
+          34128,
+          34846
+        ],
+        "aiv0": [
+          0,
+          0
+        ],
+        "aiv1": [
+          0,
+          0
+        ],
+        "either": [
+          0,
+          0
+        ],
+        "both": [
+          0,
+          0
+        ]
+      },
+      "any": {
+        "aic": [
+          34128,
+          34846
+        ],
+        "aiv0": [
+          34128,
+          34846
+        ],
+        "aiv1": [
+          34128,
+          34846
+        ],
+        "either": [
+          34128,
+          34846
+        ],
+        "both": [
+          34128,
+          34846
+        ]
+      },
+      "concurrent_search_strips": {
+        "AIV0": [
+          {
+            "strip": 0,
+            "rotation_lead": 7,
+            "overlap_ticks": [
+              18427,
+              19145
+            ],
+            "rvecex_retirements_ticks": [
+              5966,
+              6450
+            ]
+          },
+          {
+            "strip": 1,
+            "rotation_lead": 6,
+            "overlap_ticks": [
+              32663,
+              33381
+            ],
+            "rvecex_retirements_ticks": [
+              6930,
+              6930
+            ]
+          },
+          {
+            "strip": 2,
+            "rotation_lead": 5,
+            "overlap_ticks": [
+              15529,
+              16210
+            ],
+            "rvecex_retirements_ticks": [
+              1154,
+              1154
+            ]
+          },
+          {
+            "strip": 3,
+            "rotation_lead": 4,
+            "overlap_ticks": [
+              1305,
+              1957
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ],
+        "AIV1": [
+          {
+            "strip": 0,
+            "rotation_lead": 7,
+            "overlap_ticks": [
+              18708,
+              19426
+            ],
+            "rvecex_retirements_ticks": [
+              6133,
+              6577
+            ]
+          },
+          {
+            "strip": 1,
+            "rotation_lead": 6,
+            "overlap_ticks": [
+              33142,
+              33860
+            ],
+            "rvecex_retirements_ticks": [
+              6931,
+              6931
+            ]
+          },
+          {
+            "strip": 2,
+            "rotation_lead": 5,
+            "overlap_ticks": [
+              15268,
+              15998
+            ],
+            "rvecex_retirements_ticks": [
+              898,
+              898
+            ]
+          },
+          {
+            "strip": 3,
+            "rotation_lead": 4,
+            "overlap_ticks": [
+              882,
+              1564
+            ],
+            "rvecex_retirements_ticks": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "vector_rvecex_retirement_ticks_inside_rotation_bounds": {
+        "AIV0": [
+          14050,
+          14534
+        ],
+        "AIV1": [
+          13962,
+          14406
+        ]
+      },
+      "simultaneous_rvecex_retirement_ticks_both_lanes_inside_rotation_bounds": [
+        8207,
+        8468
+      ],
+      "within_mmad_command_envelope": {
+        "AIV0": 19,
+        "AIV1": 106,
+        "both_same_tick": 0
+      },
+      "mmad_retirements_same_tick_as_vector": {
+        "AIV0": [],
+        "AIV1": [
+          15135,
+          15200
+        ],
+        "both_same_tick": []
+      }
+    }
+  ],
+  "unique_union_ticks_interior": {
+    "adjacent": {
+      "aic": [
+        25623,
+        29597
+      ],
+      "aiv0": [
+        222,
+        2772
+      ],
+      "aiv1": [
+        269,
+        2770
+      ],
+      "either": [
+        269,
+        2772
+      ],
+      "both": [
+        222,
+        2770
+      ]
+    },
+    "any": {
+      "aic": [
+        25623,
+        29597
+      ],
+      "aiv0": [
+        22457,
+        24141
+      ],
+      "aiv1": [
+        22357,
+        24140
+      ],
+      "either": [
+        22457,
+        24141
+      ],
+      "both": [
+        22357,
+        24140
+      ]
+    }
+  },
+  "summed_frame_ticks_interior": {
+    "adjacent": {
+      "aic": [
+        35714,
+        45495
+      ],
+      "aiv0": [
+        222,
+        2772
+      ],
+      "aiv1": [
+        269,
+        2770
+      ],
+      "either": [
+        269,
+        2772
+      ],
+      "both": [
+        222,
+        2770
+      ]
+    },
+    "any": {
+      "aic": [
+        35714,
+        45495
+      ],
+      "aiv0": [
+        28966,
+        37469
+      ],
+      "aiv1": [
+        28766,
+        37466
+      ],
+      "either": [
+        28966,
+        37469
+      ],
+      "both": [
+        28766,
+        37466
+      ]
+    }
+  },
+  "mode4_waits": {
+    "AIV0": [
+      {
+        "issue_attempt": 2614,
+        "pop": 2614,
+        "signal": 9763,
+        "release": 9773,
+        "raw_pop_to_release_ticks": 7159,
+        "known_fifo_head_at_or_after": 2614,
+        "after_independent_work_at_or_after": 2614,
+        "late_signal_after_known_work_ticks_upper": 7149
+      },
+      {
+        "issue_attempt": 3088,
+        "pop": 3088,
+        "signal": 10444,
+        "release": 10454,
+        "raw_pop_to_release_ticks": 7366,
+        "known_fifo_head_at_or_after": 11460,
+        "after_independent_work_at_or_after": 31756,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "issue_attempt": 32065,
+        "pop": 32065,
+        "signal": 12555,
+        "release": 32067,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 32065,
+        "after_independent_work_at_or_after": 46301,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "issue_attempt": 46318,
+        "pop": 46318,
+        "signal": 13416,
+        "release": 46320,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 46318,
+        "after_independent_work_at_or_after": 59532,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "issue_attempt": 59562,
+        "pop": 59562,
+        "signal": 14234,
+        "release": 59564,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 59562,
+        "after_independent_work_at_or_after": 72862,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "issue_attempt": 72879,
+        "pop": 72879,
+        "signal": 15044,
+        "release": 72881,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 72879,
+        "after_independent_work_at_or_after": 86113,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "issue_attempt": 86143,
+        "pop": 86143,
+        "signal": 33914,
+        "release": 86145,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 86143,
+        "after_independent_work_at_or_after": 99439,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "issue_attempt": 99456,
+        "pop": 99456,
+        "signal": 48281,
+        "release": 99458,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 99456,
+        "after_independent_work_at_or_after": 112646,
+        "late_signal_after_known_work_ticks_upper": 0
+      }
+    ],
+    "AIV1": [
+      {
+        "issue_attempt": 2819,
+        "pop": 2819,
+        "signal": 9764,
+        "release": 9774,
+        "raw_pop_to_release_ticks": 6955,
+        "known_fifo_head_at_or_after": 2819,
+        "after_independent_work_at_or_after": 2819,
+        "late_signal_after_known_work_ticks_upper": 6945
+      },
+      {
+        "issue_attempt": 3157,
+        "pop": 3157,
+        "signal": 10445,
+        "release": 10455,
+        "raw_pop_to_release_ticks": 7298,
+        "known_fifo_head_at_or_after": 11560,
+        "after_independent_work_at_or_after": 31968,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "issue_attempt": 32277,
+        "pop": 32277,
+        "signal": 12556,
+        "release": 32279,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 32277,
+        "after_independent_work_at_or_after": 46694,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "issue_attempt": 46711,
+        "pop": 46711,
+        "signal": 13417,
+        "release": 46713,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 46711,
+        "after_independent_work_at_or_after": 59920,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "issue_attempt": 59950,
+        "pop": 59950,
+        "signal": 14235,
+        "release": 59952,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 59950,
+        "after_independent_work_at_or_after": 73270,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "issue_attempt": 73287,
+        "pop": 73287,
+        "signal": 15045,
+        "release": 73289,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 73287,
+        "after_independent_work_at_or_after": 86491,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "issue_attempt": 86521,
+        "pop": 86521,
+        "signal": 33915,
+        "release": 86523,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 86521,
+        "after_independent_work_at_or_after": 99866,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "issue_attempt": 99883,
+        "pop": 99883,
+        "signal": 48282,
+        "release": 99885,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 99883,
+        "after_independent_work_at_or_after": 113089,
+        "late_signal_after_known_work_ticks_upper": 0
+      }
+    ],
+    "AIC": [
+      {
+        "strip": 0,
+        "lane": 0,
+        "purpose": "reuse",
+        "issue_attempt": 12584,
+        "pop": 12584,
+        "signal": 11460,
+        "release": 12586,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 12584,
+        "after_independent_work_at_or_after": 13417,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "strip": 0,
+        "lane": 1,
+        "purpose": "reuse",
+        "issue_attempt": 12585,
+        "pop": 12585,
+        "signal": 11560,
+        "release": 12588,
+        "raw_pop_to_release_ticks": 3,
+        "known_fifo_head_at_or_after": 12586,
+        "after_independent_work_at_or_after": 13417,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "strip": 1,
+        "lane": 0,
+        "purpose": "reuse",
+        "issue_attempt": 13451,
+        "pop": 13451,
+        "signal": 12336,
+        "release": 13453,
+        "raw_pop_to_release_ticks": 2,
+        "known_fifo_head_at_or_after": 13451,
+        "after_independent_work_at_or_after": 14235,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "strip": 1,
+        "lane": 1,
+        "purpose": "reuse",
+        "issue_attempt": 13452,
+        "pop": 13452,
+        "signal": 12289,
+        "release": 13455,
+        "raw_pop_to_release_ticks": 3,
+        "known_fifo_head_at_or_after": 13453,
+        "after_independent_work_at_or_after": 14235,
+        "late_signal_after_known_work_ticks_upper": 0
+      },
+      {
+        "strip": 2,
+        "lane": 0,
+        "purpose": "reuse",
+        "issue_attempt": 14250,
+        "pop": 14250,
+        "signal": 32755,
+        "release": 32766,
+        "raw_pop_to_release_ticks": 18516,
+        "known_fifo_head_at_or_after": 14250,
+        "after_independent_work_at_or_after": 15045,
+        "late_signal_after_known_work_ticks_upper": 17710
+      },
+      {
+        "strip": 2,
+        "lane": 1,
+        "purpose": "reuse",
+        "issue_attempt": 14251,
+        "pop": 14251,
+        "signal": 33016,
+        "release": 33027,
+        "raw_pop_to_release_ticks": 18776,
+        "known_fifo_head_at_or_after": 32766,
+        "after_independent_work_at_or_after": 32766,
+        "late_signal_after_known_work_ticks_upper": 250
+      },
+      {
+        "strip": 3,
+        "lane": 0,
+        "purpose": "reuse",
+        "issue_attempt": 14290,
+        "pop": 14290,
+        "signal": 46979,
+        "release": 46990,
+        "raw_pop_to_release_ticks": 32700,
+        "known_fifo_head_at_or_after": 33027,
+        "after_independent_work_at_or_after": 33915,
+        "late_signal_after_known_work_ticks_upper": 13064
+      },
+      {
+        "strip": 3,
+        "lane": 1,
+        "purpose": "reuse",
+        "issue_attempt": 14291,
+        "pop": 14291,
+        "signal": 47402,
+        "release": 47413,
+        "raw_pop_to_release_ticks": 33122,
+        "known_fifo_head_at_or_after": 46990,
+        "after_independent_work_at_or_after": 46990,
+        "late_signal_after_known_work_ticks_upper": 412
+      },
+      {
+        "strip": 4,
+        "lane": 0,
+        "purpose": "final drain",
+        "issue_attempt": 14310,
+        "pop": 14310,
+        "signal": 60266,
+        "release": 60277,
+        "raw_pop_to_release_ticks": 45967,
+        "known_fifo_head_at_or_after": 47413,
+        "after_independent_work_at_or_after": 48282,
+        "late_signal_after_known_work_ticks_upper": 11984
+      },
+      {
+        "strip": 4,
+        "lane": 1,
+        "purpose": "final drain",
+        "issue_attempt": 14312,
+        "pop": 14312,
+        "signal": 60644,
+        "release": 60655,
+        "raw_pop_to_release_ticks": 46343,
+        "known_fifo_head_at_or_after": 60277,
+        "after_independent_work_at_or_after": 60277,
+        "late_signal_after_known_work_ticks_upper": 367
+      },
+      {
+        "strip": 5,
+        "lane": 0,
+        "purpose": "final drain",
+        "issue_attempt": 14314,
+        "pop": 14314,
+        "signal": 73572,
+        "release": 73583,
+        "raw_pop_to_release_ticks": 59269,
+        "known_fifo_head_at_or_after": 60655,
+        "after_independent_work_at_or_after": 60655,
+        "late_signal_after_known_work_ticks_upper": 12917
+      },
+      {
+        "strip": 5,
+        "lane": 1,
+        "purpose": "final drain",
+        "issue_attempt": 14315,
+        "pop": 14315,
+        "signal": 73994,
+        "release": 74005,
+        "raw_pop_to_release_ticks": 59690,
+        "known_fifo_head_at_or_after": 73583,
+        "after_independent_work_at_or_after": 73583,
+        "late_signal_after_known_work_ticks_upper": 411
+      },
+      {
+        "strip": 6,
+        "lane": 0,
+        "purpose": "final drain",
+        "issue_attempt": 14318,
+        "pop": 14318,
+        "signal": 86847,
+        "release": 86858,
+        "raw_pop_to_release_ticks": 72540,
+        "known_fifo_head_at_or_after": 74005,
+        "after_independent_work_at_or_after": 74005,
+        "late_signal_after_known_work_ticks_upper": 12842
+      },
+      {
+        "strip": 6,
+        "lane": 1,
+        "purpose": "final drain",
+        "issue_attempt": 14320,
+        "pop": 14320,
+        "signal": 87221,
+        "release": 87232,
+        "raw_pop_to_release_ticks": 72912,
+        "known_fifo_head_at_or_after": 86858,
+        "after_independent_work_at_or_after": 86858,
+        "late_signal_after_known_work_ticks_upper": 363
+      },
+      {
+        "strip": 7,
+        "lane": 0,
+        "purpose": "final drain",
+        "issue_attempt": 14322,
+        "pop": 14322,
+        "signal": 100123,
+        "release": 100134,
+        "raw_pop_to_release_ticks": 85812,
+        "known_fifo_head_at_or_after": 87232,
+        "after_independent_work_at_or_after": 87232,
+        "late_signal_after_known_work_ticks_upper": 12891
+      },
+      {
+        "strip": 7,
+        "lane": 1,
+        "purpose": "final drain",
+        "issue_attempt": 14323,
+        "pop": 14323,
+        "signal": 100580,
+        "release": 100591,
+        "raw_pop_to_release_ticks": 86268,
+        "known_fifo_head_at_or_after": 100134,
+        "after_independent_work_at_or_after": 100134,
+        "late_signal_after_known_work_ticks_upper": 446
+      }
+    ]
+  },
+  "fix_ring_handoff_dependencies": [
+    {
+      "rotation_strip": 4,
+      "prior_slot_epoch": 0,
+      "prior_independent_work_done": 13417,
+      "both_readers_acknowledged": 12588,
+      "bridge_set": {
+        "isa_offset": "0x300",
+        "id": 4516,
+        "opcode": "SET_FLAG",
+        "first_issue_attempt": 12586,
+        "popped": 12586,
+        "retired": 13262,
+        "operands": "PIPE:MTE2, TRIGGER PIPE:FIXP, FLAG ID:0, #V:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "bridge_wait": {
+        "isa_offset": "0x31c",
+        "id": 4525,
+        "opcode": "WAIT_FLAG",
+        "first_issue_attempt": 12589,
+        "popped": 12589,
+        "retired": 13263,
+        "operands": "PIPE:MTE2, TRIGGER PIPE:FIXP, FLAG ID:0, #V:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "positive_dependency_gap_before_ack_ticks": 0
+    },
+    {
+      "rotation_strip": 5,
+      "prior_slot_epoch": 1,
+      "prior_independent_work_done": 14235,
+      "both_readers_acknowledged": 13455,
+      "bridge_set": {
+        "isa_offset": "0x48c",
+        "id": 6182,
+        "opcode": "SET_FLAG",
+        "first_issue_attempt": 13453,
+        "popped": 13453,
+        "retired": 14154,
+        "operands": "PIPE:MTE2, TRIGGER PIPE:FIXP, FLAG ID:0x1, #V:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "bridge_wait": {
+        "isa_offset": "0x4b0",
+        "id": 6191,
+        "opcode": "WAIT_FLAG",
+        "first_issue_attempt": 13457,
+        "popped": 13457,
+        "retired": 14155,
+        "operands": "PIPE:MTE2, TRIGGER PIPE:FIXP, FLAG ID:0x1, #V:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "positive_dependency_gap_before_ack_ticks": 0
+    },
+    {
+      "rotation_strip": 6,
+      "prior_slot_epoch": 2,
+      "prior_independent_work_done": 15045,
+      "both_readers_acknowledged": 33027,
+      "bridge_set": {
+        "isa_offset": "0x300",
+        "id": 9422,
+        "opcode": "SET_FLAG",
+        "first_issue_attempt": 14252,
+        "popped": 14252,
+        "retired": 33027,
+        "operands": "PIPE:MTE2, TRIGGER PIPE:FIXP, FLAG ID:0x2, #V:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "bridge_wait": {
+        "isa_offset": "0x31c",
+        "id": 9436,
+        "opcode": "WAIT_FLAG",
+        "first_issue_attempt": 14255,
+        "popped": 14255,
+        "retired": 33027,
+        "operands": "PIPE:MTE2, TRIGGER PIPE:FIXP, FLAG ID:0x2, #V:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "positive_dependency_gap_before_ack_ticks": 17982
+    },
+    {
+      "rotation_strip": 7,
+      "prior_slot_epoch": 3,
+      "prior_independent_work_done": 33915,
+      "both_readers_acknowledged": 47413,
+      "bridge_set": {
+        "isa_offset": "0x66c",
+        "id": 9611,
+        "opcode": "SET_FLAG",
+        "first_issue_attempt": 14294,
+        "popped": 14294,
+        "retired": 47413,
+        "operands": "PIPE:MTE2, TRIGGER PIPE:FIXP, FLAG ID:0x3, #V:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "bridge_wait": {
+        "isa_offset": "0x684",
+        "id": 9628,
+        "opcode": "WAIT_FLAG",
+        "first_issue_attempt": 14297,
+        "popped": 14297,
+        "retired": 47413,
+        "operands": "PIPE:MTE2, TRIGGER PIPE:FIXP, FLAG ID:0x3, #V:0, ",
+        "ccu_vf_dispatch": null,
+        "model_reported_vf_real_ticks": null
+      },
+      "positive_dependency_gap_before_ack_ticks": 13498
+    }
+  ],
+  "pi_cold": [
+    {
+      "isa_offset": "0x25c",
+      "id": 907,
+      "opcode": "MOV_OUT_TO_L1_MULTI_DN2NZ",
+      "first_issue_attempt": 2781,
+      "popped": 2782,
+      "retired": 4434,
+      "operands": "Src:OUT, Dst:L1, XD:X7=0, XN:X2=0x164b7e000, XM:X4=0x40000000000800, XT:X16=0x100, Dtype:B16, Id:907 id: 15",
+      "ccu_vf_dispatch": null,
+      "model_reported_vf_real_ticks": null
+    },
+    {
+      "isa_offset": "0x268",
+      "id": 914,
+      "opcode": "MOV_OUT_TO_L1_MULTI_DN2NZ",
+      "first_issue_attempt": 2782,
+      "popped": 2785,
+      "retired": 5506,
+      "operands": "Src:OUT, Dst:L1, XD:X8=0x8000, XN:X6=0x164b86000, XM:X4=0x40000000000800, XT:X16=0x100, Dtype:B16, Id:914 id: 17",
+      "ccu_vf_dispatch": null,
+      "model_reported_vf_real_ticks": null
+    },
+    {
+      "isa_offset": "0x278",
+      "id": 922,
+      "opcode": "MOV_OUT_TO_L1_MULTI_DN2NZ",
+      "first_issue_attempt": 2784,
+      "popped": 2787,
+      "retired": 6628,
+      "operands": "Src:OUT, Dst:L1, XD:X8=0x10000, XN:X6=0x164b8e000, XM:X4=0x40000000000800, XT:X16=0x100, Dtype:B16, Id:922 id: 19",
+      "ccu_vf_dispatch": null,
+      "model_reported_vf_real_ticks": null
+    },
+    {
+      "isa_offset": "0x288",
+      "id": 928,
+      "opcode": "MOV_OUT_TO_L1_MULTI_DN2NZ",
+      "first_issue_attempt": 2786,
+      "popped": 2923,
+      "retired": 7744,
+      "operands": "Src:OUT, Dst:L1, XD:X0=0x18000, XN:X2=0x164b96000, XM:X4=0x40000000000800, XT:X16=0x100, Dtype:B16, Id:928 id: 22",
+      "ccu_vf_dispatch": null,
+      "model_reported_vf_real_ticks": null
+    }
+  ],
+  "last_aic_ready": 48282,
+  "aic_join": [
+    {
+      "isa_offset": "0x764",
+      "id": 9827,
+      "opcode": "SET_FLAG",
+      "first_issue_attempt": 48281,
+      "popped": 48281,
+      "retired": 100593,
+      "operands": "PIPE:MTE2, TRIGGER PIPE:SCALAR, FLAG ID:0x3, #V:0, ",
+      "ccu_vf_dispatch": null,
+      "model_reported_vf_real_ticks": null
+    },
+    {
+      "isa_offset": "0x768",
+      "id": 9828,
+      "opcode": "WAIT_FLAG",
+      "first_issue_attempt": 48282,
+      "popped": 100594,
+      "retired": 100594,
+      "operands": "PIPE:MTE2, TRIGGER PIPE:SCALAR, FLAG ID:0x3, #V:0, ",
+      "ccu_vf_dispatch": null,
+      "model_reported_vf_real_ticks": null
+    }
+  ],
+  "last_dual_label": [
+    32862,
+    47296,
+    60381,
+    73800,
+    87040,
+    100405,
+    113548,
+    127976
+  ],
+  "label_cadence": [
+    14434,
+    13085,
+    13419,
+    13240,
+    13365,
+    13143,
+    14428
+  ],
+  "last_raw_retired": 14154,
+  "first_ready": 9763,
+  "notes": "Frame duration and overlap use clipped DMA-pop to retirement start bounds. RVECEX counts are distinct nonmasked retirement ticks inside frame envelopes. Wait exposure gives lane-local readiness upper bounds, not end-to-end delay. ACKs and terminal scalar joins remain separate from label completion."
+}

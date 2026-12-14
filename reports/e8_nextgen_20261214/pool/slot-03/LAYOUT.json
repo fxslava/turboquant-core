@@ -1,0 +1,35 @@
+{
+  "scope": "host register and byte-layout replay, no modeled device semantics",
+  "slots": [
+    0,
+    1
+  ],
+  "lanes": [
+    0,
+    1
+  ],
+  "passed": true,
+  "swapped_lane_control": "detected",
+  "padding": "0x5A retained outside two active lane halves",
+  "labels": 4096,
+  "label_mismatches": 0,
+  "channel_mismatches": 0,
+  "fp32_matmul": "host NumPy",
+  "whole_matrix_vs_strip_numpy": {
+    "max_projected_dot_abs_delta": 2.86102294921875e-06,
+    "nonidentical_values": 9703,
+    "winner_changes": 0
+  },
+  "per_batch": {
+    "interleave": 12,
+    "deinterleave": 32
+  },
+  "elf_sha256": "0dd516e98b437ea8977bced062eedfac59df71f86e2c0cab8be7fd49f0e9d3d2",
+  "vf_maxima": {
+    "arg_bytes": 0,
+    "stack_bytes": 0,
+    "vreg": 26,
+    "maskreg": 8
+  },
+  "elapsed_host_seconds": 0.5005763349998915
+}

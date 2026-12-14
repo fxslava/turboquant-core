@@ -1,0 +1,87 @@
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- System processor: x86_64
+-- CMAKE_ASC_COMPILER: /usr/local/Ascend/cann-9.2.1/bin/bisheng
+-- ASCEND_CANN_PACKAGE_LINUX_PATH: /usr/local/Ascend/cann-9.2.1/x86_64-linux
+-- CMAKE_ASC_LLD_LINKER: /usr/local/Ascend/cann-9.2.1/x86_64-linux/ccec_compiler/bin/ld.lld
+-- ASC Simulator enabled: /usr/local/Ascend/cann-9.2.1/tools/simulator/dav_3510/lib
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /build/cmake
+[ 50%] Building ASC object CMakeFiles/e8_candidate.dir/tests/sim/kernel/e8_pipeline.cpp.o
+[BISHENG] SIMD VF Function properties for _ZN9e8_vectorL10SnapshotVFEPU3AS6fS1_.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 1, MaskReg(PReg) number: 1
+[BISHENG] SIMD VF Function properties for _ZN11e8_producerL17NormalizeScheduleEPU3AS6fS1_S1_S1_.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 21, MaskReg(PReg) number: 8
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread.1: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread.10: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread.11: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN9e8_vectorL10SnapshotVFEPU3AS6fS1_.vector.thread.1: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 1, MaskReg(PReg) number: 1
+[BISHENG] SIMD VF Function properties for _ZN11e8_producerL17NormalizeScheduleEPU3AS6fS1_S1_S1_.vector.thread.1: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 21, MaskReg(PReg) number: 8
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj1EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj1EEEEEvPU3AS6hj.vector.thread.1: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj1EEEEEvPU3AS6hj.vector.thread.2: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj1EEEEEvPU3AS6hj.vector.thread.3: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN9e8_vectorL10SnapshotVFEPU3AS6fS1_.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 1, MaskReg(PReg) number: 1
+[BISHENG] SIMD VF Function properties for _ZN11e8_producerL17NormalizeScheduleEPU3AS6fS1_S1_S1_.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 21, MaskReg(PReg) number: 8
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread.1: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread.10: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread.11: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN9e8_vectorL10SnapshotVFEPU3AS6fS1_.vector.thread.1: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 1, MaskReg(PReg) number: 1
+[BISHENG] SIMD VF Function properties for _ZN11e8_producerL17NormalizeScheduleEPU3AS6fS1_S1_S1_.vector.thread.1: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 21, MaskReg(PReg) number: 8
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj1EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj1EEEEEvPU3AS6hj.vector.thread.1: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj1EEEEEvPU3AS6hj.vector.thread.2: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj1EEEEEvPU3AS6hj.vector.thread.3: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN9e8_vectorL10SnapshotVFEPU3AS6fS1_.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 1, MaskReg(PReg) number: 1
+[BISHENG] SIMD VF Function properties for _ZN11e8_producerL17NormalizeScheduleEPU3AS6fS1_S1_S1_.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 21, MaskReg(PReg) number: 8
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread.1: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread.10: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL11CanonicalVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 17, MaskReg(PReg) number: 2
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL6MipsVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6h.vector.thread: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 20, MaskReg(PReg) number: 3
+[BISHENG] SIMD VF Function properties for _ZN12e8_fullorbitL15RestoreLookupVFIN15e8_wave5_vector6LayoutILj0EEEEEvPU3AS6hj.vector.thread.11: Total stack argument size: 0 bytes, Stack size: 0 bytes, VReg number: 16, MaskReg(PReg) number: 2
+[100%] Linking ASC shared library lib/libe8_candidate.so
+[100%] Built target e8_candidate

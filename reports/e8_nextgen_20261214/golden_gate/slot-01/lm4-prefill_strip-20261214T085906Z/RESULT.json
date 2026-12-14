@@ -1,0 +1,14 @@
+{
+  "suite": "prefill_strip",
+  "exit": 0,
+  "status": "PASS",
+  "elf": "41ab668875d4b62210e24e10b124e73006e26f4c3f03c969963dc6c142f79215",
+  "wall_s": 88.318827038,
+  "summary": [
+    "51:   key cache                     1179648/1179648 bytes bit-exact",
+    "51:   value cache                   1179648/1179648 bytes bit-exact",
+    "51:   scale cache                     18424/18432 floats bit-exact, plus 8 zero-row floats at the diagnosed 2^-6 vs 1.0 convention",
+    "51: PASS prefill (strip): the kernel's cache image is bit-identical to the PyTorch golden's, including every unwritten page's guard fill, except the named zero-row scale convention counted above",
+    "51: [INFO] Total tick: 21727"
+  ]
+}

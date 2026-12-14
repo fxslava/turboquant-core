@@ -1,0 +1,55 @@
+PHASE oracle_prepare_begin steady_seconds=654.914310107
+PHASE oracle_prepare_end steady_seconds=654.915799686
+PHASE runtime_setup_begin steady_seconds=654.915830885
+[DRVSTUB_LOG] driver_api.c:2277 halGetSocVersion:halGetSocVersion soc_version:Ascend950PR_9589
+[DRVSTUB_LOG] driver_api.c:2277 halGetSocVersion:halGetSocVersion soc_version:Ascend950PR_9589
+[INFO] Config file is found, path is /usr/local/Ascend/cann-9.2.1/x86_64-linux/simulator/dav_3510/lib/config_stars.json.
+[FuncCache]: size:0x20000, line_size:128, way_num:16, line_num:1024, idx_num:64
+             idx_lsb:7, idx_mask:0x3f, tag_lsb:13, tag_mask:0xffffffffffffffff, ofst_mask:0x7f
+
+[TmSim]: Run in serial mode.
+[INFO] Config file [config.json] from model dynamic library path. Path: /usr/local/Ascend/cann-9.2.1/x86_64-linux/simulator/dav_3510/lib/config.json
+[INFO] Setting AIC_WRAP per chip to: 1
+[INFO] AicWrapper attach AIC 0, num_vec_core=2, num_subcore=3
+[INFO] Chip 0 AIC / Scheduler / Soc periods: 200.0000 / 200.0000 / 105.0000
+[INFO] chip 0 die 0 device created
+================================================================================
+>>>>                                                                        
+>>>>                             " PEM MODEL "                                
+>>>>             Total no. of 1 chip(s) Model Init Success!                
+>>>>                                                                        
+================================================================================
+[INFO] Model Start Time: 2026-12-14 07:51:53
+[DRVSTUB_LOG] driver_api.c:521 sendSwapBuf:swapbuf_base_addr:10000000
+[DRVSTUB_LOG] driver_api.c:522 sendSwapBuf:sq:0 swapbuf_addr:10000000
+[DRVSTUB_LOG] driver_api.c:521 sendSwapBuf:swapbuf_base_addr:10000000
+[DRVSTUB_LOG] driver_api.c:522 sendSwapBuf:sq:1 swapbuf_addr:10000040
+[DRVSTUB_LOG] driver_api.c:2277 halGetSocVersion:halGetSocVersion soc_version:Ascend950PR_9589
+[DRVSTUB_LOG] driver_api.c:2277 halGetSocVersion:halGetSocVersion soc_version:Ascend950PR_9589
+[DRVSTUB_LOG] driver_api.c:521 sendSwapBuf:swapbuf_base_addr:10000000
+[DRVSTUB_LOG] driver_api.c:522 sendSwapBuf:sq:2 swapbuf_addr:10000080
+[DRVSTUB_LOG] driver_api.c:2277 halGetSocVersion:halGetSocVersion soc_version:Ascend950PR_9589
+PHASE runtime_setup_end steady_seconds=655.062091594
+PHASE launch steady_seconds=655.062263792
+PHASE device_measurement_begin steady_seconds=655.067783609
+PHASE device_measurement_end steady_seconds=661.199078783
+PHASE copyout_teardown_begin steady_seconds=661.199268587
+[INFO] Model Stop Time: 2026-12-14 07:51:59
+Model RUN TIME: 6188.72 ms
+[INFO] Total tick: 20821
+[INFO] Model stopped successfully.
+FINALIZED {"destroyStream":0,"resetDevice":0,"finalize":0}
+PHASE postclose_output_verification_begin steady_seconds=661.229151936
+FINALIZED_ROLE {"block":0,"role":0,"start":1891,"done":9277}
+FINALIZED_ROLE {"block":0,"role":1,"start":1840,"done":18464}
+FINALIZED_ROLE {"block":0,"role":2,"start":1785,"done":18618}
+FINALIZED_GROUP {"block":0,"start":1785,"done":18618,"span":16833}
+PHASE postclose_output_verification_end steady_seconds=661.229918350
+PHASE copyout_teardown_end steady_seconds=661.229956950
+PHASE postverify_begin steady_seconds=661.229961751
+PHASE postverify_end steady_seconds=661.230077753
+E8_DIRECT {"ring_slots":0,"blocks_per_strip":512,"strips":1,"workspace_bytes":0,"aux_bytes":13824,"launch_blocks":1,"diagnostic_bytes":384}
+WAVE5_GRID {"enabled":0,"launch_blocks":1,"diagnostic_bytes":384,"complete_roles":3}
+WAVE5_FULL_COMPLETE {"completed":true,"strips":1,"rows":16,"labels":512,"sigma":16,"cosine":1,"max_row_relative_l2":0,"label_mismatches":0,"sigma_bit_mismatches":0,"guard_errors":0,"exception_count":0}
+WAVE5_FINALIZED_TICKS {"active_core_ticks":16833,"earliest_role_start":1785,"latest_role_done":18618,"scope":"role_envelope_not_engine_utilization"}
+{"shared_outer": "PASS", "child_exit": 0, "container": "e8-wave4-slot01-run-polish-drain-n1-trace-20261214t075152z", "errors": [], "wall_seconds": 7.765447737000045}

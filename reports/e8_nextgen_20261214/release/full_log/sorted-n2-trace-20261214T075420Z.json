@@ -1,0 +1,2365 @@
+{
+ "name": "sorted",
+ "n": 2,
+ "case": "archive",
+ "block": 0,
+ "receipt": "/mnt/c/Ascend/turboquant-core/reports/e8_nextgen_20261214/polish/results/sorted/sorted-n2-trace-20261214T075420Z/RESULT.json",
+ "aic": {
+  "issue_attempts": 12807,
+  "issue_unique": {
+   "MOV_XD_SPR": 14,
+   "MOVK": 42,
+   "DC_PRELOAD_XN_IMM": 2,
+   "MOV_XD_IMM": 79,
+   "ADD": 26,
+   "SHR": 2,
+   "AND": 4,
+   "ADD_IMM": 6,
+   "SHL": 3,
+   "MADD": 2,
+   "LD_XD_XN_IMM": 3,
+   "CMP": 9,
+   "JUMPC": 9,
+   "JUMP": 6,
+   "LDP_XI_XJ_XN": 2,
+   "MOV_XD_XN": 1,
+   "ZEROEXT": 4,
+   "SUB_IMM": 2,
+   "SBITSET": 4,
+   "MOV_SPR_XN": 13,
+   "ST_XD_XN_IMM": 1,
+   "OR": 1,
+   "MOV_OUT_TO_L1_MULTI_DN2NZ": 4,
+   "SET_FLAG": 40,
+   "WAIT_FLAG": 40,
+   "MOV_OUT_TO_L1_MULTI_ND2NZ": 2,
+   "LOAD_2Dv2": 10,
+   "MMAD": 8,
+   "WAIT_FLAG_DEV": 3,
+   "FIX_L0C_TO_DST": 2,
+   "SET_CROSS_CORE": 2,
+   "STP_XI_XJ_XN": 3,
+   "NEG": 1,
+   "DCCI": 2,
+   "END": 1
+  },
+  "execute_unique": {
+   "MOV_XD_SPR": 14,
+   "MOVK": 42,
+   "DC_PRELOAD_XN_IMM": 2,
+   "MOV_XD_IMM": 79,
+   "ADD": 26,
+   "SHR": 2,
+   "AND": 4,
+   "ADD_IMM": 6,
+   "SHL": 3,
+   "MADD": 2,
+   "LD_XD_XN_IMM": 3,
+   "CMP": 9,
+   "LDP_XI_XJ_XN": 2,
+   "MOV_XD_XN": 1,
+   "ZEROEXT": 4,
+   "SUB_IMM": 2,
+   "SBITSET": 4,
+   "ST_XD_XN_IMM": 1,
+   "OR": 1,
+   "MOV_SPR_XN": 1,
+   "STP_XI_XJ_XN": 3,
+   "NEG": 1
+  },
+  "popped": {
+   "SCALAR MOV_XD_SPR": 14,
+   "SCALAR MOVK": 42,
+   "SCALAR DC_PRELOAD_XN_IMM": 2,
+   "SCALAR MOV_XD_IMM": 79,
+   "SCALAR ADD": 26,
+   "SCALAR SHR": 2,
+   "SCALAR AND": 4,
+   "SCALAR ADD_IMM": 6,
+   "SCALAR SHL": 3,
+   "SCALAR MADD": 2,
+   "SCALAR LD_XD_XN_IMM": 3,
+   "SCALAR CMP": 9,
+   "FLOWCTRL JUMPC": 9,
+   "FLOWCTRL JUMP": 6,
+   "SCALAR LDP_XI_XJ_XN": 2,
+   "SCALAR MOV_XD_XN": 1,
+   "SCALAR ZEROEXT": 4,
+   "SCALAR SUB_IMM": 2,
+   "SCALAR SBITSET": 4,
+   "SCALAR MOV_SPR_XN": 4,
+   "SCALAR ST_XD_XN_IMM": 1,
+   "SCALAR OR": 1,
+   "MTE1 MOV_SPR_XN": 1,
+   "MTE2 MOV_SPR_XN": 7,
+   "MTE2 MOV_OUT_TO_L1_MULTI_DN2NZ": 4,
+   "MTE1 SET_FLAG": 15,
+   "CUBE SET_FLAG": 17,
+   "FIXP SET_FLAG": 5,
+   "MTE2 WAIT_FLAG": 4,
+   "MTE2 SET_FLAG": 3,
+   "MTE1 WAIT_FLAG": 16,
+   "CUBE WAIT_FLAG": 15,
+   "FLOWCTRL WAIT_FLAG_DEV": 3,
+   "FIXP WAIT_FLAG": 2,
+   "FLOWCTRL SET_CROSS_CORE": 2,
+   "MTE2 MOV_OUT_TO_L1_MULTI_ND2NZ": 2,
+   "MTE1 LOAD_2Dv2": 10,
+   "CUBE MMAD": 8,
+   "FIXP MOV_SPR_XN": 2,
+   "FIXP FIX_L0C_TO_DST": 2,
+   "SCALAR WAIT_FLAG": 3,
+   "SCALAR STP_XI_XJ_XN": 3,
+   "SCALAR NEG": 1,
+   "FLOWCTRL DCCI": 2,
+   "FLOWCTRL END": 1
+  },
+  "retired": {
+   "SCALAR MOV_XD_SPR": 14,
+   "SCALAR MOVK": 42,
+   "SCALAR MOV_XD_IMM": 79,
+   "SCALAR ADD": 26,
+   "SCALAR SHR": 2,
+   "SCALAR AND": 4,
+   "SCALAR ADD_IMM": 6,
+   "SCALAR SHL": 3,
+   "SCALAR MADD": 2,
+   "SCALAR DC_PRELOAD_XN_IMM": 2,
+   "FLOWCTRL JUMPC": 9,
+   "SCALAR LD_XD_XN_IMM": 3,
+   "SCALAR CMP": 9,
+   "FLOWCTRL JUMP": 6,
+   "SCALAR LDP_XI_XJ_XN": 2,
+   "SCALAR MOV_XD_XN": 1,
+   "SCALAR ZEROEXT": 4,
+   "SCALAR SUB_IMM": 2,
+   "SCALAR SBITSET": 4,
+   "SCALAR MOV_SPR_XN": 4,
+   "SCALAR OR": 1,
+   "MTE1 MOV_SPR_XN": 1,
+   "MTE2 MOV_SPR_XN": 7,
+   "MTE1 SET_FLAG": 15,
+   "CUBE SET_FLAG": 17,
+   "FIXP SET_FLAG": 5,
+   "SCALAR ST_XD_XN_IMM": 1,
+   "MTE1 WAIT_FLAG": 16,
+   "CUBE WAIT_FLAG": 15,
+   "FLOWCTRL WAIT_FLAG_DEV": 3,
+   "MTE2 WAIT_FLAG": 4,
+   "MTE2 MOV_OUT_TO_L1_MULTI_DN2NZ": 4,
+   "MTE2 SET_FLAG": 3,
+   "MTE2 MOV_OUT_TO_L1_MULTI_ND2NZ": 2,
+   "MTE1 LOAD_2Dv2": 10,
+   "CUBE MMAD": 8,
+   "FIXP WAIT_FLAG": 2,
+   "FIXP MOV_SPR_XN": 2,
+   "FLOWCTRL SET_CROSS_CORE": 2,
+   "FIXP FIX_L0C_TO_DST": 2,
+   "SCALAR WAIT_FLAG": 3,
+   "FLOWCTRL END": 1,
+   "SCALAR NEG": 1,
+   "SCALAR STP_XI_XJ_XN": 3,
+   "FLOWCTRL DCCI": 2
+  },
+  "local": {
+   "CUBE-FIXP-0": [
+    [
+     0,
+     2106,
+     8829,
+     2109,
+     8830
+    ]
+   ],
+   "CUBE-FIXP-1": [
+    [
+     0,
+     8343,
+     9378,
+     8344,
+     9379
+    ]
+   ],
+   "CUBE-MTE1-0": [
+    [
+     0,
+     2054,
+     2054,
+     2078,
+     2079
+    ],
+    [
+     1,
+     2105,
+     8829,
+     8415,
+     9123
+    ]
+   ],
+   "CUBE-MTE1-1": [
+    [
+     0,
+     2070,
+     2070,
+     3828,
+     8576
+    ],
+    [
+     1,
+     8342,
+     9378,
+     8486,
+     9379
+    ]
+   ],
+   "CUBE-MTE1-2": [
+    [
+     0,
+     2056,
+     2056,
+     2086,
+     8134
+    ],
+    [
+     1,
+     2093,
+     8429,
+     2094,
+     8430
+    ],
+    [
+     2,
+     2102,
+     8701,
+     3836,
+     8702
+    ],
+    [
+     3,
+     6086,
+     8991,
+     6087,
+     8992
+    ],
+    [
+     4,
+     8196,
+     9249,
+     8488,
+     9380
+    ]
+   ],
+   "CUBE-MTE1-3": [
+    [
+     0,
+     2057,
+     2057,
+     2088,
+     8136
+    ],
+    [
+     1,
+     2097,
+     8573,
+     2098,
+     8574
+    ],
+    [
+     2,
+     2104,
+     8829,
+     3840,
+     8830
+    ],
+    [
+     3,
+     6092,
+     9120,
+     6093,
+     9121
+    ],
+    [
+     4,
+     8341,
+     9378,
+     8489,
+     9381
+    ]
+   ],
+   "CUBE-SCALAR-0": [
+    [
+     0,
+     8613,
+     9677,
+     9678,
+     9678
+    ]
+   ],
+   "FIXP-CUBE-0": [
+    [
+     0,
+     2055,
+     2055,
+     2083,
+     2084
+    ],
+    [
+     1,
+     2113,
+     8947,
+     8484,
+     9353
+    ]
+   ],
+   "FIXP-CUBE-1": [
+    [
+     0,
+     2071,
+     2071,
+     3833,
+     8804
+    ],
+    [
+     1,
+     8350,
+     9675,
+     8487,
+     9676
+    ]
+   ],
+   "FIXP-SCALAR-0": [
+    [
+     0,
+     9681,
+     18048,
+     18049,
+     18049
+    ]
+   ],
+   "MTE1-CUBE-0": [
+    [
+     0,
+     2082,
+     8194,
+     2084,
+     8195
+    ],
+    [
+     1,
+     8490,
+     9381,
+     8612,
+     9677
+    ]
+   ],
+   "MTE1-CUBE-1": [
+    [
+     0,
+     3832,
+     8772,
+     3835,
+     8805
+    ]
+   ],
+   "MTE1-CUBE-2": [
+    [
+     0,
+     2087,
+     8338,
+     2092,
+     8339
+    ],
+    [
+     1,
+     2095,
+     8610,
+     2100,
+     8611
+    ],
+    [
+     2,
+     3838,
+     8900,
+     6084,
+     8901
+    ],
+    [
+     3,
+     6089,
+     9158,
+     6095,
+     9159
+    ]
+   ],
+   "MTE1-CUBE-3": [
+    [
+     0,
+     2090,
+     8482,
+     2096,
+     8483
+    ],
+    [
+     1,
+     2099,
+     8738,
+     2103,
+     8739
+    ],
+    [
+     2,
+     6083,
+     9029,
+     6090,
+     9030
+    ],
+    [
+     3,
+     6094,
+     9287,
+     8340,
+     9288
+    ]
+   ],
+   "MTE1-MTE2-0": [
+    [
+     0,
+     2053,
+     2053,
+     2059,
+     2255
+    ],
+    [
+     1,
+     2081,
+     8194,
+     8414,
+     8415
+    ]
+   ],
+   "MTE1-MTE2-1": [
+    [
+     0,
+     2069,
+     2069,
+     2072,
+     3296
+    ],
+    [
+     1,
+     3831,
+     8772,
+     8485,
+     8773
+    ]
+   ],
+   "MTE2-MTE1-0": [
+    [
+     0,
+     2063,
+     8131,
+     2080,
+     8132
+    ]
+   ],
+   "MTE2-MTE1-1": [
+    [
+     0,
+     2076,
+     8403,
+     3830,
+     8577
+    ]
+   ],
+   "MTE2-SCALAR-0": [
+    [
+     0,
+     9679,
+     9679,
+     9680,
+     9680
+    ]
+   ]
+  },
+  "cross": {
+   "0x821": [
+    [],
+    []
+   ],
+   "0x921": [
+    [
+     2114,
+     8412
+    ],
+    [
+     8947,
+     9675
+    ]
+   ],
+   "0xa21": [
+    [],
+    []
+   ],
+   "0x8": [
+    [
+     2107
+    ],
+    [
+     2107
+    ]
+   ],
+   "0x9": [
+    [],
+    []
+   ],
+   "0xa": [
+    [
+     8345,
+     8413
+    ],
+    [
+     9558,
+     18048
+    ]
+   ]
+  },
+  "spans": {
+   "MTE1": [
+    [
+     8133,
+     8194
+    ],
+    [
+     8135,
+     8338
+    ],
+    [
+     8137,
+     8482
+    ],
+    [
+     8431,
+     8610
+    ],
+    [
+     8575,
+     8738
+    ],
+    [
+     8578,
+     8772
+    ],
+    [
+     8703,
+     8900
+    ],
+    [
+     8831,
+     9029
+    ],
+    [
+     8993,
+     9158
+    ],
+    [
+     9122,
+     9287
+    ]
+   ],
+   "CUBE": [
+    [
+     8340,
+     8429
+    ],
+    [
+     8484,
+     8573
+    ],
+    [
+     8612,
+     8701
+    ],
+    [
+     8740,
+     8829
+    ],
+    [
+     8902,
+     8991
+    ],
+    [
+     9031,
+     9120
+    ],
+    [
+     9160,
+     9249
+    ],
+    [
+     9289,
+     9378
+    ]
+   ],
+   "FIXP": [
+    [
+     8832,
+     8947
+    ],
+    [
+     9560,
+     9675
+    ]
+   ]
+  },
+  "end": 18055,
+  "dsb": [],
+  "dma": []
+ },
+ "aiv": [
+  {
+   "issue_attempts": 24226,
+   "issue_unique": {
+    "MOV_XD_SPR": 54,
+    "MOVK": 263,
+    "DC_PRELOAD_XN_IMM": 2,
+    "MOV_XD_IMM": 507,
+    "ADD": 48,
+    "SHR": 4,
+    "AND": 20,
+    "ADD_IMM": 10,
+    "SHL": 53,
+    "MADD": 2,
+    "LDP_XI_XJ_XN": 4,
+    "LD_XD_XN_IMM": 190,
+    "CMP": 14,
+    "JUMPC": 12,
+    "JUMP": 6,
+    "MOV_XD_XN": 46,
+    "ZEROEXT": 5,
+    "SUB_IMM": 2,
+    "MUL": 1,
+    "ST_XD_XN_IMM": 158,
+    "SEL": 2,
+    "SBITSET": 4,
+    "MOV_SPR_XN": 6,
+    "OR": 7,
+    "NEG": 5,
+    "MOVEMASK": 2,
+    "ST_XD_XN": 2,
+    "STP_XI_XJ_XN": 4,
+    "DCCI": 3,
+    "MOV_SRC_TO_DST_ALIGNv2": 6,
+    "SET_FLAG": 45,
+    "SET_CROSS_CORE": 3,
+    "WAIT_FLAG": 45,
+    "WAIT_FLAG_DEV": 2,
+    "INSERT_XD_XN": 204,
+    "PUSH_PB": 138,
+    "NOP": 72,
+    "VF": 36,
+    "DSB": 36,
+    "END": 1
+   },
+   "execute_unique": {
+    "MOV_XD_SPR": 54,
+    "MOVK": 263,
+    "DC_PRELOAD_XN_IMM": 2,
+    "MOV_XD_IMM": 507,
+    "ADD": 48,
+    "SHR": 4,
+    "AND": 20,
+    "ADD_IMM": 10,
+    "SHL": 53,
+    "MADD": 2,
+    "LDP_XI_XJ_XN": 4,
+    "LD_XD_XN_IMM": 190,
+    "CMP": 14,
+    "MOV_XD_XN": 46,
+    "ZEROEXT": 5,
+    "SUB_IMM": 2,
+    "MUL": 1,
+    "ST_XD_XN_IMM": 158,
+    "SEL": 2,
+    "SBITSET": 4,
+    "OR": 7,
+    "NEG": 5,
+    "MOV_SPR_XN": 1,
+    "ST_XD_XN": 2,
+    "STP_XI_XJ_XN": 4,
+    "INSERT_XD_XN": 204
+   },
+   "popped": {
+    "SCALAR MOV_XD_SPR": 54,
+    "SCALAR MOVK": 263,
+    "SCALAR DC_PRELOAD_XN_IMM": 2,
+    "SCALAR MOV_XD_IMM": 507,
+    "SCALAR ADD": 48,
+    "SCALAR SHR": 4,
+    "SCALAR AND": 20,
+    "SCALAR ADD_IMM": 10,
+    "SCALAR SHL": 53,
+    "SCALAR MADD": 2,
+    "SCALAR LDP_XI_XJ_XN": 4,
+    "SCALAR LD_XD_XN_IMM": 190,
+    "SCALAR CMP": 14,
+    "FLOWCTRL JUMPC": 12,
+    "FLOWCTRL JUMP": 6,
+    "SCALAR MOV_XD_XN": 46,
+    "SCALAR ZEROEXT": 5,
+    "SCALAR SUB_IMM": 2,
+    "SCALAR MUL": 1,
+    "SCALAR ST_XD_XN_IMM": 158,
+    "SCALAR SEL": 2,
+    "SCALAR SBITSET": 4,
+    "SCALAR MOV_SPR_XN": 4,
+    "SCALAR OR": 7,
+    "SCALAR NEG": 5,
+    "PUSHQ MOVEMASK": 2,
+    "MTE3 MOV_SPR_XN": 1,
+    "MTE2 MOV_SPR_XN": 1,
+    "SCALAR ST_XD_XN": 2,
+    "SCALAR STP_XI_XJ_XN": 4,
+    "FLOWCTRL DCCI": 3,
+    "MTE2 MOV_SRC_TO_DST_ALIGNv2": 2,
+    "MTE2 SET_FLAG": 1,
+    "MTE3 SET_FLAG": 5,
+    "FLOWCTRL SET_CROSS_CORE": 3,
+    "VEC WAIT_FLAG": 5,
+    "FLOWCTRL WAIT_FLAG_DEV": 2,
+    "SCALAR INSERT_XD_XN": 204,
+    "PUSHQ PUSH_PB": 138,
+    "FLOWCTRL NOP": 72,
+    "VEC SET_FLAG": 39,
+    "PUSHQ VF": 36,
+    "RVECLP RV_VLOOPv2": 38,
+    "RVECSU RV_SMOVI": 1686,
+    "RVECSU RV_SMOV": 38,
+    "RVECEX RV_PSET": 16,
+    "RVECLD RV_VLDI": 1834,
+    "RVECST RV_VSTI": 210,
+    "RVECSU RV_SEND": 36,
+    "RVECLD RV_SEND": 36,
+    "RVECST RV_SEND": 108,
+    "SCALAR WAIT_FLAG": 38,
+    "RVECEX RV_VBR": 458,
+    "RVECEX RV_VCI": 12,
+    "RVECEX RV_PLT": 32,
+    "RVECEX RV_VAND": 372,
+    "RVECEX RV_VSHRI": 180,
+    "RVECSU RV_SADDI": 352,
+    "RVECEX RV_VMULS": 970,
+    "RVECEX RV_VMOV": 24,
+    "RVECEX RV_VADD": 1852,
+    "RVECLD RV_VGATHER2": 352,
+    "RVECEX RV_VMUL": 1856,
+    "RVECSU RV_SADD": 16,
+    "RVECEX RV_VCPADD": 64,
+    "RVECEX RV_VSELR": 50,
+    "RVECST RV_VST": 16,
+    "RVECLD RV_SMEM_BAR": 12,
+    "RVECEX RV_VDUPS": 42,
+    "RVECSU RV_SMOVK": 36,
+    "RVECEX RV_VABS_FP": 74,
+    "RVECEX RV_VCMP_EQ": 174,
+    "RVECEX RV_VCMP_LT": 378,
+    "RVECEX RV_PNOT": 14,
+    "RVECEX RV_VSEL": 2126,
+    "RVECST RV_SMEM_BAR": 12,
+    "RVECEX RV_VCMP_GT": 314,
+    "RVECEX RV_VCMPS_LT": 6,
+    "RVECEX RV_VSQRT": 2,
+    "RVECEX RV_VOR": 78,
+    "RVECEX RV_VCMPS_EQ": 8,
+    "RVECEX RV_POR": 18,
+    "RVECEX RV_VDIV": 4,
+    "RVECEX RV_VMULA": 142,
+    "RVECEX RV_VMADD": 2,
+    "RVECEX RV_PAND": 346,
+    "RVECEX RV_VSUB": 172,
+    "RVECEX RV_VADDS": 158,
+    "RVECEX RV_VSHLI": 4,
+    "RVECEX RV_VCMPS_GE": 2,
+    "RVECEX RV_VCMP_NE": 86,
+    "RVECSU RV_SSHLI": 16,
+    "RVECLD RV_VLD": 64,
+    "RVECEX RV_VCMPS_GT": 2,
+    "RVECEX RV_VCMP_GE": 2,
+    "RVECEX RV_VSHR": 2,
+    "RVECEX RV_VSHL": 4,
+    "RVECEX RV_VXOR": 192,
+    "RVECEX RV_VCMP_LE": 64,
+    "RVECSU RV_SZEROEXT": 16,
+    "RVECST RV_VSCATTER": 128,
+    "RVECEX RV_VABS_INT": 128,
+    "RVECEX RV_PPACK": 8,
+    "RVECEX RV_PUNPACK": 8,
+    "MTE3 WAIT_FLAG": 2,
+    "MTE3 MOV_SRC_TO_DST_ALIGNv2": 4,
+    "FLOWCTRL END": 1,
+    "FLOWCTRL END_LABEL": 1
+   },
+   "retired": {
+    "SCALAR MOV_XD_SPR": 54,
+    "SCALAR MOVK": 263,
+    "SCALAR MOV_XD_IMM": 508,
+    "SCALAR ADD": 48,
+    "SCALAR SHR": 4,
+    "SCALAR AND": 20,
+    "SCALAR ADD_IMM": 10,
+    "SCALAR SHL": 54,
+    "SCALAR MADD": 2,
+    "SCALAR DC_PRELOAD_XN_IMM": 2,
+    "SCALAR LDP_XI_XJ_XN": 4,
+    "SCALAR LD_XD_XN_IMM": 190,
+    "FLOWCTRL JUMPC": 12,
+    "SCALAR CMP": 14,
+    "FLOWCTRL JUMP": 6,
+    "SCALAR MOV_XD_XN": 46,
+    "SCALAR ZEROEXT": 5,
+    "SCALAR SUB_IMM": 2,
+    "SCALAR MUL": 1,
+    "SCALAR SEL": 2,
+    "SCALAR MOV_SPR_XN": 4,
+    "SCALAR SBITSET": 4,
+    "SCALAR OR": 7,
+    "SCALAR NEG": 5,
+    "MTE3 MOV_SPR_XN": 1,
+    "SCALAR ST_XD_XN_IMM": 159,
+    "MTE2 MOV_SPR_XN": 1,
+    "PUSHQ MOVEMASK": 2,
+    "MTE3 SET_FLAG": 5,
+    "SCALAR ST_XD_XN": 2,
+    "SCALAR STP_XI_XJ_XN": 4,
+    "FLOWCTRL DCCI": 3,
+    "MTE2 MOV_SRC_TO_DST_ALIGNv2": 2,
+    "MTE2 SET_FLAG": 1,
+    "VEC WAIT_FLAG": 5,
+    "FLOWCTRL WAIT_FLAG_DEV": 2,
+    "FLOWCTRL NOP": 72,
+    "SCALAR INSERT_XD_XN": 204,
+    "PUSHQ PUSH_PB": 138,
+    "RVECLP RV_VLOOPv2": 38,
+    "RVECSU RV_SMOVI": 1686,
+    "RVECSU RV_SMOV": 38,
+    "RVECEX RV_PSET": 16,
+    "RVECLD RV_VLDI": 1834,
+    "RVECST RV_VSTI": 210,
+    "RVECSU RV_SEND": 36,
+    "RVECST RV_SEND": 72,
+    "PUSHQ VF": 36,
+    "VEC SET_FLAG": 39,
+    "SCALAR WAIT_FLAG": 38,
+    "FLOWCTRL DSB": 36,
+    "RVECEX RV_VBR": 458,
+    "RVECEX RV_VCI": 12,
+    "RVECEX RV_PLT": 32,
+    "RVECSU RV_SADDI": 352,
+    "RVECEX RV_VAND": 372,
+    "RVECEX RV_VSHRI": 180,
+    "RVECEX RV_VMULS": 970,
+    "RVECEX RV_VMOV": 24,
+    "RVECEX RV_VADD": 1852,
+    "RVECLD RV_VGATHER2": 352,
+    "RVECEX RV_VMUL": 1856,
+    "RVECSU RV_SADD": 16,
+    "RVECEX RV_VCPADD": 64,
+    "RVECEX RV_VSELR": 50,
+    "RVECSU RV_SMOVK": 36,
+    "RVECEX RV_VDUPS": 42,
+    "RVECST RV_VST": 16,
+    "RVECEX RV_VABS_FP": 74,
+    "RVECEX RV_VCMP_EQ": 174,
+    "RVECEX RV_VCMP_LT": 378,
+    "RVECEX RV_PNOT": 14,
+    "RVECEX RV_VSEL": 2126,
+    "RVECST RV_SMEM_BAR": 12,
+    "RVECEX RV_VCMP_GT": 314,
+    "RVECEX RV_VCMPS_LT": 6,
+    "RVECEX RV_VOR": 78,
+    "RVECEX RV_VCMPS_EQ": 8,
+    "RVECEX RV_POR": 18,
+    "RVECEX RV_VSQRT": 2,
+    "RVECEX RV_VDIV": 4,
+    "RVECEX RV_VMULA": 142,
+    "RVECEX RV_VMADD": 2,
+    "RVECEX RV_PAND": 346,
+    "RVECEX RV_VSUB": 172,
+    "RVECEX RV_VADDS": 158,
+    "RVECEX RV_VSHLI": 4,
+    "RVECEX RV_VCMPS_GE": 2,
+    "RVECEX RV_VCMP_NE": 86,
+    "RVECSU RV_SSHLI": 16,
+    "RVECEX RV_VCMPS_GT": 2,
+    "RVECLD RV_VLD": 64,
+    "RVECEX RV_VCMP_GE": 2,
+    "RVECEX RV_VSHR": 2,
+    "RVECEX RV_VSHL": 4,
+    "RVECEX RV_VXOR": 192,
+    "RVECEX RV_VCMP_LE": 64,
+    "RVECSU RV_SZEROEXT": 16,
+    "RVECST RV_VSCATTER": 128,
+    "RVECEX RV_VABS_INT": 128,
+    "RVECEX RV_PPACK": 8,
+    "RVECEX RV_PUNPACK": 8,
+    "MTE3 WAIT_FLAG": 2,
+    "MTE3 MOV_SRC_TO_DST_ALIGNv2": 4,
+    "FLOWCTRL END": 1,
+    "FLOWCTRL END_LABEL": 1
+   },
+   "local": {
+    "MTE2-VEC-2": [
+     [
+      0,
+      2045,
+      3496,
+      2055,
+      3497
+     ]
+    ],
+    "MTE3-SCALAR-0": [
+     [
+      0,
+      24084,
+      24638,
+      24639,
+      24639
+     ]
+    ],
+    "MTE3-VEC-0": [
+     [
+      0,
+      2046,
+      2046,
+      9551,
+      9551
+     ],
+     [
+      1,
+      17527,
+      17986,
+      24077,
+      24077
+     ]
+    ],
+    "MTE3-VEC-1": [
+     [
+      0,
+      2053,
+      2053,
+      18043,
+      18043
+     ],
+     [
+      1,
+      24075,
+      24638,
+      24078,
+      24639
+     ]
+    ],
+    "VEC-MTE3-0": [
+     [
+      0,
+      17504,
+      17504,
+      17508,
+      17509
+     ]
+    ],
+    "VEC-MTE3-1": [
+     [
+      0,
+      24053,
+      24053,
+      24054,
+      24055
+     ]
+    ],
+    "VEC-SCALAR-0": [
+     [
+      0,
+      24640,
+      24640,
+      24641,
+      24641
+     ]
+    ],
+    "VEC-SCALAR-3": [
+     [
+      0,
+      8963,
+      9548,
+      9548,
+      9548
+     ],
+     [
+      1,
+      9602,
+      11484,
+      11484,
+      11484
+     ],
+     [
+      2,
+      11520,
+      12100,
+      12100,
+      12100
+     ],
+     [
+      3,
+      12151,
+      13252,
+      13252,
+      13252
+     ],
+     [
+      4,
+      13291,
+      13939,
+      13939,
+      13939
+     ],
+     [
+      5,
+      13979,
+      14616,
+      14616,
+      14616
+     ],
+     [
+      6,
+      14638,
+      14788,
+      14788,
+      14788
+     ],
+     [
+      7,
+      14810,
+      15198,
+      15198,
+      15198
+     ],
+     [
+      8,
+      15217,
+      15373,
+      15373,
+      15373
+     ],
+     [
+      9,
+      15404,
+      15574,
+      15574,
+      15574
+     ],
+     [
+      10,
+      15597,
+      15745,
+      15745,
+      15745
+     ],
+     [
+      11,
+      15760,
+      16151,
+      16151,
+      16151
+     ],
+     [
+      12,
+      16171,
+      16331,
+      16331,
+      16331
+     ],
+     [
+      13,
+      16358,
+      16547,
+      16547,
+      16547
+     ],
+     [
+      14,
+      16584,
+      16733,
+      16733,
+      16733
+     ],
+     [
+      15,
+      16755,
+      17143,
+      17143,
+      17143
+     ],
+     [
+      16,
+      17150,
+      17309,
+      17309,
+      17309
+     ],
+     [
+      17,
+      17318,
+      17503,
+      17503,
+      17503
+     ],
+     [
+      18,
+      17556,
+      18031,
+      18031,
+      18031
+     ],
+     [
+      19,
+      18093,
+      20050,
+      20050,
+      20050
+     ],
+     [
+      20,
+      20095,
+      20236,
+      20236,
+      20236
+     ],
+     [
+      21,
+      20283,
+      20669,
+      20669,
+      20669
+     ],
+     [
+      22,
+      20706,
+      20854,
+      20854,
+      20854
+     ],
+     [
+      23,
+      20896,
+      21095,
+      21095,
+      21095
+     ],
+     [
+      24,
+      21126,
+      21275,
+      21275,
+      21275
+     ],
+     [
+      25,
+      21296,
+      21687,
+      21687,
+      21687
+     ],
+     [
+      26,
+      21705,
+      21867,
+      21867,
+      21867
+     ],
+     [
+      27,
+      21902,
+      22089,
+      22089,
+      22089
+     ],
+     [
+      28,
+      22112,
+      22260,
+      22260,
+      22260
+     ],
+     [
+      29,
+      22283,
+      22675,
+      22675,
+      22675
+     ],
+     [
+      30,
+      22690,
+      22843,
+      22843,
+      22843
+     ],
+     [
+      31,
+      22866,
+      23069,
+      23069,
+      23069
+     ],
+     [
+      32,
+      23101,
+      23250,
+      23250,
+      23250
+     ],
+     [
+      33,
+      23268,
+      23659,
+      23659,
+      23659
+     ],
+     [
+      34,
+      23677,
+      23838,
+      23838,
+      23838
+     ],
+     [
+      35,
+      23858,
+      24052,
+      24052,
+      24052
+     ]
+    ]
+   },
+   "cross": {
+    "0x821": [
+     [
+      2054
+     ],
+     []
+    ],
+    "0x921": [
+     [],
+     []
+    ],
+    "0xa21": [
+     [
+      9549,
+      18032
+     ],
+     []
+    ],
+    "0x8": [
+     [],
+     []
+    ],
+    "0x9": [
+     [
+      8956,
+      17548
+     ],
+     [
+      8956,
+      17548
+     ]
+    ],
+    "0xa": [
+     [],
+     []
+    ]
+   },
+   "spans": {
+    "PUSHQ": [
+     [
+      8963,
+      9547
+     ],
+     [
+      9597,
+      11483
+     ],
+     [
+      11513,
+      12099
+     ],
+     [
+      12145,
+      13251
+     ],
+     [
+      13285,
+      13938
+     ],
+     [
+      13975,
+      14615
+     ],
+     [
+      14639,
+      14787
+     ],
+     [
+      14810,
+      15197
+     ],
+     [
+      15217,
+      15372
+     ],
+     [
+      15404,
+      15573
+     ],
+     [
+      15597,
+      15744
+     ],
+     [
+      15760,
+      16150
+     ],
+     [
+      16172,
+      16330
+     ],
+     [
+      16358,
+      16546
+     ],
+     [
+      16584,
+      16732
+     ],
+     [
+      16755,
+      17142
+     ],
+     [
+      17151,
+      17308
+     ],
+     [
+      17318,
+      17502
+     ],
+     [
+      17556,
+      18030
+     ],
+     [
+      18089,
+      20049
+     ],
+     [
+      20088,
+      20235
+     ],
+     [
+      20277,
+      20668
+     ],
+     [
+      20701,
+      20853
+     ],
+     [
+      20891,
+      21094
+     ],
+     [
+      21126,
+      21274
+     ],
+     [
+      21296,
+      21686
+     ],
+     [
+      21706,
+      21866
+     ],
+     [
+      21897,
+      22088
+     ],
+     [
+      22112,
+      22259
+     ],
+     [
+      22283,
+      22674
+     ],
+     [
+      22690,
+      22842
+     ],
+     [
+      22866,
+      23068
+     ],
+     [
+      23101,
+      23249
+     ],
+     [
+      23268,
+      23658
+     ],
+     [
+      23677,
+      23837
+     ],
+     [
+      23858,
+      24051
+     ]
+    ],
+    "MTE3": [
+     [
+      17523,
+      17984
+     ],
+     [
+      17527,
+      17986
+     ],
+     [
+      24071,
+      24481
+     ],
+     [
+      24076,
+      24638
+     ]
+    ]
+   },
+   "end": 24647,
+   "dsb": [
+    9549,
+    11484,
+    12101,
+    13252,
+    13940,
+    14616,
+    14788,
+    15198,
+    15377,
+    15579,
+    15745,
+    16151,
+    16333,
+    16550,
+    16733,
+    17143,
+    17309,
+    17504,
+    18031,
+    20050,
+    20237,
+    20671,
+    20854,
+    21095,
+    21275,
+    21687,
+    21870,
+    22089,
+    22260,
+    22675,
+    22843,
+    23070,
+    23250,
+    23659,
+    23838,
+    24053
+   ],
+   "dma": [
+    "Src:UB, Dst:OUT, XD:X1=0x164b9c200, XN:X4=0x9e60, XM:X0=0x400000010, XT:X3=0x2000000000200, Dtype:B8, Id:23215 id: 39",
+    "Src:UB, Dst:OUT, XD:X2=0x164b9ba00, XN:X3=0xa060, XM:X0=0x40000010, XT:X1=0x200000000020, Dtype:B8, Id:23228 id: 40",
+    "Src:UB, Dst:OUT, XD:X16=0x164b9c600, XN:X1=0xa0a0, XM:X12=0x400000010, XT:X3=0x2000000000200, Dtype:B8, Id:46055 id: 43",
+    "Src:UB, Dst:OUT, XD:X0=0x164b9ba40, XN:X2=0xa2a0, XM:X1=0x40000010, XT:X7=0x200000000020, Dtype:B8, Id:46072 id: 44"
+   ]
+  },
+  {
+   "issue_attempts": 24155,
+   "issue_unique": {
+    "MOV_XD_SPR": 54,
+    "MOVK": 263,
+    "DC_PRELOAD_XN_IMM": 2,
+    "MOV_XD_IMM": 507,
+    "ADD": 48,
+    "SHR": 4,
+    "AND": 20,
+    "ADD_IMM": 10,
+    "SHL": 53,
+    "MADD": 2,
+    "LDP_XI_XJ_XN": 4,
+    "LD_XD_XN_IMM": 190,
+    "CMP": 14,
+    "JUMPC": 12,
+    "JUMP": 6,
+    "MOV_XD_XN": 46,
+    "ZEROEXT": 5,
+    "SUB_IMM": 2,
+    "MUL": 1,
+    "ST_XD_XN_IMM": 158,
+    "SEL": 2,
+    "SBITSET": 4,
+    "MOV_SPR_XN": 6,
+    "OR": 7,
+    "NEG": 5,
+    "MOVEMASK": 2,
+    "ST_XD_XN": 2,
+    "STP_XI_XJ_XN": 4,
+    "DCCI": 3,
+    "MOV_SRC_TO_DST_ALIGNv2": 6,
+    "SET_FLAG": 45,
+    "SET_CROSS_CORE": 3,
+    "WAIT_FLAG": 45,
+    "WAIT_FLAG_DEV": 2,
+    "INSERT_XD_XN": 204,
+    "PUSH_PB": 138,
+    "NOP": 72,
+    "VF": 36,
+    "DSB": 36,
+    "END": 1
+   },
+   "execute_unique": {
+    "MOV_XD_SPR": 54,
+    "MOVK": 263,
+    "DC_PRELOAD_XN_IMM": 2,
+    "MOV_XD_IMM": 507,
+    "ADD": 48,
+    "SHR": 4,
+    "AND": 20,
+    "ADD_IMM": 10,
+    "SHL": 53,
+    "MADD": 2,
+    "LDP_XI_XJ_XN": 4,
+    "LD_XD_XN_IMM": 190,
+    "CMP": 14,
+    "MOV_XD_XN": 46,
+    "ZEROEXT": 5,
+    "SUB_IMM": 2,
+    "MUL": 1,
+    "ST_XD_XN_IMM": 158,
+    "SEL": 2,
+    "SBITSET": 4,
+    "OR": 7,
+    "NEG": 5,
+    "MOV_SPR_XN": 1,
+    "ST_XD_XN": 2,
+    "STP_XI_XJ_XN": 4,
+    "INSERT_XD_XN": 204
+   },
+   "popped": {
+    "SCALAR MOV_XD_SPR": 54,
+    "SCALAR MOVK": 263,
+    "SCALAR DC_PRELOAD_XN_IMM": 2,
+    "SCALAR MOV_XD_IMM": 507,
+    "SCALAR ADD": 48,
+    "SCALAR SHR": 4,
+    "SCALAR AND": 20,
+    "SCALAR ADD_IMM": 10,
+    "SCALAR SHL": 53,
+    "SCALAR MADD": 2,
+    "SCALAR LDP_XI_XJ_XN": 4,
+    "SCALAR LD_XD_XN_IMM": 190,
+    "SCALAR CMP": 14,
+    "FLOWCTRL JUMPC": 12,
+    "FLOWCTRL JUMP": 6,
+    "SCALAR MOV_XD_XN": 46,
+    "SCALAR ZEROEXT": 5,
+    "SCALAR SUB_IMM": 2,
+    "SCALAR MUL": 1,
+    "SCALAR ST_XD_XN_IMM": 158,
+    "SCALAR SEL": 2,
+    "SCALAR SBITSET": 4,
+    "SCALAR MOV_SPR_XN": 4,
+    "SCALAR OR": 7,
+    "SCALAR NEG": 5,
+    "PUSHQ MOVEMASK": 2,
+    "MTE3 MOV_SPR_XN": 1,
+    "MTE2 MOV_SPR_XN": 1,
+    "SCALAR ST_XD_XN": 2,
+    "SCALAR STP_XI_XJ_XN": 4,
+    "FLOWCTRL DCCI": 3,
+    "MTE2 MOV_SRC_TO_DST_ALIGNv2": 2,
+    "MTE2 SET_FLAG": 1,
+    "MTE3 SET_FLAG": 5,
+    "FLOWCTRL SET_CROSS_CORE": 3,
+    "VEC WAIT_FLAG": 5,
+    "FLOWCTRL WAIT_FLAG_DEV": 2,
+    "SCALAR INSERT_XD_XN": 204,
+    "PUSHQ PUSH_PB": 138,
+    "FLOWCTRL NOP": 72,
+    "VEC SET_FLAG": 39,
+    "PUSHQ VF": 36,
+    "RVECLP RV_VLOOPv2": 38,
+    "RVECSU RV_SMOVI": 1686,
+    "RVECSU RV_SMOV": 38,
+    "RVECEX RV_PSET": 16,
+    "RVECLD RV_VLDI": 1834,
+    "RVECST RV_VSTI": 210,
+    "RVECSU RV_SEND": 36,
+    "RVECLD RV_SEND": 36,
+    "RVECST RV_SEND": 108,
+    "SCALAR WAIT_FLAG": 38,
+    "RVECEX RV_VBR": 458,
+    "RVECEX RV_VCI": 12,
+    "RVECEX RV_PLT": 32,
+    "RVECEX RV_VAND": 372,
+    "RVECEX RV_VSHRI": 180,
+    "RVECSU RV_SADDI": 352,
+    "RVECEX RV_VMULS": 970,
+    "RVECEX RV_VMOV": 24,
+    "RVECEX RV_VADD": 1852,
+    "RVECLD RV_VGATHER2": 352,
+    "RVECEX RV_VMUL": 1856,
+    "RVECSU RV_SADD": 16,
+    "RVECEX RV_VCPADD": 64,
+    "RVECEX RV_VSELR": 50,
+    "RVECST RV_VST": 16,
+    "RVECLD RV_SMEM_BAR": 12,
+    "RVECEX RV_VDUPS": 42,
+    "RVECSU RV_SMOVK": 36,
+    "RVECEX RV_VABS_FP": 74,
+    "RVECEX RV_VCMP_EQ": 174,
+    "RVECEX RV_VCMP_LT": 378,
+    "RVECEX RV_PNOT": 14,
+    "RVECEX RV_VSEL": 2126,
+    "RVECST RV_SMEM_BAR": 12,
+    "RVECEX RV_VCMP_GT": 314,
+    "RVECEX RV_VCMPS_LT": 6,
+    "RVECEX RV_VSQRT": 2,
+    "RVECEX RV_VOR": 78,
+    "RVECEX RV_VCMPS_EQ": 8,
+    "RVECEX RV_POR": 18,
+    "RVECEX RV_VDIV": 4,
+    "RVECEX RV_VMULA": 142,
+    "RVECEX RV_VMADD": 2,
+    "RVECEX RV_PAND": 346,
+    "RVECEX RV_VSUB": 172,
+    "RVECEX RV_VADDS": 158,
+    "RVECEX RV_VSHLI": 4,
+    "RVECEX RV_VCMPS_GE": 2,
+    "RVECEX RV_VCMP_NE": 86,
+    "RVECSU RV_SSHLI": 16,
+    "RVECLD RV_VLD": 64,
+    "RVECEX RV_VCMPS_GT": 2,
+    "RVECEX RV_VCMP_GE": 2,
+    "RVECEX RV_VSHR": 2,
+    "RVECEX RV_VSHL": 4,
+    "RVECEX RV_VXOR": 192,
+    "RVECEX RV_VCMP_LE": 64,
+    "RVECSU RV_SZEROEXT": 16,
+    "RVECST RV_VSCATTER": 128,
+    "RVECEX RV_VABS_INT": 128,
+    "RVECEX RV_PPACK": 8,
+    "RVECEX RV_PUNPACK": 8,
+    "MTE3 WAIT_FLAG": 2,
+    "MTE3 MOV_SRC_TO_DST_ALIGNv2": 4,
+    "FLOWCTRL END": 1,
+    "FLOWCTRL END_LABEL": 1
+   },
+   "retired": {
+    "SCALAR MOV_XD_SPR": 54,
+    "SCALAR MOVK": 263,
+    "SCALAR MOV_XD_IMM": 508,
+    "SCALAR ADD": 48,
+    "SCALAR SHR": 4,
+    "SCALAR AND": 21,
+    "SCALAR ADD_IMM": 10,
+    "SCALAR SHL": 53,
+    "SCALAR MADD": 2,
+    "SCALAR DC_PRELOAD_XN_IMM": 2,
+    "SCALAR LDP_XI_XJ_XN": 4,
+    "SCALAR LD_XD_XN_IMM": 190,
+    "FLOWCTRL JUMPC": 12,
+    "SCALAR CMP": 14,
+    "FLOWCTRL JUMP": 6,
+    "SCALAR MOV_XD_XN": 46,
+    "SCALAR ZEROEXT": 5,
+    "SCALAR SUB_IMM": 2,
+    "SCALAR MUL": 1,
+    "SCALAR SEL": 2,
+    "SCALAR MOV_SPR_XN": 4,
+    "SCALAR SBITSET": 4,
+    "SCALAR OR": 7,
+    "SCALAR NEG": 5,
+    "MTE3 MOV_SPR_XN": 1,
+    "SCALAR ST_XD_XN_IMM": 158,
+    "MTE2 MOV_SPR_XN": 1,
+    "PUSHQ MOVEMASK": 2,
+    "MTE3 SET_FLAG": 5,
+    "SCALAR ST_XD_XN": 2,
+    "SCALAR STP_XI_XJ_XN": 4,
+    "FLOWCTRL DCCI": 3,
+    "MTE2 MOV_SRC_TO_DST_ALIGNv2": 2,
+    "MTE2 SET_FLAG": 1,
+    "VEC WAIT_FLAG": 5,
+    "FLOWCTRL WAIT_FLAG_DEV": 2,
+    "FLOWCTRL NOP": 72,
+    "SCALAR INSERT_XD_XN": 205,
+    "PUSHQ PUSH_PB": 138,
+    "RVECLP RV_VLOOPv2": 38,
+    "RVECSU RV_SMOVI": 1686,
+    "RVECSU RV_SMOV": 38,
+    "RVECEX RV_PSET": 16,
+    "RVECLD RV_VLDI": 1834,
+    "RVECST RV_VSTI": 210,
+    "RVECSU RV_SEND": 36,
+    "RVECST RV_SEND": 72,
+    "PUSHQ VF": 36,
+    "VEC SET_FLAG": 39,
+    "SCALAR WAIT_FLAG": 38,
+    "FLOWCTRL DSB": 36,
+    "RVECEX RV_VBR": 458,
+    "RVECEX RV_VCI": 12,
+    "RVECEX RV_PLT": 32,
+    "RVECSU RV_SADDI": 352,
+    "RVECEX RV_VAND": 372,
+    "RVECEX RV_VSHRI": 180,
+    "RVECEX RV_VMULS": 970,
+    "RVECEX RV_VMOV": 24,
+    "RVECEX RV_VADD": 1852,
+    "RVECLD RV_VGATHER2": 352,
+    "RVECEX RV_VMUL": 1856,
+    "RVECSU RV_SADD": 16,
+    "RVECEX RV_VCPADD": 64,
+    "RVECEX RV_VSELR": 50,
+    "RVECSU RV_SMOVK": 36,
+    "RVECEX RV_VDUPS": 42,
+    "RVECST RV_VST": 16,
+    "RVECEX RV_VABS_FP": 74,
+    "RVECEX RV_VCMP_EQ": 174,
+    "RVECEX RV_VCMP_LT": 378,
+    "RVECEX RV_PNOT": 14,
+    "RVECEX RV_VSEL": 2126,
+    "RVECST RV_SMEM_BAR": 12,
+    "RVECEX RV_VCMP_GT": 314,
+    "RVECEX RV_VCMPS_LT": 6,
+    "RVECEX RV_VOR": 78,
+    "RVECEX RV_VCMPS_EQ": 8,
+    "RVECEX RV_POR": 18,
+    "RVECEX RV_VSQRT": 2,
+    "RVECEX RV_VDIV": 4,
+    "RVECEX RV_VMULA": 142,
+    "RVECEX RV_VMADD": 2,
+    "RVECEX RV_PAND": 346,
+    "RVECEX RV_VSUB": 172,
+    "RVECEX RV_VADDS": 158,
+    "RVECEX RV_VSHLI": 4,
+    "RVECEX RV_VCMPS_GE": 2,
+    "RVECEX RV_VCMP_NE": 86,
+    "RVECSU RV_SSHLI": 16,
+    "RVECEX RV_VCMPS_GT": 2,
+    "RVECLD RV_VLD": 64,
+    "RVECEX RV_VCMP_GE": 2,
+    "RVECEX RV_VSHR": 2,
+    "RVECEX RV_VSHL": 4,
+    "RVECEX RV_VXOR": 192,
+    "RVECEX RV_VCMP_LE": 64,
+    "RVECSU RV_SZEROEXT": 16,
+    "RVECST RV_VSCATTER": 128,
+    "RVECEX RV_VABS_INT": 128,
+    "RVECEX RV_PPACK": 8,
+    "RVECEX RV_PUNPACK": 8,
+    "MTE3 WAIT_FLAG": 2,
+    "MTE3 MOV_SRC_TO_DST_ALIGNv2": 4,
+    "FLOWCTRL END": 1,
+    "FLOWCTRL END_LABEL": 1
+   },
+   "local": {
+    "MTE2-VEC-2": [
+     [
+      0,
+      1990,
+      2931,
+      2000,
+      2932
+     ]
+    ],
+    "MTE3-SCALAR-0": [
+     [
+      0,
+      24031,
+      24577,
+      24578,
+      24578
+     ]
+    ],
+    "MTE3-VEC-0": [
+     [
+      0,
+      1991,
+      1991,
+      9451,
+      9451
+     ],
+     [
+      1,
+      17489,
+      17947,
+      24024,
+      24024
+     ]
+    ],
+    "MTE3-VEC-1": [
+     [
+      0,
+      1998,
+      1998,
+      18050,
+      18050
+     ],
+     [
+      1,
+      24022,
+      24577,
+      24025,
+      24578
+     ]
+    ],
+    "VEC-MTE3-0": [
+     [
+      0,
+      17466,
+      17466,
+      17470,
+      17471
+     ]
+    ],
+    "VEC-MTE3-1": [
+     [
+      0,
+      24000,
+      24000,
+      24001,
+      24002
+     ]
+    ],
+    "VEC-SCALAR-0": [
+     [
+      0,
+      24579,
+      24579,
+      24580,
+      24580
+     ]
+    ],
+    "VEC-SCALAR-3": [
+     [
+      0,
+      8963,
+      9448,
+      9448,
+      9448
+     ],
+     [
+      1,
+      9502,
+      11400,
+      11400,
+      11400
+     ],
+     [
+      2,
+      11436,
+      12084,
+      12084,
+      12084
+     ],
+     [
+      3,
+      12135,
+      13235,
+      13235,
+      13235
+     ],
+     [
+      4,
+      13274,
+      13856,
+      13856,
+      13856
+     ],
+     [
+      5,
+      13896,
+      14558,
+      14558,
+      14558
+     ],
+     [
+      6,
+      14580,
+      14730,
+      14730,
+      14730
+     ],
+     [
+      7,
+      14752,
+      15140,
+      15140,
+      15140
+     ],
+     [
+      8,
+      15159,
+      15317,
+      15317,
+      15317
+     ],
+     [
+      9,
+      15348,
+      15531,
+      15531,
+      15531
+     ],
+     [
+      10,
+      15554,
+      15702,
+      15702,
+      15702
+     ],
+     [
+      11,
+      15717,
+      16108,
+      16108,
+      16108
+     ],
+     [
+      12,
+      16128,
+      16288,
+      16288,
+      16288
+     ],
+     [
+      13,
+      16315,
+      16504,
+      16504,
+      16504
+     ],
+     [
+      14,
+      16541,
+      16690,
+      16690,
+      16690
+     ],
+     [
+      15,
+      16712,
+      17100,
+      17100,
+      17100
+     ],
+     [
+      16,
+      17107,
+      17266,
+      17266,
+      17266
+     ],
+     [
+      17,
+      17275,
+      17465,
+      17465,
+      17465
+     ],
+     [
+      18,
+      17518,
+      18038,
+      18038,
+      18038
+     ],
+     [
+      19,
+      18100,
+      19999,
+      19999,
+      19999
+     ],
+     [
+      20,
+      20044,
+      20185,
+      20185,
+      20185
+     ],
+     [
+      21,
+      20232,
+      20618,
+      20618,
+      20618
+     ],
+     [
+      22,
+      20655,
+      20803,
+      20803,
+      20803
+     ],
+     [
+      23,
+      20845,
+      21042,
+      21042,
+      21042
+     ],
+     [
+      24,
+      21073,
+      21222,
+      21222,
+      21222
+     ],
+     [
+      25,
+      21243,
+      21634,
+      21634,
+      21634
+     ],
+     [
+      26,
+      21652,
+      21814,
+      21814,
+      21814
+     ],
+     [
+      27,
+      21849,
+      22038,
+      22038,
+      22038
+     ],
+     [
+      28,
+      22061,
+      22209,
+      22209,
+      22209
+     ],
+     [
+      29,
+      22232,
+      22624,
+      22624,
+      22624
+     ],
+     [
+      30,
+      22639,
+      22792,
+      22792,
+      22792
+     ],
+     [
+      31,
+      22815,
+      23014,
+      23014,
+      23014
+     ],
+     [
+      32,
+      23046,
+      23195,
+      23195,
+      23195
+     ],
+     [
+      33,
+      23213,
+      23604,
+      23604,
+      23604
+     ],
+     [
+      34,
+      23622,
+      23783,
+      23783,
+      23783
+     ],
+     [
+      35,
+      23803,
+      23999,
+      23999,
+      23999
+     ]
+    ]
+   },
+   "cross": {
+    "0x821": [
+     [
+      1999
+     ],
+     []
+    ],
+    "0x921": [
+     [],
+     []
+    ],
+    "0xa21": [
+     [
+      9449,
+      18039
+     ],
+     []
+    ],
+    "0x8": [
+     [],
+     []
+    ],
+    "0x9": [
+     [
+      8956,
+      17510
+     ],
+     [
+      8956,
+      17510
+     ]
+    ],
+    "0xa": [
+     [],
+     []
+    ]
+   },
+   "spans": {
+    "PUSHQ": [
+     [
+      8963,
+      9447
+     ],
+     [
+      9497,
+      11399
+     ],
+     [
+      11429,
+      12083
+     ],
+     [
+      12129,
+      13234
+     ],
+     [
+      13268,
+      13855
+     ],
+     [
+      13892,
+      14557
+     ],
+     [
+      14581,
+      14729
+     ],
+     [
+      14752,
+      15139
+     ],
+     [
+      15159,
+      15316
+     ],
+     [
+      15348,
+      15530
+     ],
+     [
+      15554,
+      15701
+     ],
+     [
+      15717,
+      16107
+     ],
+     [
+      16129,
+      16287
+     ],
+     [
+      16315,
+      16503
+     ],
+     [
+      16541,
+      16689
+     ],
+     [
+      16712,
+      17099
+     ],
+     [
+      17108,
+      17265
+     ],
+     [
+      17275,
+      17464
+     ],
+     [
+      17518,
+      18037
+     ],
+     [
+      18096,
+      19998
+     ],
+     [
+      20037,
+      20184
+     ],
+     [
+      20226,
+      20617
+     ],
+     [
+      20650,
+      20802
+     ],
+     [
+      20840,
+      21041
+     ],
+     [
+      21073,
+      21221
+     ],
+     [
+      21243,
+      21633
+     ],
+     [
+      21653,
+      21813
+     ],
+     [
+      21844,
+      22037
+     ],
+     [
+      22061,
+      22208
+     ],
+     [
+      22232,
+      22623
+     ],
+     [
+      22639,
+      22791
+     ],
+     [
+      22815,
+      23013
+     ],
+     [
+      23046,
+      23194
+     ],
+     [
+      23213,
+      23603
+     ],
+     [
+      23622,
+      23782
+     ],
+     [
+      23803,
+      23998
+     ]
+    ],
+    "MTE3": [
+     [
+      17485,
+      17924
+     ],
+     [
+      17489,
+      17947
+     ],
+     [
+      24018,
+      24575
+     ],
+     [
+      24023,
+      24577
+     ]
+    ]
+   },
+   "end": 24586,
+   "dsb": [
+    9449,
+    11400,
+    12085,
+    13235,
+    13857,
+    14558,
+    14730,
+    15140,
+    15321,
+    15536,
+    15702,
+    16108,
+    16290,
+    16507,
+    16690,
+    17100,
+    17266,
+    17466,
+    18038,
+    19999,
+    20186,
+    20620,
+    20803,
+    21042,
+    21222,
+    21634,
+    21817,
+    22038,
+    22209,
+    22624,
+    22792,
+    23015,
+    23195,
+    23604,
+    23783,
+    24000
+   ],
+   "dma": [
+    "Src:UB, Dst:OUT, XD:X1=0x164b9c400, XN:X4=0x9e60, XM:X0=0x400000010, XT:X3=0x2000000000200, Dtype:B8, Id:23082 id: 37",
+    "Src:UB, Dst:OUT, XD:X2=0x164b9ba20, XN:X3=0xa060, XM:X0=0x40000010, XT:X1=0x200000000020, Dtype:B8, Id:23090 id: 38",
+    "Src:UB, Dst:OUT, XD:X16=0x164b9c800, XN:X1=0xa0a0, XM:X12=0x400000010, XT:X3=0x2000000000200, Dtype:B8, Id:45880 id: 41",
+    "Src:UB, Dst:OUT, XD:X0=0x164b9ba60, XN:X2=0xa2a0, XM:X1=0x40000010, XT:X7=0x200000000020, Dtype:B8, Id:45890 id: 42"
+   ]
+  }
+ ],
+ "inflight_only": {}
+}

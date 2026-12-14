@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "name": "scatter",
+  "slot": "slot-07",
+  "n": 2,
+  "active": 23169,
+  "total": 27926,
+  "outer": {
+    "shared_outer": "PASS",
+    "child_exit": 0,
+    "container": "e8-wave4-slot01-run-golden-scatter-2-20261214t085730z",
+    "errors": [],
+    "wall_seconds": 13.738796738999994
+  },
+  "oracle_prepare_s": 0.0019223740000029466,
+  "wall_no_oracle_s": 13.736874364999991,
+  "device_s": 11.841173999000006,
+  "native": "/home/dmin/work/e8_golden_20261214/slot-07/runs/golden-scatter-2-20261214T085730Z/actual",
+  "roles": [
+    {
+      "block": 0,
+      "role": 0,
+      "start": 2219,
+      "done": 18807
+    },
+    {
+      "block": 0,
+      "role": 1,
+      "start": 2168,
+      "done": 25205
+    },
+    {
+      "block": 0,
+      "role": 2,
+      "start": 2113,
+      "done": 25282
+    }
+  ],
+  "elf": "26dd8d078bb777035bb65631172836da2d58f6651c6c4a7f4dfaaa5922b05b21",
+  "runner": "74804e6c172be5b7196b867654cc2eff1c92bb7c5a0de0d02f12b59852f4b4bc",
+  "audit": {
+    "cosine": 0.9999999999999999,
+    "max_relative_l2": 0.0,
+    "bf16_diff": 0,
+    "label_diff": 0,
+    "first_label_diffs": [],
+    "sigma_diff": 0
+  },
+  "scale": [],
+  "guard_errors": 0,
+  "frozen_device_bytes": true,
+  "full_packet": true
+}

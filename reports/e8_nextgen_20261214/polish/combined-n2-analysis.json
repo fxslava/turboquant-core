@@ -1,0 +1,398 @@
+{
+  "name": "combined",
+  "n": 2,
+  "active": 26161,
+  "total": 29780,
+  "elf": "f1048aa36dcc9941f00537596a3ade49e26129d8ecb2bfa1545091068efd82e5",
+  "native": "/home/dmin/work/e8_polish_20261214/slot-03/runs/combined-n2-trace-20261214T074715Z/actual",
+  "cube": {
+    "mmad": [
+      [
+        8208,
+        "dtype:BF16F32"
+      ],
+      [
+        8352,
+        "dtype:BF16F32"
+      ],
+      [
+        8480,
+        "dtype:BF16F32"
+      ],
+      [
+        8608,
+        "dtype:BF16F32"
+      ],
+      [
+        8770,
+        "dtype:BF16F32"
+      ],
+      [
+        8899,
+        "dtype:BF16F32"
+      ],
+      [
+        9028,
+        "dtype:BF16F32"
+      ],
+      [
+        9157,
+        "dtype:BF16F32"
+      ]
+    ],
+    "fix": [
+      8726,
+      9462
+    ],
+    "boot": [
+      1919
+    ],
+    "events": [
+      [
+        1919,
+        "WAIT_FLAG_DEV.S",
+        "PIPE:SCALAR, XT:X8=0x8, "
+      ],
+      [
+        9345,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X1=0xa, "
+      ],
+      [
+        18616,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X0=0xa, "
+      ]
+    ],
+    "waits": [
+      {
+        "id": 8,
+        "pop": 1919,
+        "retire": 1919,
+        "span": 0
+      },
+      {
+        "id": 10,
+        "pop": 8124,
+        "retire": 9345,
+        "span": 1221
+      },
+      {
+        "id": 10,
+        "pop": 8131,
+        "retire": 18616,
+        "span": 10485
+      }
+    ],
+    "rotation": [
+      8726,
+      9462
+    ],
+    "projection": []
+  },
+  "lanes": [
+    {
+      "vf": [
+        [
+          9268,
+          "SnapshotVF",
+          526
+        ],
+        [
+          11277,
+          "NormalizeSchedule",
+          1962
+        ],
+        [
+          12933,
+          "EncodeScheduleVF",
+          1624
+        ],
+        [
+          14593,
+          "EncodeScheduleVF",
+          1643
+        ],
+        [
+          16250,
+          "EncodeScheduleVF",
+          1640
+        ],
+        [
+          17953,
+          "EncodeScheduleVF",
+          1688
+        ],
+        [
+          18605,
+          "SnapshotVF",
+          602
+        ],
+        [
+          20564,
+          "NormalizeSchedule",
+          1902
+        ],
+        [
+          22291,
+          "EncodeScheduleVF",
+          1688
+        ],
+        [
+          24019,
+          "EncodeScheduleVF",
+          1705
+        ],
+        [
+          25684,
+          "EncodeScheduleVF",
+          1647
+        ],
+        [
+          27388,
+          "EncodeScheduleVF",
+          1688
+        ]
+      ],
+      "labels": [
+        18485,
+        27945
+      ],
+      "sigma": [
+        18487,
+        27947
+      ],
+      "q": [],
+      "intervals": [
+        {
+          "SnapshotVF": 602,
+          "NormalizeSchedule": 1902,
+          "CanonicalVF": 2368,
+          "MipsVF": 3145,
+          "RestoreVF": 438,
+          "LookupVF": 777,
+          "outside": 203,
+          "interval": 9435
+        }
+      ],
+      "waits": [
+        {
+          "id": 9,
+          "pop": 8735,
+          "retire": 8735,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 17994,
+          "retire": 17994,
+          "span": 0
+        }
+      ],
+      "within_vf": {
+        "12933": {
+          "CanonicalVF": 603,
+          "MipsVF": 711,
+          "RestoreVF": 141,
+          "LookupVF": 169
+        },
+        "14593": {
+          "CanonicalVF": 588,
+          "MipsVF": 733,
+          "RestoreVF": 152,
+          "LookupVF": 170
+        },
+        "16250": {
+          "CanonicalVF": 642,
+          "MipsVF": 687,
+          "RestoreVF": 114,
+          "LookupVF": 197
+        },
+        "17953": {
+          "CanonicalVF": 641,
+          "MipsVF": 746,
+          "RestoreVF": 106,
+          "LookupVF": 195
+        },
+        "22291": {
+          "CanonicalVF": 638,
+          "MipsVF": 746,
+          "RestoreVF": 106,
+          "LookupVF": 198
+        },
+        "24019": {
+          "CanonicalVF": 564,
+          "MipsVF": 842,
+          "RestoreVF": 110,
+          "LookupVF": 189
+        },
+        "25684": {
+          "CanonicalVF": 552,
+          "MipsVF": 792,
+          "RestoreVF": 106,
+          "LookupVF": 197
+        },
+        "27388": {
+          "CanonicalVF": 614,
+          "MipsVF": 765,
+          "RestoreVF": 116,
+          "LookupVF": 193
+        }
+      }
+    },
+    {
+      "vf": [
+        [
+          9334,
+          "SnapshotVF",
+          592
+        ],
+        [
+          11268,
+          "NormalizeSchedule",
+          1887
+        ],
+        [
+          12980,
+          "EncodeScheduleVF",
+          1680
+        ],
+        [
+          14625,
+          "EncodeScheduleVF",
+          1628
+        ],
+        [
+          16363,
+          "EncodeScheduleVF",
+          1721
+        ],
+        [
+          18048,
+          "EncodeScheduleVF",
+          1670
+        ],
+        [
+          18555,
+          "SnapshotVF",
+          457
+        ],
+        [
+          20468,
+          "NormalizeSchedule",
+          1856
+        ],
+        [
+          22211,
+          "EncodeScheduleVF",
+          1704
+        ],
+        [
+          23907,
+          "EncodeScheduleVF",
+          1673
+        ],
+        [
+          25664,
+          "EncodeScheduleVF",
+          1739
+        ],
+        [
+          27367,
+          "EncodeScheduleVF",
+          1687
+        ]
+      ],
+      "labels": [
+        18480,
+        27907
+      ],
+      "sigma": [
+        18525,
+        27938
+      ],
+      "q": [],
+      "intervals": [
+        {
+          "SnapshotVF": 457,
+          "NormalizeSchedule": 1856,
+          "CanonicalVF": 2438,
+          "MipsVF": 3067,
+          "RestoreVF": 518,
+          "LookupVF": 780,
+          "outside": 203,
+          "interval": 9319
+        }
+      ],
+      "waits": [
+        {
+          "id": 9,
+          "pop": 8735,
+          "retire": 8735,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 18089,
+          "retire": 18089,
+          "span": 0
+        }
+      ],
+      "within_vf": {
+        "12980": {
+          "CanonicalVF": 598,
+          "MipsVF": 778,
+          "RestoreVF": 110,
+          "LookupVF": 194
+        },
+        "14625": {
+          "CanonicalVF": 645,
+          "MipsVF": 628,
+          "RestoreVF": 160,
+          "LookupVF": 195
+        },
+        "16363": {
+          "CanonicalVF": 558,
+          "MipsVF": 858,
+          "RestoreVF": 110,
+          "LookupVF": 195
+        },
+        "18048": {
+          "CanonicalVF": 646,
+          "MipsVF": 723,
+          "RestoreVF": 104,
+          "LookupVF": 197
+        },
+        "22211": {
+          "CanonicalVF": 621,
+          "MipsVF": 781,
+          "RestoreVF": 106,
+          "LookupVF": 196
+        },
+        "23907": {
+          "CanonicalVF": 605,
+          "MipsVF": 764,
+          "RestoreVF": 110,
+          "LookupVF": 194
+        },
+        "25664": {
+          "CanonicalVF": 610,
+          "MipsVF": 830,
+          "RestoreVF": 106,
+          "LookupVF": 193
+        },
+        "27367": {
+          "CanonicalVF": 602,
+          "MipsVF": 692,
+          "RestoreVF": 196,
+          "LookupVF": 197
+        }
+      }
+    }
+  ],
+  "paired_labels": [
+    18485,
+    27945
+  ],
+  "interior_label_delta": []
+}

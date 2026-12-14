@@ -1,0 +1,104 @@
+{
+  "scope": "host tagged event DAG, unbounded queues",
+  "positive": {
+    "0": {
+      "nodes": 0,
+      "paired_per_leg_or_local": {},
+      "wait_before_next_set": 0,
+      "ownership_edges": 0
+    },
+    "1": {
+      "nodes": 528,
+      "paired_per_leg_or_local": {
+        "C": 31,
+        "mode2": 16,
+        "0": 30,
+        "1": 30
+      },
+      "wait_before_next_set": 64,
+      "ownership_edges": 35
+    },
+    "2": {
+      "nodes": 1004,
+      "paired_per_leg_or_local": {
+        "C": 56,
+        "mode2": 30,
+        "0": 57,
+        "1": 57
+      },
+      "wait_before_next_set": 135,
+      "ownership_edges": 74
+    },
+    "3": {
+      "nodes": 1440,
+      "paired_per_leg_or_local": {
+        "C": 76,
+        "mode2": 42,
+        "0": 82,
+        "1": 82
+      },
+      "wait_before_next_set": 217,
+      "ownership_edges": 126
+    },
+    "4": {
+      "nodes": 1876,
+      "paired_per_leg_or_local": {
+        "C": 96,
+        "mode2": 54,
+        "0": 107,
+        "1": 107
+      },
+      "wait_before_next_set": 299,
+      "ownership_edges": 178
+    },
+    "5": {
+      "nodes": 2312,
+      "paired_per_leg_or_local": {
+        "C": 116,
+        "mode2": 66,
+        "0": 132,
+        "1": 132
+      },
+      "wait_before_next_set": 381,
+      "ownership_edges": 230
+    },
+    "6": {
+      "nodes": 2748,
+      "paired_per_leg_or_local": {
+        "C": 136,
+        "mode2": 78,
+        "0": 157,
+        "1": 157
+      },
+      "wait_before_next_set": 463,
+      "ownership_edges": 282
+    },
+    "7": {
+      "nodes": 3184,
+      "paired_per_leg_or_local": {
+        "C": 156,
+        "mode2": 90,
+        "0": 182,
+        "1": 182
+      },
+      "wait_before_next_set": 545,
+      "ownership_edges": 334
+    },
+    "8": {
+      "nodes": 3620,
+      "paired_per_leg_or_local": {
+        "C": 176,
+        "mode2": 102,
+        "0": 207,
+        "1": 207
+      },
+      "wait_before_next_set": 627,
+      "ownership_edges": 386
+    }
+  },
+  "rejected": {
+    "double prime": "('unbalanced', ('C', 'M_MTE1', 2))",
+    "missing query prime": "('unbalanced', ('mode2', 0, 4))",
+    "early landing return": "('ownership', ('inbox', 0, 0), 576, 200)"
+  }
+}

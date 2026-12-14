@@ -1,0 +1,946 @@
+{
+  "name": "cluster",
+  "n": 4,
+  "active": 53540,
+  "total": 57912,
+  "elf": "4937291ef9c1f92a2b0cc76090a6a7d2468706b1174e22276a8d56338de9bdf8",
+  "native": "/home/dmin/work/e8_polish_20261214/slot-02/runs/cluster-n4-trace-20261214T074652Z/actual",
+  "cube": {
+    "mmad": [
+      [
+        8130,
+        "dtype:BF16F32"
+      ],
+      [
+        8274,
+        "dtype:BF16F32"
+      ],
+      [
+        8402,
+        "dtype:BF16F32"
+      ],
+      [
+        8530,
+        "dtype:BF16F32"
+      ],
+      [
+        8723,
+        "dtype:BF16F32"
+      ],
+      [
+        8851,
+        "dtype:BF16F32"
+      ],
+      [
+        8979,
+        "dtype:BF16F32"
+      ],
+      [
+        9108,
+        "dtype:BF16F32"
+      ],
+      [
+        9301,
+        "dtype:BF16F32"
+      ],
+      [
+        9429,
+        "dtype:BF16F32"
+      ],
+      [
+        9557,
+        "dtype:BF16F32"
+      ],
+      [
+        9686,
+        "dtype:BF16F32"
+      ],
+      [
+        9848,
+        "dtype:BF16F32"
+      ],
+      [
+        9977,
+        "dtype:BF16F32"
+      ],
+      [
+        10106,
+        "dtype:BF16F32"
+      ],
+      [
+        10235,
+        "dtype:BF16F32"
+      ]
+    ],
+    "fix": [
+      8648,
+      9280,
+      21446,
+      32524
+    ],
+    "boot": [
+      1940
+    ],
+    "events": [
+      [
+        1940,
+        "WAIT_FLAG_DEV.S",
+        "PIPE:SCALAR, XT:X8=0x8, "
+      ],
+      [
+        9163,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X13=0xa, "
+      ],
+      [
+        21220,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X13=0xa, "
+      ],
+      [
+        32407,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X1=0xa, "
+      ],
+      [
+        43610,
+        "WAIT_FLAG_DEV.F",
+        "PIPE:FIXP, XT:X0=0xa, "
+      ]
+    ],
+    "waits": [
+      {
+        "id": 8,
+        "pop": 1940,
+        "retire": 1940,
+        "span": 0
+      },
+      {
+        "id": 10,
+        "pop": 8054,
+        "retire": 9163,
+        "span": 1109
+      },
+      {
+        "id": 10,
+        "pop": 8639,
+        "retire": 21220,
+        "span": 12581
+      },
+      {
+        "id": 10,
+        "pop": 9217,
+        "retire": 32407,
+        "span": 23190
+      },
+      {
+        "id": 10,
+        "pop": 9655,
+        "retire": 43610,
+        "span": 33955
+      }
+    ],
+    "rotation": [
+      8648,
+      9280,
+      21446,
+      32524
+    ],
+    "projection": []
+  },
+  "lanes": [
+    {
+      "vf": [
+        [
+          9122,
+          "SnapshotVF",
+          458
+        ],
+        [
+          10128,
+          "NormalizeSum",
+          988
+        ],
+        [
+          10933,
+          "NormalizeScale",
+          772
+        ],
+        [
+          12430,
+          "NormalizeDivide",
+          1467
+        ],
+        [
+          13009,
+          "SigmaPackVF",
+          568
+        ],
+        [
+          13236,
+          "QuerySoAVF",
+          227
+        ],
+        [
+          14934,
+          "EncodeScheduleVF",
+          1666
+        ],
+        [
+          16604,
+          "EncodeScheduleVF",
+          1653
+        ],
+        [
+          18661,
+          "EncodeScheduleVF",
+          2040
+        ],
+        [
+          20363,
+          "EncodeScheduleVF",
+          1687
+        ],
+        [
+          21209,
+          "SnapshotVF",
+          557
+        ],
+        [
+          22134,
+          "NormalizeSum",
+          912
+        ],
+        [
+          22943,
+          "NormalizeScale",
+          784
+        ],
+        [
+          24388,
+          "NormalizeDivide",
+          1419
+        ],
+        [
+          24928,
+          "SigmaPackVF",
+          528
+        ],
+        [
+          25155,
+          "QuerySoAVF",
+          227
+        ],
+        [
+          26874,
+          "EncodeScheduleVF",
+          1700
+        ],
+        [
+          28530,
+          "EncodeScheduleVF",
+          1638
+        ],
+        [
+          30180,
+          "EncodeScheduleVF",
+          1632
+        ],
+        [
+          31888,
+          "EncodeScheduleVF",
+          1690
+        ],
+        [
+          32396,
+          "SnapshotVF",
+          479
+        ],
+        [
+          33468,
+          "NormalizeSum",
+          1059
+        ],
+        [
+          34260,
+          "NormalizeScale",
+          767
+        ],
+        [
+          35790,
+          "NormalizeDivide",
+          1503
+        ],
+        [
+          36272,
+          "SigmaPackVF",
+          470
+        ],
+        [
+          36499,
+          "QuerySoAVF",
+          227
+        ],
+        [
+          38129,
+          "EncodeScheduleVF",
+          1612
+        ],
+        [
+          39784,
+          "EncodeScheduleVF",
+          1637
+        ],
+        [
+          41447,
+          "EncodeScheduleVF",
+          1645
+        ],
+        [
+          43038,
+          "EncodeScheduleVF",
+          1574
+        ],
+        [
+          43599,
+          "SnapshotVF",
+          522
+        ],
+        [
+          44674,
+          "NormalizeSum",
+          1054
+        ],
+        [
+          45365,
+          "NormalizeScale",
+          647
+        ],
+        [
+          46953,
+          "NormalizeDivide",
+          1553
+        ],
+        [
+          47560,
+          "SigmaPackVF",
+          595
+        ],
+        [
+          47787,
+          "QuerySoAVF",
+          227
+        ],
+        [
+          49489,
+          "EncodeScheduleVF",
+          1665
+        ],
+        [
+          51227,
+          "EncodeScheduleVF",
+          1716
+        ],
+        [
+          52939,
+          "EncodeScheduleVF",
+          1695
+        ],
+        [
+          54666,
+          "EncodeScheduleVF",
+          1713
+        ]
+      ],
+      "labels": [
+        20891,
+        32440,
+        43555,
+        55263
+      ],
+      "sigma": [
+        20893,
+        32442,
+        43557,
+        55265
+      ],
+      "q": [],
+      "intervals": [
+        {
+          "SnapshotVF": 557,
+          "NormalizeSum": 912,
+          "NormalizeScale": 784,
+          "NormalizeDivide": 1419,
+          "SigmaPackVF": 528,
+          "QuerySoAVF": 227,
+          "CanonicalVF": 2481,
+          "MipsVF": 2852,
+          "RestoreVF": 550,
+          "LookupVF": 777,
+          "outside": 438,
+          "interval": 11525
+        },
+        {
+          "SnapshotVF": 479,
+          "NormalizeSum": 1059,
+          "NormalizeScale": 767,
+          "NormalizeDivide": 1503,
+          "SigmaPackVF": 470,
+          "QuerySoAVF": 227,
+          "CanonicalVF": 2456,
+          "MipsVF": 2670,
+          "RestoreVF": 560,
+          "LookupVF": 782,
+          "outside": 177,
+          "interval": 11150
+        },
+        {
+          "SnapshotVF": 522,
+          "NormalizeSum": 1054,
+          "NormalizeScale": 647,
+          "NormalizeDivide": 1553,
+          "SigmaPackVF": 595,
+          "QuerySoAVF": 227,
+          "CanonicalVF": 2507,
+          "MipsVF": 2960,
+          "RestoreVF": 541,
+          "LookupVF": 781,
+          "outside": 241,
+          "interval": 11628
+        }
+      ],
+      "waits": [
+        {
+          "id": 9,
+          "pop": 8657,
+          "retire": 8657,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 20644,
+          "retire": 20644,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 31908,
+          "retire": 31908,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 43068,
+          "retire": 43068,
+          "span": 0
+        }
+      ],
+      "within_vf": {
+        "14934": {
+          "CanonicalVF": 654,
+          "MipsVF": 670,
+          "RestoreVF": 172,
+          "LookupVF": 170
+        },
+        "16604": {
+          "CanonicalVF": 628,
+          "MipsVF": 664,
+          "RestoreVF": 192,
+          "LookupVF": 169
+        },
+        "18661": {
+          "CanonicalVF": 615,
+          "MipsVF": 786,
+          "RestoreVF": 438,
+          "LookupVF": 201
+        },
+        "20363": {
+          "CanonicalVF": 606,
+          "MipsVF": 774,
+          "RestoreVF": 116,
+          "LookupVF": 191
+        },
+        "26874": {
+          "CanonicalVF": 605,
+          "MipsVF": 729,
+          "RestoreVF": 168,
+          "LookupVF": 198
+        },
+        "28530": {
+          "CanonicalVF": 604,
+          "MipsVF": 735,
+          "RestoreVF": 110,
+          "LookupVF": 189
+        },
+        "30180": {
+          "CanonicalVF": 642,
+          "MipsVF": 631,
+          "RestoreVF": 162,
+          "LookupVF": 197
+        },
+        "31888": {
+          "CanonicalVF": 630,
+          "MipsVF": 757,
+          "RestoreVF": 110,
+          "LookupVF": 193
+        },
+        "38129": {
+          "CanonicalVF": 608,
+          "MipsVF": 687,
+          "RestoreVF": 110,
+          "LookupVF": 207
+        },
+        "39784": {
+          "CanonicalVF": 638,
+          "MipsVF": 627,
+          "RestoreVF": 185,
+          "LookupVF": 187
+        },
+        "41447": {
+          "CanonicalVF": 605,
+          "MipsVF": 735,
+          "RestoreVF": 110,
+          "LookupVF": 195
+        },
+        "43038": {
+          "CanonicalVF": 605,
+          "MipsVF": 621,
+          "RestoreVF": 155,
+          "LookupVF": 193
+        },
+        "49489": {
+          "CanonicalVF": 649,
+          "MipsVF": 717,
+          "RestoreVF": 106,
+          "LookupVF": 193
+        },
+        "51227": {
+          "CanonicalVF": 645,
+          "MipsVF": 660,
+          "RestoreVF": 217,
+          "LookupVF": 194
+        },
+        "52939": {
+          "CanonicalVF": 626,
+          "MipsVF": 767,
+          "RestoreVF": 106,
+          "LookupVF": 196
+        },
+        "54666": {
+          "CanonicalVF": 587,
+          "MipsVF": 816,
+          "RestoreVF": 112,
+          "LookupVF": 198
+        }
+      }
+    },
+    {
+      "vf": [
+        [
+          9152,
+          "SnapshotVF",
+          488
+        ],
+        [
+          10151,
+          "NormalizeSum",
+          981
+        ],
+        [
+          10922,
+          "NormalizeScale",
+          738
+        ],
+        [
+          12411,
+          "NormalizeDivide",
+          1459
+        ],
+        [
+          12973,
+          "SigmaPackVF",
+          551
+        ],
+        [
+          13200,
+          "QuerySoAVF",
+          227
+        ],
+        [
+          14836,
+          "EncodeScheduleVF",
+          1604
+        ],
+        [
+          16528,
+          "EncodeScheduleVF",
+          1675
+        ],
+        [
+          18256,
+          "EncodeScheduleVF",
+          1711
+        ],
+        [
+          19918,
+          "EncodeScheduleVF",
+          1647
+        ],
+        [
+          20675,
+          "SnapshotVF",
+          468
+        ],
+        [
+          21650,
+          "NormalizeSum",
+          962
+        ],
+        [
+          22384,
+          "NormalizeScale",
+          709
+        ],
+        [
+          23879,
+          "NormalizeDivide",
+          1469
+        ],
+        [
+          24324,
+          "SigmaPackVF",
+          433
+        ],
+        [
+          24573,
+          "QuerySoAVF",
+          249
+        ],
+        [
+          26282,
+          "EncodeScheduleVF",
+          1690
+        ],
+        [
+          27912,
+          "EncodeScheduleVF",
+          1612
+        ],
+        [
+          29605,
+          "EncodeScheduleVF",
+          1675
+        ],
+        [
+          31348,
+          "EncodeScheduleVF",
+          1725
+        ],
+        [
+          31977,
+          "SnapshotVF",
+          600
+        ],
+        [
+          33044,
+          "NormalizeSum",
+          1054
+        ],
+        [
+          33832,
+          "NormalizeScale",
+          763
+        ],
+        [
+          35288,
+          "NormalizeDivide",
+          1429
+        ],
+        [
+          35729,
+          "SigmaPackVF",
+          429
+        ],
+        [
+          35996,
+          "QuerySoAVF",
+          267
+        ],
+        [
+          37697,
+          "EncodeScheduleVF",
+          1683
+        ],
+        [
+          39329,
+          "EncodeScheduleVF",
+          1614
+        ],
+        [
+          41006,
+          "EncodeScheduleVF",
+          1659
+        ],
+        [
+          42647,
+          "EncodeScheduleVF",
+          1624
+        ],
+        [
+          43266,
+          "SnapshotVF",
+          580
+        ],
+        [
+          44234,
+          "NormalizeSum",
+          947
+        ],
+        [
+          44983,
+          "NormalizeScale",
+          705
+        ],
+        [
+          46498,
+          "NormalizeDivide",
+          1480
+        ],
+        [
+          47088,
+          "SigmaPackVF",
+          578
+        ],
+        [
+          47315,
+          "QuerySoAVF",
+          227
+        ],
+        [
+          49052,
+          "EncodeScheduleVF",
+          1700
+        ],
+        [
+          50733,
+          "EncodeScheduleVF",
+          1659
+        ],
+        [
+          52398,
+          "EncodeScheduleVF",
+          1648
+        ],
+        [
+          54100,
+          "EncodeScheduleVF",
+          1688
+        ]
+      ],
+      "labels": [
+        20497,
+        31787,
+        43108,
+        54613
+      ],
+      "sigma": [
+        20499,
+        31928,
+        43110,
+        54688
+      ],
+      "q": [],
+      "intervals": [
+        {
+          "SnapshotVF": 468,
+          "NormalizeSum": 962,
+          "NormalizeScale": 709,
+          "NormalizeDivide": 1469,
+          "SigmaPackVF": 433,
+          "QuerySoAVF": 249,
+          "CanonicalVF": 2449,
+          "MipsVF": 3036,
+          "RestoreVF": 437,
+          "LookupVF": 780,
+          "outside": 438,
+          "interval": 11430
+        },
+        {
+          "SnapshotVF": 600,
+          "NormalizeSum": 1054,
+          "NormalizeScale": 763,
+          "NormalizeDivide": 1429,
+          "SigmaPackVF": 429,
+          "QuerySoAVF": 267,
+          "CanonicalVF": 2442,
+          "MipsVF": 2786,
+          "RestoreVF": 579,
+          "LookupVF": 773,
+          "outside": 177,
+          "interval": 11299
+        },
+        {
+          "SnapshotVF": 580,
+          "NormalizeSum": 947,
+          "NormalizeScale": 705,
+          "NormalizeDivide": 1480,
+          "SigmaPackVF": 578,
+          "QuerySoAVF": 227,
+          "CanonicalVF": 2366,
+          "MipsVF": 2915,
+          "RestoreVF": 632,
+          "LookupVF": 782,
+          "outside": 241,
+          "interval": 11453
+        }
+      ],
+      "waits": [
+        {
+          "id": 9,
+          "pop": 8657,
+          "retire": 8657,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 20199,
+          "retire": 20199,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 31368,
+          "retire": 31368,
+          "span": 0
+        },
+        {
+          "id": 9,
+          "pop": 42677,
+          "retire": 42677,
+          "span": 0
+        }
+      ],
+      "within_vf": {
+        "14836": {
+          "CanonicalVF": 620,
+          "MipsVF": 680,
+          "RestoreVF": 106,
+          "LookupVF": 198
+        },
+        "16528": {
+          "CanonicalVF": 597,
+          "MipsVF": 704,
+          "RestoreVF": 183,
+          "LookupVF": 191
+        },
+        "18256": {
+          "CanonicalVF": 622,
+          "MipsVF": 731,
+          "RestoreVF": 159,
+          "LookupVF": 199
+        },
+        "19918": {
+          "CanonicalVF": 645,
+          "MipsVF": 697,
+          "RestoreVF": 112,
+          "LookupVF": 193
+        },
+        "26282": {
+          "CanonicalVF": 599,
+          "MipsVF": 789,
+          "RestoreVF": 106,
+          "LookupVF": 196
+        },
+        "27912": {
+          "CanonicalVF": 624,
+          "MipsVF": 684,
+          "RestoreVF": 110,
+          "LookupVF": 194
+        },
+        "29605": {
+          "CanonicalVF": 647,
+          "MipsVF": 724,
+          "RestoreVF": 111,
+          "LookupVF": 193
+        },
+        "31348": {
+          "CanonicalVF": 579,
+          "MipsVF": 839,
+          "RestoreVF": 110,
+          "LookupVF": 197
+        },
+        "37697": {
+          "CanonicalVF": 605,
+          "MipsVF": 747,
+          "RestoreVF": 137,
+          "LookupVF": 194
+        },
+        "39329": {
+          "CanonicalVF": 616,
+          "MipsVF": 659,
+          "RestoreVF": 148,
+          "LookupVF": 191
+        },
+        "41006": {
+          "CanonicalVF": 626,
+          "MipsVF": 653,
+          "RestoreVF": 184,
+          "LookupVF": 196
+        },
+        "42647": {
+          "CanonicalVF": 595,
+          "MipsVF": 727,
+          "RestoreVF": 110,
+          "LookupVF": 192
+        },
+        "49052": {
+          "CanonicalVF": 633,
+          "MipsVF": 747,
+          "RestoreVF": 123,
+          "LookupVF": 197
+        },
+        "50733": {
+          "CanonicalVF": 569,
+          "MipsVF": 755,
+          "RestoreVF": 142,
+          "LookupVF": 193
+        },
+        "52398": {
+          "CanonicalVF": 608,
+          "MipsVF": 734,
+          "RestoreVF": 110,
+          "LookupVF": 196
+        },
+        "54100": {
+          "CanonicalVF": 556,
+          "MipsVF": 679,
+          "RestoreVF": 257,
+          "LookupVF": 196
+        }
+      }
+    }
+  ],
+  "paired_labels": [
+    20891,
+    32440,
+    43555,
+    55263
+  ],
+  "interior_label_delta": [
+    11115
+  ],
+  "mean_vf": {
+    "CanonicalVF": 2442.75,
+    "LookupVF": 779.5,
+    "MipsVF": 2832.75,
+    "NormalizeDivide": 1491.25,
+    "NormalizeScale": 720.5,
+    "NormalizeSum": 1028.5,
+    "QuerySoAVF": 237,
+    "RestoreVF": 578,
+    "SigmaPackVF": 518,
+    "SnapshotVF": 545.25,
+    "interval": 11382.5,
+    "outside": 209
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "suite": "scatter",
+  "exit": 0,
+  "status": "PASS",
+  "elf": "72d0e7a125113418c26e7ccefc6319d81fe67fd5afdabfc8fcf9b11744c3aba2",
+  "wall_s": 29.073276952000015,
+  "summary": [
+    "53:   key cache step a               524288/524288 bytes bit-exact",
+    "53:   value cache step a             524288/524288 bytes bit-exact",
+    "53:   scale cache step a              32768/32768 bytes bit-exact",
+    "53:   key cache step b               524288/524288 bytes bit-exact",
+    "53:   value cache step b             524288/524288 bytes bit-exact",
+    "53:   scale cache step b              32768/32768 bytes bit-exact",
+    "53: PASS scatter: both steps bit-identical to the PyTorch golden, including the",
+    "53: [INFO] Total tick: 28067"
+  ]
+}

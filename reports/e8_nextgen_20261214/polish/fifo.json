@@ -1,0 +1,584 @@
+{
+  "norm": [
+    {
+      "nodes": 0,
+      "paired_per_leg_or_local": {},
+      "wait_before_next_set": 0,
+      "ownership_edges": 0
+    },
+    {
+      "nodes": 410,
+      "paired_per_leg_or_local": {
+        "C": 23,
+        "mode2": 6,
+        "0": 24,
+        "1": 24
+      },
+      "wait_before_next_set": 46,
+      "ownership_edges": 57
+    },
+    {
+      "nodes": 758,
+      "paired_per_leg_or_local": {
+        "C": 40,
+        "mode2": 10,
+        "0": 45,
+        "1": 45
+      },
+      "wait_before_next_set": 99,
+      "ownership_edges": 118
+    },
+    {
+      "nodes": 1086,
+      "paired_per_leg_or_local": {
+        "C": 54,
+        "mode2": 14,
+        "0": 65,
+        "1": 65
+      },
+      "wait_before_next_set": 157,
+      "ownership_edges": 184
+    },
+    {
+      "nodes": 1414,
+      "paired_per_leg_or_local": {
+        "C": 68,
+        "mode2": 18,
+        "0": 85,
+        "1": 85
+      },
+      "wait_before_next_set": 215,
+      "ownership_edges": 250
+    },
+    {
+      "nodes": 1742,
+      "paired_per_leg_or_local": {
+        "C": 82,
+        "mode2": 22,
+        "0": 105,
+        "1": 105
+      },
+      "wait_before_next_set": 273,
+      "ownership_edges": 316
+    },
+    {
+      "nodes": 2070,
+      "paired_per_leg_or_local": {
+        "C": 96,
+        "mode2": 26,
+        "0": 125,
+        "1": 125
+      },
+      "wait_before_next_set": 331,
+      "ownership_edges": 382
+    },
+    {
+      "nodes": 2398,
+      "paired_per_leg_or_local": {
+        "C": 110,
+        "mode2": 30,
+        "0": 145,
+        "1": 145
+      },
+      "wait_before_next_set": 389,
+      "ownership_edges": 448
+    },
+    {
+      "nodes": 2726,
+      "paired_per_leg_or_local": {
+        "C": 124,
+        "mode2": 34,
+        "0": 165,
+        "1": 165
+      },
+      "wait_before_next_set": 447,
+      "ownership_edges": 514
+    }
+  ],
+  "norm_negative_control": "('unbalanced', ('mode2', 0, 10))",
+  "cluster": [
+    {
+      "nodes": 0,
+      "paired_per_leg_or_local": {},
+      "wait_before_next_set": 0,
+      "ownership_edges": 0
+    },
+    {
+      "nodes": 430,
+      "paired_per_leg_or_local": {
+        "C": 23,
+        "mode2": 6,
+        "0": 15,
+        "1": 15
+      },
+      "wait_before_next_set": 28,
+      "ownership_edges": 33
+    },
+    {
+      "nodes": 798,
+      "paired_per_leg_or_local": {
+        "C": 40,
+        "mode2": 10,
+        "0": 27,
+        "1": 27
+      },
+      "wait_before_next_set": 63,
+      "ownership_edges": 70
+    },
+    {
+      "nodes": 1146,
+      "paired_per_leg_or_local": {
+        "C": 54,
+        "mode2": 14,
+        "0": 38,
+        "1": 38
+      },
+      "wait_before_next_set": 103,
+      "ownership_edges": 112
+    },
+    {
+      "nodes": 1494,
+      "paired_per_leg_or_local": {
+        "C": 68,
+        "mode2": 18,
+        "0": 49,
+        "1": 49
+      },
+      "wait_before_next_set": 143,
+      "ownership_edges": 154
+    },
+    {
+      "nodes": 1842,
+      "paired_per_leg_or_local": {
+        "C": 82,
+        "mode2": 22,
+        "0": 60,
+        "1": 60
+      },
+      "wait_before_next_set": 183,
+      "ownership_edges": 196
+    },
+    {
+      "nodes": 2190,
+      "paired_per_leg_or_local": {
+        "C": 96,
+        "mode2": 26,
+        "0": 71,
+        "1": 71
+      },
+      "wait_before_next_set": 223,
+      "ownership_edges": 238
+    },
+    {
+      "nodes": 2538,
+      "paired_per_leg_or_local": {
+        "C": 110,
+        "mode2": 30,
+        "0": 82,
+        "1": 82
+      },
+      "wait_before_next_set": 263,
+      "ownership_edges": 280
+    },
+    {
+      "nodes": 2886,
+      "paired_per_leg_or_local": {
+        "C": 124,
+        "mode2": 34,
+        "0": 93,
+        "1": 93
+      },
+      "wait_before_next_set": 303,
+      "ownership_edges": 322
+    }
+  ],
+  "cluster_negative_control": "('unbalanced', ('mode2', 0, 10))",
+  "combined": [
+    {
+      "nodes": 0,
+      "paired_per_leg_or_local": {},
+      "wait_before_next_set": 0,
+      "ownership_edges": 0
+    },
+    {
+      "nodes": 266,
+      "paired_per_leg_or_local": {
+        "C": 23,
+        "mode2": 6,
+        "0": 12,
+        "1": 12
+      },
+      "wait_before_next_set": 22,
+      "ownership_edges": 33
+    },
+    {
+      "nodes": 470,
+      "paired_per_leg_or_local": {
+        "C": 40,
+        "mode2": 10,
+        "0": 21,
+        "1": 21
+      },
+      "wait_before_next_set": 51,
+      "ownership_edges": 70
+    },
+    {
+      "nodes": 654,
+      "paired_per_leg_or_local": {
+        "C": 54,
+        "mode2": 14,
+        "0": 29,
+        "1": 29
+      },
+      "wait_before_next_set": 85,
+      "ownership_edges": 112
+    },
+    {
+      "nodes": 838,
+      "paired_per_leg_or_local": {
+        "C": 68,
+        "mode2": 18,
+        "0": 37,
+        "1": 37
+      },
+      "wait_before_next_set": 119,
+      "ownership_edges": 154
+    },
+    {
+      "nodes": 1022,
+      "paired_per_leg_or_local": {
+        "C": 82,
+        "mode2": 22,
+        "0": 45,
+        "1": 45
+      },
+      "wait_before_next_set": 153,
+      "ownership_edges": 196
+    },
+    {
+      "nodes": 1206,
+      "paired_per_leg_or_local": {
+        "C": 96,
+        "mode2": 26,
+        "0": 53,
+        "1": 53
+      },
+      "wait_before_next_set": 187,
+      "ownership_edges": 238
+    },
+    {
+      "nodes": 1390,
+      "paired_per_leg_or_local": {
+        "C": 110,
+        "mode2": 30,
+        "0": 61,
+        "1": 61
+      },
+      "wait_before_next_set": 221,
+      "ownership_edges": 280
+    },
+    {
+      "nodes": 1574,
+      "paired_per_leg_or_local": {
+        "C": 124,
+        "mode2": 34,
+        "0": 69,
+        "1": 69
+      },
+      "wait_before_next_set": 255,
+      "ownership_edges": 322
+    }
+  ],
+  "combined_negative_control": "('unbalanced', ('mode2', 0, 10))",
+  "balanced": [
+    {
+      "nodes": 0,
+      "paired_per_leg_or_local": {},
+      "wait_before_next_set": 0,
+      "ownership_edges": 0
+    },
+    {
+      "nodes": 362,
+      "paired_per_leg_or_local": {
+        "C": 23,
+        "mode2": 6,
+        "0": 20,
+        "1": 20
+      },
+      "wait_before_next_set": 38,
+      "ownership_edges": 49
+    },
+    {
+      "nodes": 662,
+      "paired_per_leg_or_local": {
+        "C": 40,
+        "mode2": 10,
+        "0": 37,
+        "1": 37
+      },
+      "wait_before_next_set": 83,
+      "ownership_edges": 102
+    },
+    {
+      "nodes": 942,
+      "paired_per_leg_or_local": {
+        "C": 54,
+        "mode2": 14,
+        "0": 53,
+        "1": 53
+      },
+      "wait_before_next_set": 133,
+      "ownership_edges": 160
+    },
+    {
+      "nodes": 1222,
+      "paired_per_leg_or_local": {
+        "C": 68,
+        "mode2": 18,
+        "0": 69,
+        "1": 69
+      },
+      "wait_before_next_set": 183,
+      "ownership_edges": 218
+    },
+    {
+      "nodes": 1502,
+      "paired_per_leg_or_local": {
+        "C": 82,
+        "mode2": 22,
+        "0": 85,
+        "1": 85
+      },
+      "wait_before_next_set": 233,
+      "ownership_edges": 276
+    },
+    {
+      "nodes": 1782,
+      "paired_per_leg_or_local": {
+        "C": 96,
+        "mode2": 26,
+        "0": 101,
+        "1": 101
+      },
+      "wait_before_next_set": 283,
+      "ownership_edges": 334
+    },
+    {
+      "nodes": 2062,
+      "paired_per_leg_or_local": {
+        "C": 110,
+        "mode2": 30,
+        "0": 117,
+        "1": 117
+      },
+      "wait_before_next_set": 333,
+      "ownership_edges": 392
+    },
+    {
+      "nodes": 2342,
+      "paired_per_leg_or_local": {
+        "C": 124,
+        "mode2": 34,
+        "0": 133,
+        "1": 133
+      },
+      "wait_before_next_set": 383,
+      "ownership_edges": 450
+    }
+  ],
+  "balanced_negative_control": "('unbalanced', ('mode2', 0, 10))",
+  "drain": [
+    {
+      "nodes": 0,
+      "paired_per_leg_or_local": {},
+      "wait_before_next_set": 0,
+      "ownership_edges": 0
+    },
+    {
+      "nodes": 410,
+      "paired_per_leg_or_local": {
+        "C": 23,
+        "mode2": 6,
+        "0": 24,
+        "1": 24
+      },
+      "wait_before_next_set": 46,
+      "ownership_edges": 57
+    },
+    {
+      "nodes": 758,
+      "paired_per_leg_or_local": {
+        "C": 40,
+        "mode2": 10,
+        "0": 45,
+        "1": 45
+      },
+      "wait_before_next_set": 99,
+      "ownership_edges": 118
+    },
+    {
+      "nodes": 1086,
+      "paired_per_leg_or_local": {
+        "C": 54,
+        "mode2": 14,
+        "0": 65,
+        "1": 65
+      },
+      "wait_before_next_set": 157,
+      "ownership_edges": 184
+    },
+    {
+      "nodes": 1414,
+      "paired_per_leg_or_local": {
+        "C": 68,
+        "mode2": 18,
+        "0": 85,
+        "1": 85
+      },
+      "wait_before_next_set": 215,
+      "ownership_edges": 250
+    },
+    {
+      "nodes": 1742,
+      "paired_per_leg_or_local": {
+        "C": 82,
+        "mode2": 22,
+        "0": 105,
+        "1": 105
+      },
+      "wait_before_next_set": 273,
+      "ownership_edges": 316
+    },
+    {
+      "nodes": 2070,
+      "paired_per_leg_or_local": {
+        "C": 96,
+        "mode2": 26,
+        "0": 125,
+        "1": 125
+      },
+      "wait_before_next_set": 331,
+      "ownership_edges": 382
+    },
+    {
+      "nodes": 2398,
+      "paired_per_leg_or_local": {
+        "C": 110,
+        "mode2": 30,
+        "0": 145,
+        "1": 145
+      },
+      "wait_before_next_set": 389,
+      "ownership_edges": 448
+    },
+    {
+      "nodes": 2726,
+      "paired_per_leg_or_local": {
+        "C": 124,
+        "mode2": 34,
+        "0": 165,
+        "1": 165
+      },
+      "wait_before_next_set": 447,
+      "ownership_edges": 514
+    }
+  ],
+  "drain_negative_control": "('unbalanced', ('mode2', 0, 10))",
+  "sorted": [
+    {
+      "nodes": 0,
+      "paired_per_leg_or_local": {},
+      "wait_before_next_set": 0,
+      "ownership_edges": 0
+    },
+    {
+      "nodes": 410,
+      "paired_per_leg_or_local": {
+        "C": 23,
+        "mode2": 6,
+        "0": 24,
+        "1": 24
+      },
+      "wait_before_next_set": 46,
+      "ownership_edges": 57
+    },
+    {
+      "nodes": 758,
+      "paired_per_leg_or_local": {
+        "C": 40,
+        "mode2": 10,
+        "0": 45,
+        "1": 45
+      },
+      "wait_before_next_set": 99,
+      "ownership_edges": 118
+    },
+    {
+      "nodes": 1086,
+      "paired_per_leg_or_local": {
+        "C": 54,
+        "mode2": 14,
+        "0": 65,
+        "1": 65
+      },
+      "wait_before_next_set": 157,
+      "ownership_edges": 184
+    },
+    {
+      "nodes": 1414,
+      "paired_per_leg_or_local": {
+        "C": 68,
+        "mode2": 18,
+        "0": 85,
+        "1": 85
+      },
+      "wait_before_next_set": 215,
+      "ownership_edges": 250
+    },
+    {
+      "nodes": 1742,
+      "paired_per_leg_or_local": {
+        "C": 82,
+        "mode2": 22,
+        "0": 105,
+        "1": 105
+      },
+      "wait_before_next_set": 273,
+      "ownership_edges": 316
+    },
+    {
+      "nodes": 2070,
+      "paired_per_leg_or_local": {
+        "C": 96,
+        "mode2": 26,
+        "0": 125,
+        "1": 125
+      },
+      "wait_before_next_set": 331,
+      "ownership_edges": 382
+    },
+    {
+      "nodes": 2398,
+      "paired_per_leg_or_local": {
+        "C": 110,
+        "mode2": 30,
+        "0": 145,
+        "1": 145
+      },
+      "wait_before_next_set": 389,
+      "ownership_edges": 448
+    },
+    {
+      "nodes": 2726,
+      "paired_per_leg_or_local": {
+        "C": 124,
+        "mode2": 34,
+        "0": 165,
+        "1": 165
+      },
+      "wait_before_next_set": 447,
+      "ownership_edges": 514
+    }
+  ],
+  "sorted_negative_control": "('unbalanced', ('mode2', 0, 10))"
+}

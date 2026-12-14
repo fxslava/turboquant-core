@@ -1,0 +1,46 @@
+map: valid, label runs, unique sigma beats, shared lines (before routing)
+dense (16, 2, 2, 1)
+  routed: valid / padded capacity, label runs, sigma beats, shared lines 16 64 2 2 0
+edge (16, 2, 2, 0)
+  routed: valid / padded capacity, label runs, sigma beats, shared lines 16 32 2 2 0
+sparse (16, 16, 16, 0)
+  routed: valid / padded capacity, label runs, sigma beats, shared lines 16 32 16 16 0
+split (32, 32, 4, 17)
+  routed: valid / padded capacity, label runs, sigma beats, shared lines 32 128 32 4 0
+holes (5, 4, 4, 0)
+  routed: valid / padded capacity, label runs, sigma beats, shared lines 5 32 4 4 0
+empty (0, 0, 0, 0)
+  routed: valid / padded capacity, label runs, sigma beats, shared lines 0 0 0 0 0
+routed ownership, payload/guards and duplicate checks passed
+bank 8224 1
+bank 16448 2
+bank 40544 3
+bank 41120 5
+bank 41056 3
+bank 41632 5
+bank 58368 0
+bank 58464 3
+bank 131072 8
+interior ticks: min mean max
+CanonicalVF 590 590 590
+LookupVF 735 759.4 791
+MipsVF 1554 1557.2 1562
+NormalizeSchedule 1460 1729.1 1945
+RestoreVF 624 627.6 630
+SnapshotVF 93 351.3 590
+interval 5537 6027.6 6417
+outside 403 413 428
+lookup end to scale retirement 462 522.4 581
+modeled steady ticks: sigma/metadata extra, DMA 600/6000/8000
+0 [6027.6, 6027.6, 8000.0]
+128 [6155.6, 6155.6, 8000.0]
+512 [6539.6, 6539.6, 8000.0]
+1024 [7051.6, 7051.6, 8000.0]
+issue 7 extra runs x 16/64 ticks [6651.6, 6987.6]
+cube 5000/7000 [6539.6, 7000.0]
+one stage -10% / +10%, extra 512
+NormalizeSchedule [6366.69, 6712.51]
+CanonicalVF [6480.6, 6598.6]
+MipsVF [6383.88, 6695.32]
+RestoreVF [6476.84, 6602.36]
+LookupVF [6463.66, 6615.54]

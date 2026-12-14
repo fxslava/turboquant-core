@@ -1,0 +1,119 @@
+{
+  "cases": {
+    "contiguous1": {
+      "n": 1,
+      "kind": "regular",
+      "region": 3,
+      "slots": [
+        64,
+        72
+      ],
+      "scatter": true,
+      "oracle_s": 0,
+      "sha256": {
+        "reconstruction_f32.bin": "91447fa6c7027ceaed51a18b62416cae33aea321d595437443f9b9d615be100f",
+        "tables.bin": "f130aa77e8eae0ba923634bf48fcf6c5eb9030350e741528a7e9c4eca9601fdb",
+        "codebook_scaled_f32.bin": "8fe2fbe517ab4701f439c1e1b72f46bb51e329cb35b8dfb270f2106dc4d398b5",
+        "aux.bin": "885623de7fa4237dc1865b0b036dc6d862a0045be99308bb48f5a3259ece3ac0",
+        "raw_bf16.bin": "6cf1bb3fb95fd45b202b777f16f8f53966c062c0be151af813252c61b02cd8de",
+        "labels_u16.bin": "b4c4e292f3b994f644eb38348f6dfef8a247e507f799aeedb5dd32a2a933c0e6",
+        "sigma_f32.bin": "47ab8cc4fc9ac3ceee3086a6536f223a7f58243db1682b5a4049562514357349",
+        "expected_cache.bin": "39a13846559fb77a37e84c1b5c78ae9cec3e98af6c096e4773c2c6434a3ea7ec",
+        "metadata.bin": "ed993cfb68f06aaeab8d31c1a979fcc5717fe65fa19e11582cbbc4ae8811eb15"
+      },
+      "oracle_reused_from": "scatter1"
+    },
+    "contiguous2": {
+      "n": 2,
+      "kind": "regular",
+      "region": 3,
+      "slots": [
+        64,
+        72,
+        80,
+        88
+      ],
+      "scatter": true,
+      "oracle_s": 0,
+      "sha256": {
+        "reconstruction_f32.bin": "a4859a8d9151e4cd398dd20fa54a84c21bf5d7452598979d28ab94b12b199155",
+        "tables.bin": "f130aa77e8eae0ba923634bf48fcf6c5eb9030350e741528a7e9c4eca9601fdb",
+        "codebook_scaled_f32.bin": "8fe2fbe517ab4701f439c1e1b72f46bb51e329cb35b8dfb270f2106dc4d398b5",
+        "aux.bin": "885623de7fa4237dc1865b0b036dc6d862a0045be99308bb48f5a3259ece3ac0",
+        "raw_bf16.bin": "eded297e1cb43b344c72e3771287e2b196d9c8029b52d0b73134f1353c69dbfd",
+        "labels_u16.bin": "c47d540e36a50caacc080db84270035f569d550869385f11c89fd78c95fee556",
+        "sigma_f32.bin": "17cae361ea5f5299a949dfaed4dea9ad3681f8631a1028f801beec0932c5f8d9",
+        "expected_cache.bin": "a2b78a25e4311bfc86a526b84887ce050ec505999e178b3872cc558af361fe3b",
+        "metadata.bin": "85adf25c9d256309b82ebdfe6e824e571ef538400d763bb7997ff3cd5f90b627"
+      },
+      "oracle_reused_from": "scatter2"
+    },
+    "contiguous4": {
+      "n": 4,
+      "kind": "regular",
+      "region": 3,
+      "slots": [
+        64,
+        72,
+        80,
+        88,
+        96,
+        104,
+        112,
+        120
+      ],
+      "scatter": true,
+      "oracle_s": 0,
+      "sha256": {
+        "reconstruction_f32.bin": "ae576954a469474842634abe17f2a4d13cec1bfd52a3c33a07a1e4ce28e689d5",
+        "tables.bin": "f130aa77e8eae0ba923634bf48fcf6c5eb9030350e741528a7e9c4eca9601fdb",
+        "codebook_scaled_f32.bin": "8fe2fbe517ab4701f439c1e1b72f46bb51e329cb35b8dfb270f2106dc4d398b5",
+        "aux.bin": "885623de7fa4237dc1865b0b036dc6d862a0045be99308bb48f5a3259ece3ac0",
+        "raw_bf16.bin": "8fe39400342f8787f57a6f0c7242d3f3e8e0e5e94174557a26cf18b36b85162a",
+        "labels_u16.bin": "a17d968d2ea4572dd19501f5978ef18404ddd086071edbdde2c448d0209461aa",
+        "sigma_f32.bin": "59d2bddaaa4951e492ab13b5f296b7cd47f568bb87995db0f7d9fb7dc65a1b4e",
+        "expected_cache.bin": "a9ba335f24a342a6f627ecab5feb165aa27e8975bdd3a6cc1b42f0d079f5dcfd",
+        "metadata.bin": "eda9642cc5e8492550156ef4c3aee7e7bba91d6697a12a0c600ad6b2e6449c9e"
+      },
+      "oracle_reused_from": "scatter4"
+    },
+    "contiguous8": {
+      "n": 8,
+      "kind": "regular",
+      "region": 3,
+      "slots": [
+        64,
+        72,
+        80,
+        88,
+        96,
+        104,
+        112,
+        120,
+        128,
+        136,
+        144,
+        152,
+        160,
+        168,
+        176,
+        184
+      ],
+      "scatter": true,
+      "oracle_s": 0,
+      "sha256": {
+        "reconstruction_f32.bin": "a1ecb8b5997cd4e276d9cad0bc2da1246efc2bb91013d16e0c0f026d9888c22e",
+        "tables.bin": "f130aa77e8eae0ba923634bf48fcf6c5eb9030350e741528a7e9c4eca9601fdb",
+        "codebook_scaled_f32.bin": "8fe2fbe517ab4701f439c1e1b72f46bb51e329cb35b8dfb270f2106dc4d398b5",
+        "aux.bin": "885623de7fa4237dc1865b0b036dc6d862a0045be99308bb48f5a3259ece3ac0",
+        "raw_bf16.bin": "53607ab7ab7b9de1be4fe5d421ea01b9e26c4039c2e7cf5eca205919b0b79fe3",
+        "labels_u16.bin": "f34614e60146064772dc67422e10314250c27e81de168876af39ffe36c509839",
+        "sigma_f32.bin": "bc0e2ed01b24cfe5955d35b85440dc9a4d3fc9ec742bac20f8e7d91e97b96c04",
+        "expected_cache.bin": "ed1c58872cd14a76671338e81291098cc9fe81d5c9ed2450f62c719f9b9f25cf",
+        "metadata.bin": "44e9473aa2cada99f7e1ab761fbb1fdca85358d5a9ed60575abb41d15e03e039"
+      },
+      "oracle_reused_from": "scatter8"
+    }
+  },
+  "host_total_s": 0.11259292300007928
+}

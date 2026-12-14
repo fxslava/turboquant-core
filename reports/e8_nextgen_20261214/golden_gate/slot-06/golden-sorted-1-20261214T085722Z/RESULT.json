@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "name": "sorted",
+  "slot": "slot-06",
+  "n": 1,
+  "active": 16232,
+  "total": 21081,
+  "outer": {
+    "shared_outer": "PASS",
+    "child_exit": 0,
+    "container": "e8-wave4-slot01-run-golden-sorted-1-20261214t085722z",
+    "errors": [],
+    "wall_seconds": 8.515499167000002
+  },
+  "oracle_prepare_s": 0.003912538000008681,
+  "wall_no_oracle_s": 8.511586628999993,
+  "device_s": 6.41464361700001,
+  "native": "/home/dmin/work/e8_golden_20261214/slot-06/runs/golden-sorted-1-20261214T085722Z/actual",
+  "roles": [
+    {
+      "block": 0,
+      "role": 0,
+      "start": 2557,
+      "done": 10051
+    },
+    {
+      "block": 0,
+      "role": 1,
+      "start": 2506,
+      "done": 18683
+    },
+    {
+      "block": 0,
+      "role": 2,
+      "start": 2451,
+      "done": 18644
+    }
+  ],
+  "elf": "f6bda582eff98ebe0deac64c4018af818ab290530dd4df2760c57b028de20704",
+  "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+  "audit": {
+    "cosine": 0.9999999999999999,
+    "max_relative_l2": 0.0,
+    "bf16_diff": 0,
+    "label_diff": 0,
+    "first_label_diffs": [],
+    "sigma_diff": 0
+  },
+  "scale": [],
+  "guard_errors": 0,
+  "frozen_device_bytes": true,
+  "full_packet": false
+}

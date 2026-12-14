@@ -1,0 +1,78 @@
+{
+  "compact": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    27,
+    28,
+    30,
+    32,
+    34,
+    36
+  ],
+  "aux": {
+    "bytes": 13824,
+    "sha256": "885623de7fa4237dc1865b0b036dc6d862a0045be99308bb48f5a3259ece3ac0"
+  },
+  "all_labels": 56881,
+  "builds": {
+    "late": {
+      "so_sha256": "709d91d7bcca90a8d8586c64f8c3a5a2900ef3b9e8c1f5c77b2fa598909fa30c",
+      "vec_sha256": "a84cacfae160d5b818e8fd43491b51ca10123e23238fdd8c09f2434f31648a40",
+      "zero_stack_records": 110,
+      "initial_mmad_before_boot": 4
+    },
+    "early": {
+      "so_sha256": "f4f6983666fbeb23904f22fbcd49d6686b6e67fc2848b89e90a9ceac2f584bc9",
+      "vec_sha256": "a84cacfae160d5b818e8fd43491b51ca10123e23238fdd8c09f2434f31648a40",
+      "zero_stack_records": 110,
+      "initial_mmad_before_boot": 0
+    }
+  },
+  "cases": {
+    "regular": {
+      "rows": 128,
+      "mismatches": 0,
+      "max_rel": 0.0,
+      "min_cos": 0.9999999999999998,
+      "bf16_steps": 0,
+      "gate": true
+    },
+    "historical": {
+      "rows": 88,
+      "mismatches": 0,
+      "max_rel": 0.0,
+      "min_cos": 0.9999999999999998,
+      "bf16_steps": 0,
+      "gate": true
+    },
+    "fresh": {
+      "rows": 67,
+      "mismatches": 0,
+      "max_rel": 0.0,
+      "min_cos": 0.9999999999999998,
+      "bf16_steps": 0,
+      "gate": true
+    },
+    "stress": {
+      "rows": 5120,
+      "mismatches": 0,
+      "max_rel": 0.0,
+      "min_cos": 0.9999999999999998,
+      "bf16_steps": 0,
+      "gate": true
+    }
+  },
+  "scope": "Host proxy with x@Pi, FP32 normalization oracle, source-derived channel ids, pair score minus parity correction and exact rank. No target timing."
+}

@@ -1,0 +1,13 @@
+{
+  "owner": "codex_e8_golden_20261214",
+  "generation": 11,
+  "slots": [
+    "slot-06",
+    "slot-07",
+    "slot-01",
+    "slot-02"
+  ],
+  "phase": "extend",
+  "updated_utc": "2026-12-14T08:59:47.147655+00:00",
+  "report": "C:\\Ascend\\turboquant-core\\reports\\e8_nextgen_20261214\\golden_gate"
+}

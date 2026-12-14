@@ -1,0 +1,1878 @@
+{
+  "early": {
+    "elf": "f4f6983666fbeb23904f22fbcd49d6686b6e67fc2848b89e90a9ceac2f584bc9",
+    "primary": {
+      "1": {
+        "name": "early",
+        "slot": "slot-01",
+        "n": 1,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n1-primary-20261214T073026Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n1-primary-20261214T073026Z/COMMAND.json"
+        ],
+        "elf": "f4f6983666fbeb23904f22fbcd49d6686b6e67fc2848b89e90a9ceac2f584bc9",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 1965,
+            "done": 9332
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 1918,
+            "done": 20678
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1863,
+            "done": 20964
+          }
+        ],
+        "active": 19101,
+        "total": 23321,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-early-n1-primary-20261214t073026z",
+          "errors": [],
+          "wall_seconds": 7.944865160999939
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001676391,
+          "runtime_setup": 0.143182061,
+          "device_measurement": 6.204486997,
+          "copyout_teardown": 0.035350747,
+          "postclose_output_verification": 0.001630619
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 1,
+          "rows": 16,
+          "labels": 512,
+          "sigma": 16,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/early/early-n1-primary-20261214T073026Z/RESULT.json"
+      },
+      "2": {
+        "name": "early",
+        "slot": "slot-01",
+        "n": 2,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n2-primary-20261214T073034Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n2-primary-20261214T073034Z/COMMAND.json"
+        ],
+        "elf": "f4f6983666fbeb23904f22fbcd49d6686b6e67fc2848b89e90a9ceac2f584bc9",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2028,
+            "done": 20950
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 1981,
+            "done": 32183
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1926,
+            "done": 32178
+          }
+        ],
+        "active": 30257,
+        "total": 35026,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-early-n2-primary-20261214t073034z",
+          "errors": [],
+          "wall_seconds": 12.944771353999954
+        },
+        "phase_s": {
+          "oracle_prepare": 0.002530467,
+          "runtime_setup": 0.140406947,
+          "device_measurement": 11.314047149,
+          "copyout_teardown": 0.02740572,
+          "postclose_output_verification": 0.00060304
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 2,
+          "rows": 32,
+          "labels": 1024,
+          "sigma": 32,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/early/early-n2-primary-20261214T073034Z/RESULT.json"
+      },
+      "3": {
+        "name": "early",
+        "slot": "slot-01",
+        "n": 3,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n3-primary-20261214T073155Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n3-primary-20261214T073155Z/COMMAND.json"
+        ],
+        "elf": "f4f6983666fbeb23904f22fbcd49d6686b6e67fc2848b89e90a9ceac2f584bc9",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2001,
+            "done": 32694
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 1954,
+            "done": 44301
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1899,
+            "done": 43911
+          }
+        ],
+        "active": 42402,
+        "total": 47246,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-early-n3-primary-20261214t073155z",
+          "errors": [],
+          "wall_seconds": 17.038291383
+        },
+        "phase_s": {
+          "oracle_prepare": 0.00198707,
+          "runtime_setup": 0.144411924,
+          "device_measurement": 15.159686325,
+          "copyout_teardown": 0.041193618,
+          "postclose_output_verification": 0.00083199
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 3,
+          "rows": 48,
+          "labels": 1536,
+          "sigma": 48,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/early/early-n3-primary-20261214T073155Z/RESULT.json"
+      },
+      "4": {
+        "name": "early",
+        "slot": "slot-01",
+        "n": 4,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n4-primary-20261214T073047Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n4-primary-20261214T073047Z/COMMAND.json"
+        ],
+        "elf": "f4f6983666fbeb23904f22fbcd49d6686b6e67fc2848b89e90a9ceac2f584bc9",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2021,
+            "done": 44431
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 1974,
+            "done": 55264
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1919,
+            "done": 55818
+          }
+        ],
+        "active": 53899,
+        "total": 58803,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-early-n4-primary-20261214t073047z",
+          "errors": [],
+          "wall_seconds": 23.444108384999936
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001734211,
+          "runtime_setup": 0.14134766,
+          "device_measurement": 21.722976246,
+          "copyout_teardown": 0.026082106,
+          "postclose_output_verification": 0.000932753
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 4,
+          "rows": 64,
+          "labels": 2048,
+          "sigma": 64,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/early/early-n4-primary-20261214T073047Z/RESULT.json"
+      },
+      "8": {
+        "name": "early",
+        "slot": "slot-01",
+        "n": 8,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n8-primary-20261214T073111Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n8-primary-20261214T073111Z/COMMAND.json"
+        ],
+        "elf": "f4f6983666fbeb23904f22fbcd49d6686b6e67fc2848b89e90a9ceac2f584bc9",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2162,
+            "done": 89507
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2115,
+            "done": 100633
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 2060,
+            "done": 100871
+          }
+        ],
+        "active": 98811,
+        "total": 103905,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-early-n8-primary-20261214t073111z",
+          "errors": [],
+          "wall_seconds": 44.150828219000005
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001795503,
+          "runtime_setup": 0.143289298,
+          "device_measurement": 42.477643506,
+          "copyout_teardown": 0.036604877,
+          "postclose_output_verification": 0.000829688
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 8,
+          "rows": 128,
+          "labels": 4096,
+          "sigma": 128,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 1,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999998,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 1,
+          "sigma_ulp": {
+            "112": -1
+          }
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/early/early-n8-primary-20261214T073111Z/RESULT.json"
+      }
+    },
+    "trace": {
+      "1": {
+        "name": "early",
+        "slot": "slot-01",
+        "n": 1,
+        "trace": true,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n1-trace-20261214T073212Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n1-trace-20261214T073212Z/COMMAND.json"
+        ],
+        "elf": "f4f6983666fbeb23904f22fbcd49d6686b6e67fc2848b89e90a9ceac2f584bc9",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 1944,
+            "done": 9311
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 1897,
+            "done": 20657
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1842,
+            "done": 20943
+          }
+        ],
+        "active": 19101,
+        "total": 23448,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-early-n1-trace-20261214t073212z",
+          "errors": [],
+          "wall_seconds": 8.19241853699998
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001707778,
+          "runtime_setup": 0.142766141,
+          "device_measurement": 6.276471889,
+          "copyout_teardown": 0.041213084,
+          "postclose_output_verification": 0.000533194
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 1,
+          "rows": 16,
+          "labels": 512,
+          "sigma": 16,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/early/early-n1-trace-20261214T073212Z/RESULT.json",
+        "trace_minus_primary_active": 0
+      },
+      "8": {
+        "name": "early",
+        "slot": "slot-01",
+        "n": 8,
+        "trace": true,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n8-trace-20261214T073256Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/early-n8-trace-20261214T073256Z/COMMAND.json"
+        ],
+        "elf": "f4f6983666fbeb23904f22fbcd49d6686b6e67fc2848b89e90a9ceac2f584bc9",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2076,
+            "done": 89421
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2029,
+            "done": 100547
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1974,
+            "done": 100785
+          }
+        ],
+        "active": 98811,
+        "total": 103717,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-early-n8-trace-20261214t073256z",
+          "errors": [],
+          "wall_seconds": 43.64566491100004
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001945222,
+          "runtime_setup": 0.141102549,
+          "device_measurement": 41.778968564,
+          "copyout_teardown": 0.031586187,
+          "postclose_output_verification": 0.001134808
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 8,
+          "rows": 128,
+          "labels": 4096,
+          "sigma": 128,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 1,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999998,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 1,
+          "sigma_ulp": {
+            "112": -1
+          }
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/early/early-n8-trace-20261214T073256Z/RESULT.json",
+        "trace_minus_primary_active": 0
+      }
+    },
+    "marginal": 11228.0,
+    "percent_lower": 14.908773990640567,
+    "inclusive_mean": 12351.375,
+    "n8_gain_percent": 21.580438560986646
+  },
+  "late": {
+    "elf": "709d91d7bcca90a8d8586c64f8c3a5a2900ef3b9e8c1f5c77b2fa598909fa30c",
+    "primary": {
+      "1": {
+        "name": "late",
+        "slot": "slot-01",
+        "n": 1,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n1-primary-20261214T072744Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n1-primary-20261214T072744Z/COMMAND.json"
+        ],
+        "elf": "709d91d7bcca90a8d8586c64f8c3a5a2900ef3b9e8c1f5c77b2fa598909fa30c",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2773,
+            "done": 10269
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2723,
+            "done": 21594
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 2668,
+            "done": 21904
+          }
+        ],
+        "active": 19236,
+        "total": 24367,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-late-n1-primary-20261214t072744z",
+          "errors": [],
+          "wall_seconds": 9.122579013999996
+        },
+        "phase_s": {
+          "oracle_prepare": 0.005611625,
+          "runtime_setup": 0.207708427,
+          "device_measurement": 7.036384576,
+          "copyout_teardown": 0.041144881,
+          "postclose_output_verification": 0.000559103
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 1,
+          "rows": 16,
+          "labels": 512,
+          "sigma": 16,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/late/late-n1-primary-20261214T072744Z/RESULT.json"
+      },
+      "2": {
+        "name": "late",
+        "slot": "slot-01",
+        "n": 2,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n2-primary-20261214T072753Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n2-primary-20261214T072753Z/COMMAND.json"
+        ],
+        "elf": "709d91d7bcca90a8d8586c64f8c3a5a2900ef3b9e8c1f5c77b2fa598909fa30c",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2076,
+            "done": 21196
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2026,
+            "done": 32301
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1971,
+            "done": 32389
+          }
+        ],
+        "active": 30418,
+        "total": 35443,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-late-n2-primary-20261214t072753z",
+          "errors": [],
+          "wall_seconds": 14.223716988000035
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001506928,
+          "runtime_setup": 0.15818514,
+          "device_measurement": 12.52709607,
+          "copyout_teardown": 0.037865884,
+          "postclose_output_verification": 0.001068683
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 2,
+          "rows": 32,
+          "labels": 1024,
+          "sigma": 32,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/late/late-n2-primary-20261214T072753Z/RESULT.json"
+      },
+      "3": {
+        "name": "late",
+        "slot": "slot-01",
+        "n": 3,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n3-primary-20261214T072917Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n3-primary-20261214T072917Z/COMMAND.json"
+        ],
+        "elf": "709d91d7bcca90a8d8586c64f8c3a5a2900ef3b9e8c1f5c77b2fa598909fa30c",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 1878,
+            "done": 32567
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 1828,
+            "done": 44174
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1773,
+            "done": 43784
+          }
+        ],
+        "active": 42401,
+        "total": 46924,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-late-n3-primary-20261214t072917z",
+          "errors": [],
+          "wall_seconds": 19.448313622000057
+        },
+        "phase_s": {
+          "oracle_prepare": 0.00179764,
+          "runtime_setup": 0.143494188,
+          "device_measurement": 17.836032963,
+          "copyout_teardown": 0.031248114,
+          "postclose_output_verification": 0.000647176
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 3,
+          "rows": 48,
+          "labels": 1536,
+          "sigma": 48,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/late/late-n3-primary-20261214T072917Z/RESULT.json"
+      },
+      "4": {
+        "name": "late",
+        "slot": "slot-01",
+        "n": 4,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n4-primary-20261214T072808Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n4-primary-20261214T072808Z/COMMAND.json"
+        ],
+        "elf": "709d91d7bcca90a8d8586c64f8c3a5a2900ef3b9e8c1f5c77b2fa598909fa30c",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2052,
+            "done": 44553
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2002,
+            "done": 55030
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1947,
+            "done": 55951
+          }
+        ],
+        "active": 54004,
+        "total": 59080,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-late-n4-primary-20261214t072808z",
+          "errors": [],
+          "wall_seconds": 24.05949683299997
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001457254,
+          "runtime_setup": 0.157644923,
+          "device_measurement": 22.244277081,
+          "copyout_teardown": 0.037237614,
+          "postclose_output_verification": 0.001007763
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 4,
+          "rows": 64,
+          "labels": 2048,
+          "sigma": 64,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/late/late-n4-primary-20261214T072808Z/RESULT.json"
+      },
+      "5": {
+        "name": "late",
+        "slot": "slot-01",
+        "n": 5,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n5-primary-20261214T073229Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n5-primary-20261214T073229Z/COMMAND.json"
+        ],
+        "elf": "709d91d7bcca90a8d8586c64f8c3a5a2900ef3b9e8c1f5c77b2fa598909fa30c",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 1995,
+            "done": 55488
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 1945,
+            "done": 66914
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1890,
+            "done": 67246
+          }
+        ],
+        "active": 65356,
+        "total": 70326,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-late-n5-primary-20261214t073229z",
+          "errors": [],
+          "wall_seconds": 26.056283019000034
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001593003,
+          "runtime_setup": 0.161495708,
+          "device_measurement": 24.328001369,
+          "copyout_teardown": 0.039923952,
+          "postclose_output_verification": 0.001077012
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 5,
+          "rows": 80,
+          "labels": 2560,
+          "sigma": 80,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999998,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/late/late-n5-primary-20261214T073229Z/RESULT.json"
+      },
+      "8": {
+        "name": "late",
+        "slot": "slot-01",
+        "n": 8,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n8-primary-20261214T072832Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n8-primary-20261214T072832Z/COMMAND.json"
+        ],
+        "elf": "709d91d7bcca90a8d8586c64f8c3a5a2900ef3b9e8c1f5c77b2fa598909fa30c",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2026,
+            "done": 89369
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 1976,
+            "done": 100613
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1921,
+            "done": 100772
+          }
+        ],
+        "active": 98851,
+        "total": 103649,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-late-n8-primary-20261214t072832z",
+          "errors": [],
+          "wall_seconds": 44.458141632000036
+        },
+        "phase_s": {
+          "oracle_prepare": 0.002070801,
+          "runtime_setup": 0.1481148,
+          "device_measurement": 42.632336128,
+          "copyout_teardown": 0.031689189,
+          "postclose_output_verification": 0.001098401
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 8,
+          "rows": 128,
+          "labels": 4096,
+          "sigma": 128,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 1,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999998,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 1,
+          "sigma_ulp": {
+            "112": -1
+          }
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/late/late-n8-primary-20261214T072832Z/RESULT.json"
+      }
+    },
+    "trace": {
+      "1": {
+        "name": "late",
+        "slot": "slot-01",
+        "n": 1,
+        "trace": true,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n1-trace-20261214T073222Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n1-trace-20261214T073222Z/COMMAND.json"
+        ],
+        "elf": "709d91d7bcca90a8d8586c64f8c3a5a2900ef3b9e8c1f5c77b2fa598909fa30c",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2057,
+            "done": 9553
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2007,
+            "done": 20878
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1952,
+            "done": 21188
+          }
+        ],
+        "active": 19236,
+        "total": 23508,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-late-n1-trace-20261214t073222z",
+          "errors": [],
+          "wall_seconds": 7.714700496999967
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001873631,
+          "runtime_setup": 0.144657904,
+          "device_measurement": 5.924590276,
+          "copyout_teardown": 0.031083011,
+          "postclose_output_verification": 0.000448096
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 1,
+          "rows": 16,
+          "labels": 512,
+          "sigma": 16,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/late/late-n1-trace-20261214T073222Z/RESULT.json",
+        "trace_minus_primary_active": 0
+      },
+      "8": {
+        "name": "late",
+        "slot": "slot-01",
+        "n": 8,
+        "trace": true,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n8-trace-20261214T072936Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-01/runs/late-n8-trace-20261214T072936Z/COMMAND.json"
+        ],
+        "elf": "709d91d7bcca90a8d8586c64f8c3a5a2900ef3b9e8c1f5c77b2fa598909fa30c",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2138,
+            "done": 89481
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2088,
+            "done": 100725
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 2033,
+            "done": 100884
+          }
+        ],
+        "active": 98851,
+        "total": 103937,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-late-n8-trace-20261214t072936z",
+          "errors": [],
+          "wall_seconds": 49.109428337000054
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001850802,
+          "runtime_setup": 0.16074733,
+          "device_measurement": 47.234674617,
+          "copyout_teardown": 0.045372059,
+          "postclose_output_verification": 0.001380216
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 8,
+          "rows": 128,
+          "labels": 4096,
+          "sigma": 128,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 1,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999998,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 1,
+          "sigma_ulp": {
+            "112": -1
+          }
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/late/late-n8-trace-20261214T072936Z/RESULT.json",
+        "trace_minus_primary_active": 0
+      }
+    },
+    "marginal": 11211.75,
+    "percent_lower": 15.03192436672287,
+    "inclusive_mean": 12356.375,
+    "n8_gain_percent": 21.54869328508051
+  },
+  "p16": {
+    "elf": "0dd516e98b437ea8977bced062eedfac59df71f86e2c0cab8be7fd49f0e9d3d2",
+    "primary": {
+      "1": {
+        "name": "p16",
+        "slot": "slot-03",
+        "n": 1,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n1-primary-20261214T072903Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n1-primary-20261214T072903Z/COMMAND.json"
+        ],
+        "elf": "0dd516e98b437ea8977bced062eedfac59df71f86e2c0cab8be7fd49f0e9d3d2",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2311,
+            "done": 21266
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2348,
+            "done": 24242
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 2320,
+            "done": 24230
+          }
+        ],
+        "active": 21931,
+        "total": 27449,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-p16-n1-primary-20261214t072903z",
+          "errors": [],
+          "wall_seconds": 7.883089448000021
+        },
+        "phase_s": {
+          "oracle_prepare": 0.00182977,
+          "runtime_setup": 0.177112856,
+          "device_measurement": 6.194520408,
+          "copyout_teardown": 0.041031678,
+          "postclose_output_verification": 0.000531968
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 1,
+          "rows": 16,
+          "labels": 512,
+          "sigma": 16,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/p16/p16-n1-primary-20261214T072903Z/RESULT.json"
+      },
+      "2": {
+        "name": "p16",
+        "slot": "slot-03",
+        "n": 2,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n2-primary-20261214T072911Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n2-primary-20261214T072911Z/COMMAND.json"
+        ],
+        "elf": "0dd516e98b437ea8977bced062eedfac59df71f86e2c0cab8be7fd49f0e9d3d2",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2230,
+            "done": 33656
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2267,
+            "done": 36773
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 2239,
+            "done": 36841
+          }
+        ],
+        "active": 34611,
+        "total": 41483,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-p16-n2-primary-20261214t072911z",
+          "errors": [],
+          "wall_seconds": 12.266000942999995
+        },
+        "phase_s": {
+          "oracle_prepare": 0.002096658,
+          "runtime_setup": 0.152512222,
+          "device_measurement": 10.602906264,
+          "copyout_teardown": 0.04122718,
+          "postclose_output_verification": 0.000530724
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 2,
+          "rows": 32,
+          "labels": 1024,
+          "sigma": 32,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/p16/p16-n2-primary-20261214T072911Z/RESULT.json"
+      },
+      "3": {
+        "name": "p16",
+        "slot": "slot-03",
+        "n": 3,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n3-primary-20261214T073027Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n3-primary-20261214T073027Z/COMMAND.json"
+        ],
+        "elf": "0dd516e98b437ea8977bced062eedfac59df71f86e2c0cab8be7fd49f0e9d3d2",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2042,
+            "done": 48295
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2079,
+            "done": 50701
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 2051,
+            "done": 50129
+          }
+        ],
+        "active": 48659,
+        "total": 55278,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-p16-n3-primary-20261214t073027z",
+          "errors": [],
+          "wall_seconds": 16.632241725000085
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001807879,
+          "runtime_setup": 0.147515449,
+          "device_measurement": 15.021965971,
+          "copyout_teardown": 0.036047588,
+          "postclose_output_verification": 0.000581673
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 3,
+          "rows": 48,
+          "labels": 1536,
+          "sigma": 48,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/p16/p16-n3-primary-20261214T073027Z/RESULT.json"
+      },
+      "4": {
+        "name": "p16",
+        "slot": "slot-03",
+        "n": 4,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n4-primary-20261214T072923Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n4-primary-20261214T072923Z/COMMAND.json"
+        ],
+        "elf": "0dd516e98b437ea8977bced062eedfac59df71f86e2c0cab8be7fd49f0e9d3d2",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 1989,
+            "done": 60832
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2026,
+            "done": 63429
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1998,
+            "done": 64128
+          }
+        ],
+        "active": 62139,
+        "total": 68534,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-p16-n4-primary-20261214t072923z",
+          "errors": [],
+          "wall_seconds": 22.703438575000064
+        },
+        "phase_s": {
+          "oracle_prepare": 0.005271179,
+          "runtime_setup": 0.18557693,
+          "device_measurement": 20.99507189,
+          "copyout_teardown": 0.026553183,
+          "postclose_output_verification": 0.000769245
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 4,
+          "rows": 64,
+          "labels": 2048,
+          "sigma": 64,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999999,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/p16/p16-n4-primary-20261214T072923Z/RESULT.json"
+      },
+      "5": {
+        "name": "p16",
+        "slot": "slot-03",
+        "n": 5,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n5-primary-20261214T073127Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n5-primary-20261214T073127Z/COMMAND.json"
+        ],
+        "elf": "0dd516e98b437ea8977bced062eedfac59df71f86e2c0cab8be7fd49f0e9d3d2",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2052,
+            "done": 75600
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2089,
+            "done": 78148
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 2061,
+            "done": 77779
+          }
+        ],
+        "active": 76096,
+        "total": 82401,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-p16-n5-primary-20261214t073127z",
+          "errors": [],
+          "wall_seconds": 26.00454232300001
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001425373,
+          "runtime_setup": 0.144948818,
+          "device_measurement": 24.359514228,
+          "copyout_teardown": 0.026872875,
+          "postclose_output_verification": 0.000724824
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 5,
+          "rows": 80,
+          "labels": 2560,
+          "sigma": 80,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 0,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999998,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 0,
+          "sigma_ulp": {}
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/p16/p16-n5-primary-20261214T073127Z/RESULT.json"
+      },
+      "8": {
+        "name": "p16",
+        "slot": "slot-03",
+        "n": 8,
+        "trace": false,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n8-primary-20261214T072946Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n8-primary-20261214T072946Z/COMMAND.json"
+        ],
+        "elf": "0dd516e98b437ea8977bced062eedfac59df71f86e2c0cab8be7fd49f0e9d3d2",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 1958,
+            "done": 115690
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 1995,
+            "done": 118636
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 1967,
+            "done": 118862
+          }
+        ],
+        "active": 116904,
+        "total": 123160,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-p16-n8-primary-20261214t072946z",
+          "errors": [],
+          "wall_seconds": 41.281822731000034
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001742768,
+          "runtime_setup": 0.152085222,
+          "device_measurement": 39.430521491,
+          "copyout_teardown": 0.033478569,
+          "postclose_output_verification": 0.001382612
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 8,
+          "rows": 128,
+          "labels": 4096,
+          "sigma": 128,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 1,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999998,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 1,
+          "sigma_ulp": {
+            "112": -1
+          }
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/p16/p16-n8-primary-20261214T072946Z/RESULT.json"
+      }
+    },
+    "trace": {
+      "8": {
+        "name": "p16",
+        "slot": "slot-03",
+        "n": 8,
+        "trace": true,
+        "status": "PASS",
+        "exit": 0,
+        "native": "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n8-trace-20261214T073044Z/actual",
+        "outer_command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=5s",
+          "175s",
+          "python3",
+          "/home/dmin/work/e8_pipeline_evolution_20261210/wave4/shared-harness/shared_outer.py",
+          "--mode",
+          "docker",
+          "--command-json",
+          "/home/dmin/work/e8_nextgen_20261214/slot-03/runs/p16-n8-trace-20261214T073044Z/COMMAND.json"
+        ],
+        "elf": "0dd516e98b437ea8977bced062eedfac59df71f86e2c0cab8be7fd49f0e9d3d2",
+        "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+        "roles": [
+          {
+            "block": 0,
+            "role": 0,
+            "start": 2027,
+            "done": 115759
+          },
+          {
+            "block": 0,
+            "role": 1,
+            "start": 2064,
+            "done": 118705
+          },
+          {
+            "block": 0,
+            "role": 2,
+            "start": 2036,
+            "done": 118931
+          }
+        ],
+        "active": 116904,
+        "total": 123145,
+        "outer": {
+          "shared_outer": "PASS",
+          "child_exit": 0,
+          "container": "e8-wave4-slot01-run-pool-p16-n8-trace-20261214t073044z",
+          "errors": [],
+          "wall_seconds": 41.909953642999994
+        },
+        "phase_s": {
+          "oracle_prepare": 0.001632018,
+          "runtime_setup": 0.15353794,
+          "device_measurement": 40.178042645,
+          "copyout_teardown": 0.024365168,
+          "postclose_output_verification": 0.001261768
+        },
+        "numerical": {
+          "completed": true,
+          "strips": 8,
+          "rows": 128,
+          "labels": 4096,
+          "sigma": 128,
+          "cosine": 1,
+          "max_row_relative_l2": 0,
+          "label_mismatches": 0,
+          "sigma_bit_mismatches": 1,
+          "guard_errors": 0,
+          "exception_count": 0
+        },
+        "audit": {
+          "cosine": 0.9999999999999998,
+          "max_relative_l2": 0.0,
+          "bf16_diff": 0,
+          "label_diff": 0,
+          "first_label_diffs": [],
+          "sigma_diff": 1,
+          "sigma_ulp": {
+            "112": -1
+          }
+        },
+        "matches_wave6_target_prefix": true,
+        "evidence": "results/p16/p16-n8-trace-20261214T073044Z/RESULT.json",
+        "trace_minus_primary_active": 0
+      }
+    },
+    "marginal": 13691.25,
+    "percent_lower": -3.758928402265971,
+    "inclusive_mean": 14613.0,
+    "n8_gain_percent": 7.221256636746743
+  }
+}

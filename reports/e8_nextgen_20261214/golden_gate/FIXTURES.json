@@ -1,0 +1,43 @@
+{
+  "sha256": {
+    "prefill": {
+      "expected_key_nz.bin": "17ab6a0da9149b4734d712ec18e0683b693826ab0871f609b95fa434babd7db4",
+      "expected_key_strip.bin": "29cc46aedc3dc2df8a65c2fcdce5c02e8f6541853db1e8f3f53b4421dcdb69a0",
+      "expected_scale_nz.bin": "47af95795023552bd12010732201ece2e333939397bf7c88fa05cb5abcedb8b5",
+      "expected_scale_strip.bin": "202f348453bd4bf536b46702c3ca51a979547d5e8429f2e8c611f73b87a6cdd4",
+      "expected_value_nz.bin": "dca60e014b8be436063b64b1820984384f4e074e5b2467398843a0db4c3a4b2d",
+      "expected_value_strip.bin": "8fc234e0aa5d211d3e4f782f5931e7e1fdf3546737bdfb7108cff49b1adc4e86",
+      "key.bin": "db24bb7f9b44d3fcc51a9eefbd825e8962d901c2c8042bf777613946b2598178",
+      "pi_signs.bin": "60a8154f2c042cb2d7272a7c6dd2f591432ea776903b5b3a8dcc538e7f73c9a4",
+      "slot_mapping.bin": "6e857cbcc758dd68a276caaf2cae43ae5914d2359f0f56661d1ec4ba1f69682b",
+      "tables.bin": "fbc357cb7d8a27c9eef111719ab9c4ecdb04370cdd8286575a82c591a3bf2443",
+      "value.bin": "fc67d857012b2b8c0dca1624133506d33bd3c172e255b849a28ac70542e3611a"
+    },
+    "scatter": {
+      "expected_key_step1.bin": "b065de8b5a4194621dda78b0c93b49569a487e8d9554b7d984867a4879b59181",
+      "expected_key_step2.bin": "d01631b632938da9879c88f41daa9ee4265f9dc8c226d715768e7ca7393ae44e",
+      "expected_scale_step1.bin": "b2750944d29a2a0bb50d6f0683e565f92068725c86149984b078d9a89c964763",
+      "expected_scale_step2.bin": "3ec9310ecd082dadad8ad386fd66ee95144c81116fe1d67434e6b049049b38fb",
+      "expected_value_step1.bin": "5505e1a79f036657c23d6435e64a5084e5021d1bed19b284a9a5652c2d40793b",
+      "expected_value_step2.bin": "9eafee10422bb79bf0f7bd34de8a288789679ba9101ac89785ad88b1d244938d",
+      "init_key.bin": "cb7864320e78d2519a8f81a0fcc184de1f441f320e2c8e1822a8db4d8ebb2b92",
+      "init_scale.bin": "36a3a8058f85d946c216205317ad09ba90a0fb9e1c65f020e87da72c4532c60f",
+      "init_value.bin": "cb7864320e78d2519a8f81a0fcc184de1f441f320e2c8e1822a8db4d8ebb2b92",
+      "key_a.bin": "a13050b9ed8b1899c8dac737b44f6f5e25f10a4ce06ef8e29236a83d5b497c31",
+      "key_b.bin": "4de9beb4c8af6a2d1109c19935d6fdf737bae37c9ae401acd88b4dbba066f15f",
+      "pi_signs.bin": "60a8154f2c042cb2d7272a7c6dd2f591432ea776903b5b3a8dcc538e7f73c9a4",
+      "slots_a.bin": "795039a24b4bce93b6d512c761b3d1e19eff96ed0e6e5adc744002feb2e571d3",
+      "slots_b.bin": "6bd2f0f0fe12e192e5f335d8d57d113313811cc16f1813d4ff6e4ccbb89bc470",
+      "value_a.bin": "66fa758ae726fc8a35555afc9ea468a0faeed2f7cc05acd8b5a36f891f699e30",
+      "value_b.bin": "fcf78fa257d47e53c53bb418e00dc6cd58de45a94d5dc9c9e97eced15992862c"
+    }
+  },
+  "e8_model": {
+    "labels": 65536,
+    "scales": 16,
+    "coordinate_scale_pairs": 8388608,
+    "key_addresses": 16384
+  },
+  "torch": "2.10.0+cpu",
+  "numpy": "1.26.4"
+}

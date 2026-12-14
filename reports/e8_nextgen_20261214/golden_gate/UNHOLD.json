@@ -1,0 +1,485 @@
+{
+  "date": "2026-12-14",
+  "reference": "Sorted slot 06",
+  "status": "UNHELD",
+  "scope": "frozen dav-3510 CAModel encoder candidate",
+  "commit": "4a60ceb7b5a6caa927619e5a6568e0f6336c64af",
+  "image": "sha256:4f78ac408902e0f63baf2294da86bfde62211788492cffb8f54026d9238214bc",
+  "exact_execution_overlap": "unverified",
+  "hardware_release": false,
+  "production_ingress_changed": false,
+  "diagnostics": {
+    "slot-06": {
+      "elf": "f6bda582eff98ebe0deac64c4018af818ab290530dd4df2760c57b028de20704",
+      "classification": {
+        "R": 42,
+        "V": 6,
+        "U": 1,
+        "E": 1
+      }
+    },
+    "slot-07": {
+      "elf": "26dd8d078bb777035bb65631172836da2d58f6651c6c4a7f4dfaaa5922b05b21",
+      "classification": {
+        "R": 42,
+        "V": 6,
+        "U": 1,
+        "E": 1
+      }
+    }
+  },
+  "lm4": {
+    "prefill_strip": "slot-01/lm4-prefill_strip-20261214T085906Z/RESULT.json",
+    "prefill_nz": "slot-01/lm4-prefill_nz-20261214T090101Z/RESULT.json",
+    "scatter": "slot-01/lm4-scatter-20261214T090323Z/RESULT.json"
+  },
+  "replays": [
+    {
+      "receipt": "slot-06/golden-sorted-1-20261214T085722Z/RESULT.json",
+      "status": "PASS",
+      "name": "sorted",
+      "slot": "slot-06",
+      "n": 1,
+      "active": 16232,
+      "total": 21081,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-golden-sorted-1-20261214t085722z",
+        "errors": [],
+        "wall_seconds": 8.515499167000002
+      },
+      "oracle_prepare_s": 0.003912538000008681,
+      "wall_no_oracle_s": 8.511586628999993,
+      "device_s": 6.41464361700001,
+      "native": "/home/dmin/work/e8_golden_20261214/slot-06/runs/golden-sorted-1-20261214T085722Z/actual",
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 2557,
+          "done": 10051
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2506,
+          "done": 18683
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2451,
+          "done": 18644
+        }
+      ],
+      "elf": "f6bda582eff98ebe0deac64c4018af818ab290530dd4df2760c57b028de20704",
+      "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+      "audit": {
+        "cosine": 0.9999999999999999,
+        "max_relative_l2": 0.0,
+        "bf16_diff": 0,
+        "label_diff": 0,
+        "first_label_diffs": [],
+        "sigma_diff": 0
+      },
+      "scale": [],
+      "guard_errors": 0,
+      "frozen_device_bytes": true,
+      "full_packet": false
+    },
+    {
+      "receipt": "slot-06/golden-sorted-2-20261214T085731Z/RESULT.json",
+      "status": "PASS",
+      "name": "sorted",
+      "slot": "slot-06",
+      "n": 2,
+      "active": 22707,
+      "total": 28367,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-golden-sorted-2-20261214t085731z",
+        "errors": [],
+        "wall_seconds": 13.621112157000013
+      },
+      "oracle_prepare_s": 0.0020188160000031985,
+      "wall_no_oracle_s": 13.61909334100001,
+      "device_s": 11.771742087999996,
+      "native": "/home/dmin/work/e8_golden_20261214/slot-06/runs/golden-sorted-2-20261214T085731Z/actual",
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 2754,
+          "done": 18761
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2703,
+          "done": 25355
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2648,
+          "done": 25294
+        }
+      ],
+      "elf": "f6bda582eff98ebe0deac64c4018af818ab290530dd4df2760c57b028de20704",
+      "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+      "audit": {
+        "cosine": 0.9999999999999999,
+        "max_relative_l2": 0.0,
+        "bf16_diff": 0,
+        "label_diff": 0,
+        "first_label_diffs": [],
+        "sigma_diff": 0
+      },
+      "scale": [],
+      "guard_errors": 0,
+      "frozen_device_bytes": true,
+      "full_packet": false
+    },
+    {
+      "receipt": "slot-06/golden-sorted-4-20261214T085744Z/RESULT.json",
+      "status": "PASS",
+      "name": "sorted",
+      "slot": "slot-06",
+      "n": 4,
+      "active": 34869,
+      "total": 40733,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-golden-sorted-4-20261214t085744z",
+        "errors": [],
+        "wall_seconds": 25.243345025999986
+      },
+      "oracle_prepare_s": 0.0019310730000086096,
+      "wall_no_oracle_s": 25.241413952999977,
+      "device_s": 23.338193216000008,
+      "native": "/home/dmin/work/e8_golden_20261214/slot-06/runs/golden-sorted-4-20261214T085744Z/actual",
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 2524,
+          "done": 31180
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2473,
+          "done": 37149
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2418,
+          "done": 37287
+        }
+      ],
+      "elf": "f6bda582eff98ebe0deac64c4018af818ab290530dd4df2760c57b028de20704",
+      "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+      "audit": {
+        "cosine": 0.9999999999999999,
+        "max_relative_l2": 0.0,
+        "bf16_diff": 0,
+        "label_diff": 0,
+        "first_label_diffs": [],
+        "sigma_diff": 0
+      },
+      "scale": [],
+      "guard_errors": 0,
+      "frozen_device_bytes": true,
+      "full_packet": false
+    },
+    {
+      "receipt": "slot-06/golden-sorted-8-20261214T085810Z/RESULT.json",
+      "status": "PASS",
+      "name": "sorted",
+      "slot": "slot-06",
+      "n": 8,
+      "active": 59341,
+      "total": 64374,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-golden-sorted-8-20261214t085810z",
+        "errors": [],
+        "wall_seconds": 47.87926039599998
+      },
+      "oracle_prepare_s": 0.0018985600000007707,
+      "wall_no_oracle_s": 47.87736183599998,
+      "device_s": 45.965369951000014,
+      "native": "/home/dmin/work/e8_golden_20261214/slot-06/runs/golden-sorted-8-20261214T085810Z/actual",
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 2311,
+          "done": 55495
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2260,
+          "done": 60492
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2205,
+          "done": 61546
+        }
+      ],
+      "elf": "f6bda582eff98ebe0deac64c4018af818ab290530dd4df2760c57b028de20704",
+      "runner": "eeb5467d4531f98b8f4249ffa4d5d19ddaec629a3a72ffab52e25e4dfce3ae02",
+      "audit": {
+        "cosine": 0.9999999999999998,
+        "max_relative_l2": 0.0,
+        "bf16_diff": 0,
+        "label_diff": 0,
+        "first_label_diffs": [],
+        "sigma_diff": 1
+      },
+      "scale": [
+        [
+          112,
+          -1,
+          "0x3f805790",
+          "0x3f80578f"
+        ]
+      ],
+      "guard_errors": 0,
+      "frozen_device_bytes": true,
+      "full_packet": false
+    },
+    {
+      "receipt": "slot-07/golden-scatter-1-20261214T085722Z/RESULT.json",
+      "status": "PASS",
+      "name": "scatter",
+      "slot": "slot-07",
+      "n": 1,
+      "active": 16607,
+      "total": 21291,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-golden-scatter-1-20261214t085722z",
+        "errors": [],
+        "wall_seconds": 8.425701090999993
+      },
+      "oracle_prepare_s": 0.0038805760000002465,
+      "wall_no_oracle_s": 8.421820514999993,
+      "device_s": 6.343405822999998,
+      "native": "/home/dmin/work/e8_golden_20261214/slot-07/runs/golden-scatter-1-20261214T085722Z/actual",
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 2519,
+          "done": 9978
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2468,
+          "done": 18951
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2413,
+          "done": 19020
+        }
+      ],
+      "elf": "26dd8d078bb777035bb65631172836da2d58f6651c6c4a7f4dfaaa5922b05b21",
+      "runner": "74804e6c172be5b7196b867654cc2eff1c92bb7c5a0de0d02f12b59852f4b4bc",
+      "audit": {
+        "cosine": 0.9999999999999999,
+        "max_relative_l2": 0.0,
+        "bf16_diff": 0,
+        "label_diff": 0,
+        "first_label_diffs": [],
+        "sigma_diff": 0
+      },
+      "scale": [],
+      "guard_errors": 0,
+      "frozen_device_bytes": true,
+      "full_packet": true
+    },
+    {
+      "receipt": "slot-07/golden-scatter-2-20261214T085730Z/RESULT.json",
+      "status": "PASS",
+      "name": "scatter",
+      "slot": "slot-07",
+      "n": 2,
+      "active": 23169,
+      "total": 27926,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-golden-scatter-2-20261214t085730z",
+        "errors": [],
+        "wall_seconds": 13.738796738999994
+      },
+      "oracle_prepare_s": 0.0019223740000029466,
+      "wall_no_oracle_s": 13.736874364999991,
+      "device_s": 11.841173999000006,
+      "native": "/home/dmin/work/e8_golden_20261214/slot-07/runs/golden-scatter-2-20261214T085730Z/actual",
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 2219,
+          "done": 18807
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2168,
+          "done": 25205
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2113,
+          "done": 25282
+        }
+      ],
+      "elf": "26dd8d078bb777035bb65631172836da2d58f6651c6c4a7f4dfaaa5922b05b21",
+      "runner": "74804e6c172be5b7196b867654cc2eff1c92bb7c5a0de0d02f12b59852f4b4bc",
+      "audit": {
+        "cosine": 0.9999999999999999,
+        "max_relative_l2": 0.0,
+        "bf16_diff": 0,
+        "label_diff": 0,
+        "first_label_diffs": [],
+        "sigma_diff": 0
+      },
+      "scale": [],
+      "guard_errors": 0,
+      "frozen_device_bytes": true,
+      "full_packet": true
+    },
+    {
+      "receipt": "slot-07/golden-scatter-4-20261214T085744Z/RESULT.json",
+      "status": "PASS",
+      "name": "scatter",
+      "slot": "slot-07",
+      "n": 4,
+      "active": 35404,
+      "total": 41334,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-golden-scatter-4-20261214t085744z",
+        "errors": [],
+        "wall_seconds": 25.11558870800002
+      },
+      "oracle_prepare_s": 0.0032700449999936154,
+      "wall_no_oracle_s": 25.112318663000025,
+      "device_s": 23.170452681,
+      "native": "/home/dmin/work/e8_golden_20261214/slot-07/runs/golden-scatter-4-20261214T085744Z/actual",
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 2750,
+          "done": 31925
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2699,
+          "done": 37889
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2644,
+          "done": 38048
+        }
+      ],
+      "elf": "26dd8d078bb777035bb65631172836da2d58f6651c6c4a7f4dfaaa5922b05b21",
+      "runner": "74804e6c172be5b7196b867654cc2eff1c92bb7c5a0de0d02f12b59852f4b4bc",
+      "audit": {
+        "cosine": 0.9999999999999999,
+        "max_relative_l2": 0.0,
+        "bf16_diff": 0,
+        "label_diff": 0,
+        "first_label_diffs": [],
+        "sigma_diff": 0
+      },
+      "scale": [],
+      "guard_errors": 0,
+      "frozen_device_bytes": true,
+      "full_packet": true
+    },
+    {
+      "receipt": "slot-07/golden-scatter-8-20261214T085810Z/RESULT.json",
+      "status": "PASS",
+      "name": "scatter",
+      "slot": "slot-07",
+      "n": 8,
+      "active": 59232,
+      "total": 64250,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-golden-scatter-8-20261214t085810z",
+        "errors": [],
+        "wall_seconds": 48.382246812999995
+      },
+      "oracle_prepare_s": 0.002642159000004085,
+      "wall_no_oracle_s": 48.37960465399999,
+      "device_s": 46.390541969,
+      "native": "/home/dmin/work/e8_golden_20261214/slot-07/runs/golden-scatter-8-20261214T085810Z/actual",
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 2123,
+          "done": 55270
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2072,
+          "done": 61249
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2017,
+          "done": 60924
+        }
+      ],
+      "elf": "26dd8d078bb777035bb65631172836da2d58f6651c6c4a7f4dfaaa5922b05b21",
+      "runner": "74804e6c172be5b7196b867654cc2eff1c92bb7c5a0de0d02f12b59852f4b4bc",
+      "audit": {
+        "cosine": 0.9999999999999998,
+        "max_relative_l2": 0.0,
+        "bf16_diff": 0,
+        "label_diff": 0,
+        "first_label_diffs": [],
+        "sigma_diff": 1
+      },
+      "scale": [
+        [
+          112,
+          -1,
+          "0x3f805790",
+          "0x3f80578f"
+        ]
+      ],
+      "guard_errors": 0,
+      "frozen_device_bytes": true,
+      "full_packet": true
+    }
+  ],
+  "prepared_scatter_test": "slot-02/serving-20261214T090102Z/RESULT.json"
+}

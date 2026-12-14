@@ -1,0 +1,11 @@
+{
+  "suite": "E8 serving",
+  "exit": 0,
+  "status": "PASS",
+  "elf": "e7d69f6dfed1c4a13b3edf846c5b11450064f6285da8a33e45452a1d5703985c",
+  "wall_s": 282.62452606700003,
+  "summary": [
+    "PASS E8 serving short geometry C28/C32 B1/B4, aligned scratch, split workspace, padded capture and malformed/overflow guards; CPU only",
+    "PASS E8 serving batch=1 kv_heads=4 group=6 context=2 tiles_per_sequence=1 split_k=2 aic=28 grid=8 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0.00022276382 cosine=0.999998594 relative_l2=0.0016812242 max_bf16_ulp=0"
+  ]
+}

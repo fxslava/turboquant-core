@@ -1,0 +1,329 @@
+{
+  "status": "COMPLETE_INVERTED_HYBRID_MEASURED_WIN_NO_PRODUCTION_PROMOTION",
+  "utc": "2026-12-11T16:16:46.341133+00:00",
+  "elf_sha256": "4b31e53ebc1391e4ebe42d4dc22271700e893bcc30b1bb7946160d74af4c4ee6",
+  "primary": {
+    "1": {
+      "candidate": "AIC-Rot-Dual-AIV-M64",
+      "strips": 1,
+      "groups": 1,
+      "status": "PASS",
+      "acceptance": "Minimum row cosine>=0.995 versus frozen Wave5 Python quantized reference",
+      "errors": [],
+      "console": "/mnt/c/Ascend/turboquant-core/reports/e8_pipeline_evolution_20261210/wave6/slot-02/rot-hybrid-host-v1/CASE1_CONSOLE.log",
+      "numerical": {
+        "completed": true,
+        "strips": 1,
+        "rows": 16,
+        "labels": 512,
+        "sigma": 16,
+        "cosine": 1,
+        "label_mismatches": 0,
+        "sigma_bit_mismatches": 0,
+        "guard_errors": 0,
+        "exception_count": 0
+      },
+      "finalized": {
+        "destroyStream": 0,
+        "resetDevice": 0,
+        "finalize": 0
+      },
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 2948,
+          "done": 10792
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2220,
+          "done": 31653
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2267,
+          "done": 31598
+        }
+      ],
+      "ticks": {
+        "active_core_ticks": 29433,
+        "earliest_role_start": 2220,
+        "latest_role_done": 31653,
+        "scope": "role_envelope_not_engine_utilization"
+      },
+      "total_model_ticks": 34049,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-wave6-rot-hybrid-s1-logoff-20261211t160126z",
+        "errors": [],
+        "wall_seconds": 11.6211906769895
+      },
+      "owned_cleanup_pass": true,
+      "runtime": "Stock pinned runtime, serial1C2V LOGOFF; no preload",
+      "note": "Label/sigma differences are diagnostic; active span is a role envelope, not engine utilization"
+    },
+    "4": {
+      "candidate": "AIC-Rot-Dual-AIV-M64",
+      "strips": 4,
+      "groups": 1,
+      "status": "PASS",
+      "acceptance": "Minimum row cosine>=0.995 versus frozen Wave5 Python quantized reference",
+      "errors": [],
+      "console": "/mnt/c/Ascend/turboquant-core/reports/e8_pipeline_evolution_20261210/wave6/slot-02/rot-hybrid-host-v1/CASE4_CONSOLE.log",
+      "numerical": {
+        "completed": true,
+        "strips": 4,
+        "rows": 64,
+        "labels": 2048,
+        "sigma": 64,
+        "cosine": 1,
+        "label_mismatches": 0,
+        "sigma_bit_mismatches": 0,
+        "guard_errors": 0,
+        "exception_count": 0
+      },
+      "finalized": {
+        "destroyStream": 0,
+        "resetDevice": 0,
+        "finalize": 0
+      },
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 3016,
+          "done": 48126
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2299,
+          "done": 75105
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2347,
+          "done": 75521
+        }
+      ],
+      "ticks": {
+        "active_core_ticks": 73222,
+        "earliest_role_start": 2299,
+        "latest_role_done": 75521,
+        "scope": "role_envelope_not_engine_utilization"
+      },
+      "total_model_ticks": 78085,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-wave6-rot-hybrid-s4-logoff-20261211t160126z",
+        "errors": [],
+        "wall_seconds": 35.92641710099997
+      },
+      "owned_cleanup_pass": true,
+      "runtime": "Stock pinned runtime, serial1C2V LOGOFF; no preload",
+      "note": "Label/sigma differences are diagnostic; active span is a role envelope, not engine utilization"
+    },
+    "8": {
+      "candidate": "AIC-Rot-Dual-AIV-M64",
+      "strips": 8,
+      "groups": 1,
+      "status": "PASS",
+      "acceptance": "Minimum row cosine>=0.995 versus frozen Wave5 Python quantized reference",
+      "errors": [],
+      "console": "/mnt/c/Ascend/turboquant-core/reports/e8_pipeline_evolution_20261210/wave6/slot-02/rot-hybrid-host-v1/CASE8_CONSOLE.log",
+      "numerical": {
+        "completed": true,
+        "strips": 8,
+        "rows": 128,
+        "labels": 4096,
+        "sigma": 128,
+        "cosine": 1,
+        "label_mismatches": 0,
+        "sigma_bit_mismatches": 1,
+        "guard_errors": 0,
+        "exception_count": 0
+      },
+      "finalized": {
+        "destroyStream": 0,
+        "resetDevice": 0,
+        "finalize": 0
+      },
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 3039,
+          "done": 100861
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2300,
+          "done": 127772
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2346,
+          "done": 128303
+        }
+      ],
+      "ticks": {
+        "active_core_ticks": 126003,
+        "earliest_role_start": 2300,
+        "latest_role_done": 128303,
+        "scope": "role_envelope_not_engine_utilization"
+      },
+      "total_model_ticks": 130823,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-wave6-rot-hybrid-s8-logoff-20261211t160126z",
+        "errors": [],
+        "wall_seconds": 69.86346289201174
+      },
+      "owned_cleanup_pass": true,
+      "runtime": "Stock pinned runtime, serial1C2V LOGOFF; no preload",
+      "note": "Label/sigma differences are diagnostic; active span is a role envelope, not engine utilization"
+    }
+  },
+  "same_elf_traces": {
+    "4": {
+      "candidate": "AIC-Rot-Dual-AIV-M64-trace",
+      "strips": 4,
+      "groups": 1,
+      "status": "PASS",
+      "acceptance": "Minimum row cosine>=0.995 versus frozen Wave5 Python quantized reference",
+      "errors": [],
+      "console": "/mnt/c/Ascend/turboquant-core/reports/e8_pipeline_evolution_20261210/wave6/slot-02/rot-hybrid-host-v1/CASE4_FULLLOG_CONSOLE.log",
+      "numerical": {
+        "completed": true,
+        "strips": 4,
+        "rows": 64,
+        "labels": 2048,
+        "sigma": 64,
+        "cosine": 1,
+        "label_mismatches": 0,
+        "sigma_bit_mismatches": 0,
+        "guard_errors": 0,
+        "exception_count": 0
+      },
+      "finalized": {
+        "destroyStream": 0,
+        "resetDevice": 0,
+        "finalize": 0
+      },
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 3136,
+          "done": 48246
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2419,
+          "done": 75225
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2467,
+          "done": 75641
+        }
+      ],
+      "ticks": {
+        "active_core_ticks": 73222,
+        "earliest_role_start": 2419,
+        "latest_role_done": 75641,
+        "scope": "role_envelope_not_engine_utilization"
+      },
+      "total_model_ticks": 78562,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-wave6-rot-hybrid-s4-fulllog-20261211t160126z",
+        "errors": [],
+        "wall_seconds": 38.48703286299133
+      },
+      "owned_cleanup_pass": true,
+      "runtime": "Stock pinned runtime, serial1C2V LOGOFF; no preload",
+      "note": "Label/sigma differences are diagnostic; active span is a role envelope, not engine utilization"
+    },
+    "8": {
+      "candidate": "AIC-Rot-Dual-AIV-M64-trace",
+      "strips": 8,
+      "groups": 1,
+      "status": "PASS",
+      "acceptance": "Minimum row cosine>=0.995 versus frozen Wave5 Python quantized reference",
+      "errors": [],
+      "console": "/mnt/c/Ascend/turboquant-core/reports/e8_pipeline_evolution_20261210/wave6/slot-02/rot-hybrid-host-v1/CASE8_FULLLOG_CONSOLE.log",
+      "numerical": {
+        "completed": true,
+        "strips": 8,
+        "rows": 128,
+        "labels": 4096,
+        "sigma": 128,
+        "cosine": 1,
+        "label_mismatches": 0,
+        "sigma_bit_mismatches": 1,
+        "guard_errors": 0,
+        "exception_count": 0
+      },
+      "finalized": {
+        "destroyStream": 0,
+        "resetDevice": 0,
+        "finalize": 0
+      },
+      "roles": [
+        {
+          "block": 0,
+          "role": 0,
+          "start": 2777,
+          "done": 100599
+        },
+        {
+          "block": 0,
+          "role": 1,
+          "start": 2038,
+          "done": 127510
+        },
+        {
+          "block": 0,
+          "role": 2,
+          "start": 2084,
+          "done": 128041
+        }
+      ],
+      "ticks": {
+        "active_core_ticks": 126003,
+        "earliest_role_start": 2038,
+        "latest_role_done": 128041,
+        "scope": "role_envelope_not_engine_utilization"
+      },
+      "total_model_ticks": 130570,
+      "outer": {
+        "shared_outer": "PASS",
+        "child_exit": 0,
+        "container": "e8-wave4-slot01-run-wave6-rot-hybrid-s8-fulllog-20261211t160126z",
+        "errors": [],
+        "wall_seconds": 70.46233441600634
+      },
+      "owned_cleanup_pass": true,
+      "runtime": "Stock pinned runtime, serial1C2V LOGOFF; no preload",
+      "note": "Label/sigma differences are diagnostic; active span is a role envelope, not engine utilization"
+    }
+  },
+  "active_marginal_ticks_per_strip": 13195.25,
+  "active_baseline_ticks_per_strip": 17058,
+  "active_marginal_reduction_percent": 22.644800093797635,
+  "precision_diagnostic": "slot-02/rot-hybrid-host-v1/PRECISION_DIAGNOSTIC.json",
+  "production_promoted": false
+}
