@@ -1,0 +1,442 @@
+{
+  "runs": {
+    "empty": {
+      "ticks": 39635,
+      "spans": [
+        3589,
+        13466,
+        4745,
+        9732,
+        6395
+      ],
+      "counts": {
+        "MMAD": 0,
+        "SET_FLAG": 50,
+        "WAIT_FLAG": 50,
+        "SET_CROSS_CORE": 0,
+        "WAIT_FLAG_DEV": 0,
+        "SET_CROSS_CORE_issued": 0,
+        "WAIT_FLAG_DEV_issued": 0
+      },
+      "ub_to_gm_sizes": {
+        "1024": 12,
+        "32": 24,
+        "512": 6,
+        "64": 6
+      },
+      "ub_to_gm_bytes": 16512,
+      "max_v_to_mte3_to_scalar": 616,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        "stats max_abs=0 denom_rel=0 lse_abs=0 mixed_abs=0",
+        "PASS E8 serving batch=1 kv_heads=1 group=5 context=0 tiles_per_sequence=0 split_k=2 aic=2 grid=2 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0 cosine=1.000000000 relative_l2=0 max_bf16_ulp=0"
+      ]
+    },
+    "multi": {
+      "ticks": 122378,
+      "spans": [
+        36437,
+        22791,
+        50956,
+        10521
+      ],
+      "counts": {
+        "MMAD": 4,
+        "SET_FLAG": 74,
+        "WAIT_FLAG": 74,
+        "SET_CROSS_CORE": 15,
+        "WAIT_FLAG_DEV": 13,
+        "SET_CROSS_CORE_issued": 15,
+        "WAIT_FLAG_DEV_issued": 15
+      },
+      "ub_to_gm_sizes": {
+        "1536": 2,
+        "32": 12
+      },
+      "ub_to_gm_bytes": 3456,
+      "max_v_to_mte3_to_scalar": 586,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        "stats max_abs=0 denom_rel=8.12161773e-08 lse_abs=8.12161742e-08 mixed_abs=0.000917374452",
+        "PASS E8 serving batch=1 kv_heads=1 group=5 context=65 tiles_per_sequence=2 split_k=1 aic=2 grid=1 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0.00013384278 cosine=0.999998714 relative_l2=0.0016096905 max_bf16_ulp=0"
+      ]
+    },
+    "old1": {
+      "ticks": 64732,
+      "spans": [
+        10768,
+        21818,
+        20010,
+        10309
+      ],
+      "counts": {
+        "MMAD": 2,
+        "SET_FLAG": 50,
+        "WAIT_FLAG": 50,
+        "SET_CROSS_CORE": 9,
+        "WAIT_FLAG_DEV": 9,
+        "SET_CROSS_CORE_issued": 9,
+        "WAIT_FLAG_DEV_issued": 9
+      },
+      "ub_to_gm_sizes": {
+        "1536": 2
+      },
+      "ub_to_gm_bytes": 3072,
+      "max_v_to_mte3_to_scalar": 545,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        "PASS E8 serving batch=1 kv_heads=1 group=5 context=3 tiles_per_sequence=1 split_k=1 aic=2 grid=1 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0.0001344369 cosine=0.999998814 relative_l2=0.0015410492 max_bf16_ulp=0"
+      ]
+    },
+    "old2": {
+      "ticks": 110549,
+      "spans": [
+        37401,
+        14951,
+        38839,
+        9906,
+        7675
+      ],
+      "counts": {
+        "MMAD": 4,
+        "SET_FLAG": 126,
+        "WAIT_FLAG": 126,
+        "SET_CROSS_CORE": 18,
+        "WAIT_FLAG_DEV": 18,
+        "SET_CROSS_CORE_issued": 18,
+        "WAIT_FLAG_DEV_issued": 18
+      },
+      "ub_to_gm_sizes": {
+        "1024": 12,
+        "32": 24,
+        "512": 6
+      },
+      "ub_to_gm_bytes": 16128,
+      "max_v_to_mte3_to_scalar": 612,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        "PASS E8 serving batch=1 kv_heads=1 group=5 context=65 tiles_per_sequence=2 split_k=2 aic=2 grid=2 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0.00013384278 cosine=0.999998714 relative_l2=0.0016096905 max_bf16_ulp=0"
+      ]
+    },
+    "on1": {
+      "ticks": 68898,
+      "spans": [
+        10334,
+        22146,
+        20077,
+        14762
+      ],
+      "counts": {
+        "MMAD": 2,
+        "SET_FLAG": 50,
+        "WAIT_FLAG": 50,
+        "SET_CROSS_CORE": 9,
+        "WAIT_FLAG_DEV": 9,
+        "SET_CROSS_CORE_issued": 9,
+        "WAIT_FLAG_DEV_issued": 9
+      },
+      "ub_to_gm_sizes": {
+        "1536": 2,
+        "32": 12
+      },
+      "ub_to_gm_bytes": 3456,
+      "max_v_to_mte3_to_scalar": 589,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        "stats max_abs=0 denom_rel=4.63036092e-08 lse_abs=4.63036083e-08 mixed_abs=0.000236718693",
+        "PASS E8 serving batch=1 kv_heads=1 group=5 context=3 tiles_per_sequence=1 split_k=1 aic=2 grid=1 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0.0001344369 cosine=0.999998814 relative_l2=0.0015410492 max_bf16_ulp=0"
+      ]
+    },
+    "on2": {
+      "ticks": 113389,
+      "spans": [
+        38510,
+        14856,
+        38563,
+        9841,
+        10063
+      ],
+      "counts": {
+        "MMAD": 4,
+        "SET_FLAG": 126,
+        "WAIT_FLAG": 126,
+        "SET_CROSS_CORE": 18,
+        "WAIT_FLAG_DEV": 18,
+        "SET_CROSS_CORE_issued": 18,
+        "WAIT_FLAG_DEV_issued": 18
+      },
+      "ub_to_gm_sizes": {
+        "1024": 12,
+        "32": 24,
+        "512": 6,
+        "64": 6
+      },
+      "ub_to_gm_bytes": 16512,
+      "max_v_to_mte3_to_scalar": 623,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        "stats max_abs=0 denom_rel=8.12161773e-08 lse_abs=8.12161742e-08 mixed_abs=0.000917374452",
+        "PASS E8 serving batch=1 kv_heads=1 group=5 context=65 tiles_per_sequence=2 split_k=2 aic=2 grid=2 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0.00013384278 cosine=0.999998714 relative_l2=0.0016096905 max_bf16_ulp=0"
+      ]
+    },
+    "plain1": {
+      "ticks": 63569,
+      "spans": [
+        10261,
+        22336,
+        20166,
+        9489
+      ],
+      "counts": {
+        "MMAD": 2,
+        "SET_FLAG": 50,
+        "WAIT_FLAG": 50,
+        "SET_CROSS_CORE": 9,
+        "WAIT_FLAG_DEV": 9,
+        "SET_CROSS_CORE_issued": 9,
+        "WAIT_FLAG_DEV_issued": 9
+      },
+      "ub_to_gm_sizes": {
+        "1536": 2
+      },
+      "ub_to_gm_bytes": 3072,
+      "max_v_to_mte3_to_scalar": 560,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        "PASS E8 serving batch=1 kv_heads=1 group=5 context=3 tiles_per_sequence=1 split_k=1 aic=2 grid=1 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0.0001344369 cosine=0.999998814 relative_l2=0.0015410492 max_bf16_ulp=0"
+      ]
+    },
+    "plain2": {
+      "ticks": 107634,
+      "spans": [
+        36437,
+        14875,
+        38560,
+        9730,
+        6424
+      ],
+      "counts": {
+        "MMAD": 4,
+        "SET_FLAG": 126,
+        "WAIT_FLAG": 126,
+        "SET_CROSS_CORE": 18,
+        "WAIT_FLAG_DEV": 18,
+        "SET_CROSS_CORE_issued": 18,
+        "WAIT_FLAG_DEV_issued": 18
+      },
+      "ub_to_gm_sizes": {
+        "1024": 12,
+        "32": 24,
+        "512": 6
+      },
+      "ub_to_gm_bytes": 16128,
+      "max_v_to_mte3_to_scalar": 610,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        "PASS E8 serving batch=1 kv_heads=1 group=5 context=65 tiles_per_sequence=2 split_k=2 aic=2 grid=2 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0.00013384278 cosine=0.999998714 relative_l2=0.0016096905 max_bf16_ulp=0"
+      ]
+    },
+    "raw_after": {
+      "ticks": 39482,
+      "spans": [
+        18986,
+        19636
+      ],
+      "counts": {
+        "MMAD": 4,
+        "SET_FLAG": 98,
+        "WAIT_FLAG": 98,
+        "SET_CROSS_CORE": 18,
+        "WAIT_FLAG_DEV": 18,
+        "SET_CROSS_CORE_issued": 18,
+        "WAIT_FLAG_DEV_issued": 18
+      },
+      "ub_to_gm_sizes": {
+        "1536": 6,
+        "32": 24
+      },
+      "ub_to_gm_bytes": 9984,
+      "max_v_to_mte3_to_scalar": 598,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        " rmse=0.00013431103 cosine=0.999998814 relative_l2=0.0015403441 max_bf16_ulp=0 PASS legacy raw",
+        "PASS single_pass two independent split records"
+      ]
+    },
+    "raw_before": {
+      "ticks": 19758,
+      "spans": [
+        19070
+      ],
+      "counts": {
+        "MMAD": 2,
+        "SET_FLAG": 46,
+        "WAIT_FLAG": 46,
+        "SET_CROSS_CORE": 9,
+        "WAIT_FLAG_DEV": 9,
+        "SET_CROSS_CORE_issued": 9,
+        "WAIT_FLAG_DEV_issued": 9
+      },
+      "ub_to_gm_sizes": {
+        "1536": 2
+      },
+      "ub_to_gm_bytes": 3072,
+      "max_v_to_mte3_to_scalar": 565,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        " rmse=0.00013431103 cosine=0.999998814 relative_l2=0.0015403441 max_bf16_ulp=0 PASS legacy raw"
+      ]
+    },
+    "stats1": {
+      "ticks": 64578,
+      "spans": [
+        10261,
+        22336,
+        20216,
+        10234
+      ],
+      "counts": {
+        "MMAD": 2,
+        "SET_FLAG": 50,
+        "WAIT_FLAG": 50,
+        "SET_CROSS_CORE": 9,
+        "WAIT_FLAG_DEV": 9,
+        "SET_CROSS_CORE_issued": 9,
+        "WAIT_FLAG_DEV_issued": 9
+      },
+      "ub_to_gm_sizes": {
+        "1536": 2,
+        "32": 12
+      },
+      "ub_to_gm_bytes": 3456,
+      "max_v_to_mte3_to_scalar": 587,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        "stats max_abs=0 denom_rel=4.63036092e-08 lse_abs=4.63036083e-08 mixed_abs=0.000236718693",
+        "PASS E8 serving batch=1 kv_heads=1 group=5 context=3 tiles_per_sequence=1 split_k=1 aic=2 grid=1 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0.0001344369 cosine=0.999998814 relative_l2=0.0015410492 max_bf16_ulp=0"
+      ]
+    },
+    "stats2": {
+      "ticks": 107902,
+      "spans": [
+        36437,
+        14875,
+        38560,
+        9818,
+        6682
+      ],
+      "counts": {
+        "MMAD": 4,
+        "SET_FLAG": 126,
+        "WAIT_FLAG": 126,
+        "SET_CROSS_CORE": 18,
+        "WAIT_FLAG_DEV": 18,
+        "SET_CROSS_CORE_issued": 18,
+        "WAIT_FLAG_DEV_issued": 18
+      },
+      "ub_to_gm_sizes": {
+        "1024": 12,
+        "32": 24,
+        "512": 6,
+        "64": 6
+      },
+      "ub_to_gm_bytes": 16512,
+      "max_v_to_mte3_to_scalar": 610,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        "stats max_abs=0 denom_rel=8.12161773e-08 lse_abs=8.12161742e-08 mixed_abs=0.000917374452",
+        "PASS E8 serving batch=1 kv_heads=1 group=5 context=65 tiles_per_sequence=2 split_k=2 aic=2 grid=2 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0.00013384278 cosine=0.999998714 relative_l2=0.0016096905 max_bf16_ulp=0"
+      ]
+    },
+    "tail": {
+      "ticks": 64151,
+      "spans": [
+        10261,
+        15098,
+        19983,
+        9921,
+        6858
+      ],
+      "counts": {
+        "MMAD": 2,
+        "SET_FLAG": 90,
+        "WAIT_FLAG": 90,
+        "SET_CROSS_CORE": 9,
+        "WAIT_FLAG_DEV": 9,
+        "SET_CROSS_CORE_issued": 9,
+        "WAIT_FLAG_DEV_issued": 9
+      },
+      "ub_to_gm_sizes": {
+        "1024": 12,
+        "32": 24,
+        "512": 6,
+        "64": 6
+      },
+      "ub_to_gm_bytes": 16512,
+      "max_v_to_mte3_to_scalar": 617,
+      "store_to_drain_range": [
+        1,
+        1
+      ],
+      "console": [
+        "stats max_abs=0 denom_rel=4.63036092e-08 lse_abs=4.63036083e-08 mixed_abs=0.000236718693",
+        "PASS E8 serving batch=1 kv_heads=1 group=5 context=3 tiles_per_sequence=1 split_k=2 aic=2 grid=2 graph=0 replay_mutations=0 invalid_tables=0 packet_byte_mismatches=0 scale_mismatches=0 guards=PASS drain=PASS rmse=0.0001344369 cosine=0.999998814 relative_l2=0.0015410492 max_bf16_ulp=0"
+      ]
+    }
+  },
+  "sha256": {
+    "host/bin/e8_layout_check": "787957ec691b9ff456014b6ad3578b15aae88e5490a8a1d991d387dac217c79e",
+    "host/bin/test_e8_splitk": "c77b7cf7c389902fc8ba40d2a5bda472a4be5e9f5ea8838c82ec5e71fd63d01e",
+    "host/bin/e8_decode_cpu_check": "93fa42a34559f1232357a66413712c41944c91873d34293caa87a1ae3e8d0ef7",
+    "host/bin/test_e8_serving_contract": "6af8551eb56b9a9a85aba334ca158e9522305523fa8b95efc368902e2fb9de46",
+    "host/bin/test_e8_neutral_output": "24daeaef7b9695bba841dddde9620736aead12a82f496580786fb7eba63cb5ad",
+    "final/bin/raw": "b11bd0004af973ea699fa66c4e285fdae84e11ae6f24608576cd9eb0523d799f",
+    "final/bin/test_e8_serving_sim": "3e1f2091c33813db45a1dceac5b4f6db7ad8babd8bf63d76d661f53679ae24be",
+    "base/bin/raw": "bc2dd586e674bdfd8dfea5025a1ca448d4be4bfc3253d8355a5647454d4f5319",
+    "base/bin/test_e8_serving_sim": "6035e0757a10488a3dadd8f3466d123004958428492b3c35f778a0b56935b103",
+    "candidate/bin/test_e8_serving_sim": "3e1f2091c33813db45a1dceac5b4f6db7ad8babd8bf63d76d661f53679ae24be",
+    "final/lib/libtq_e8_serving.so": "4cf54ce56dc982c013d2d63d03cff0b5902f2a570a5de3c6aab4be5d647949bd",
+    "final/lib/libtq_e8_reader.so": "0c1aa49fd94d8f75de189d498c6770ce92ecef3e1189844be6155713bdaf6d92",
+    "base/lib/libtq_e8_serving.so": "e7d69f6dfed1c4a13b3edf846c5b11450064f6285da8a33e45452a1d5703985c",
+    "base/lib/libtq_e8_reader.so": "106f288018cbda0a035b88c02ef7b9e464503efd176fb146636ee8df277e4f0c",
+    "candidate/lib/libtq_e8_serving.so": "4629a482a67bb35f0d75fa35f197a258bbcf1cada791e3704ddd34053e5acd4f",
+    "candidate/lib/libtq_e8_reader.so": "0c1aa49fd94d8f75de189d498c6770ce92ecef3e1189844be6155713bdaf6d92",
+    "camodel-config-2/config_stars.json": "a2d84f5632c86f9c7342a59a6dba952ed5bca19ef0d507df0861b08bf6bdb52d"
+  }
+}

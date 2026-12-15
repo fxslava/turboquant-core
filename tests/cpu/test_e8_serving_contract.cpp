@@ -43,6 +43,8 @@ void geometry()
                             "scratch padded output size differs");
                         const auto partials = splits == 1 ? 0 : lanes * groups * 6 * splits * 272 * 4;
                         require(layout.bytes == layout.workspace + partials, "split workspace size differs");
+                        require(e8_serving::stats_scratch_bytes(layout) == layout.bytes + lanes * groups * 6 * 64,
+                            "padded stats must follow the full workspace exactly once");
                         for (const auto offset : {layout.tasks, layout.offsets, layout.query, layout.output,
                                 layout.workspace, layout.bytes})
                             require(offset % 32 == 0, "scratch section is not DMA aligned");

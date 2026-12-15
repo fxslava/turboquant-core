@@ -1,0 +1,320 @@
+{
+  "e8_fused_decode": {
+    "baseline": {
+      "fatal": 39,
+      "warning": 11,
+      "info": 3,
+      "total": 53,
+      "by_code": {
+        "AKA1004": 39,
+        "AKA1009": 3,
+        "AKA2010": 1,
+        "AKA3002": 6,
+        "AKA3009": 2,
+        "AKA9001": 2
+      }
+    },
+    "final": {
+      "fatal": 39,
+      "warning": 11,
+      "info": 3,
+      "total": 53,
+      "by_code": {
+        "AKA1004": 39,
+        "AKA1009": 3,
+        "AKA2010": 1,
+        "AKA3002": 6,
+        "AKA3009": 2,
+        "AKA9001": 2
+      }
+    },
+    "same_messages": true,
+    "final_sha256": "685f19f2fab6241aa3a196beeb1da3a92f8277f5f55ba6df6dd4ee281b568ad4",
+    "diagnostics": [
+      {
+        "code": "AKA1004",
+        "line": 21,
+        "message": "TPosition::A1 is not a valid Ascend 950PR tensor allocation domain; use VECIN, VECOUT, GM, or TSCM as appropriate"
+      },
+      {
+        "code": "AKA1004",
+        "line": 25,
+        "message": "TPosition::VECCALC is not a valid Ascend 950PR tensor allocation domain; use VECIN, VECOUT, GM, or TSCM as appropriate"
+      },
+      {
+        "code": "AKA1004",
+        "line": 130,
+        "message": "Reg::Muls() argument 0 ('dst') must live in UB, but 'row' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 130,
+        "message": "Reg::Muls() argument 1 ('src') must live in UB, but 'row' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 131,
+        "message": "Reg::Duplicate() argument 0 ('dst') must live in UB, but 'dead' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 132,
+        "message": "Reg::Select() argument 0 ('dst') must live in UB, but 'row' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 132,
+        "message": "Reg::Select() argument 1 ('mask') must live in UB, but 'row' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 132,
+        "message": "Reg::Select() argument 2 ('src0') must live in UB, but 'dead' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 134,
+        "message": "Reg::Duplicate() argument 0 ('dst') must live in UB, but 'tile' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 135,
+        "message": "Reg::Max() argument 0 ('dst') must live in UB, but 'next' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 135,
+        "message": "Reg::Max() argument 1 ('src0') must live in UB, but 'm' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 135,
+        "message": "Reg::Max() argument 2 ('src1') must live in UB, but 'tile' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 136,
+        "message": "Reg::Sub() argument 0 ('dst') must live in UB, but 'decay' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 136,
+        "message": "Reg::Sub() argument 1 ('src0') must live in UB, but 'm' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 136,
+        "message": "Reg::Sub() argument 2 ('src1') must live in UB, but 'next' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 138,
+        "message": "Reg::Sub() argument 0 ('dst') must live in UB, but 'row' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 138,
+        "message": "Reg::Sub() argument 1 ('src0') must live in UB, but 'row' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 138,
+        "message": "Reg::Sub() argument 2 ('src1') must live in UB, but 'next' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 141,
+        "message": "Reg::Duplicate() argument 0 ('dst') must live in UB, but 'reduced' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 170,
+        "message": "Reg::Duplicate() argument 0 ('dst') must live in UB, but 'one' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 171,
+        "message": "Reg::Max() argument 0 ('dst') must live in UB, but 'l' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 171,
+        "message": "Reg::Max() argument 1 ('src0') must live in UB, but 'l' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 171,
+        "message": "Reg::Max() argument 2 ('src1') must live in UB, but 'one' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 177,
+        "message": "Reg::LoadAlign() argument 1 ('src') must live in UB, but 'acc' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 177,
+        "message": "Reg::StoreAlign() argument 0 ('dst') must live in UB, but 'acc' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 178,
+        "message": "Reg::LoadAlign() argument 1 ('src') must live in UB, but 'acc' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 178,
+        "message": "Reg::StoreAlign() argument 0 ('dst') must live in UB, but 'acc' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 179,
+        "message": "Reg::LoadAlign() argument 1 ('src') must live in UB, but 'acc' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 179,
+        "message": "Reg::StoreAlign() argument 0 ('dst') must live in UB, but 'acc' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 180,
+        "message": "Reg::LoadAlign() argument 1 ('src') must live in UB, but 'acc' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 180,
+        "message": "Reg::StoreAlign() argument 0 ('dst') must live in UB, but 'acc' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 275,
+        "message": "DataCopy() from GM to GM is not a legal direct transfer on this architecture"
+      },
+      {
+        "code": "AKA1004",
+        "line": 340,
+        "message": "TPosition::A2 is not a valid Ascend 950PR tensor allocation domain; use VECIN, VECOUT, GM, or TSCM as appropriate"
+      },
+      {
+        "code": "AKA1004",
+        "line": 340,
+        "message": "TPosition::B2 is not a valid Ascend 950PR tensor allocation domain; use VECIN, VECOUT, GM, or TSCM as appropriate"
+      },
+      {
+        "code": "AKA1004",
+        "line": 340,
+        "message": "TPosition::CO1 is not a valid Ascend 950PR tensor allocation domain; use VECIN, VECOUT, GM, or TSCM as appropriate"
+      },
+      {
+        "code": "AKA1004",
+        "line": 453,
+        "message": "Cast() argument 0 ('dst') must live in UB, but 'output' is in GM (TPosition::GM)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 457,
+        "message": "DataCopy() from GM to GM is not a legal direct transfer on this architecture"
+      },
+      {
+        "code": "AKA1004",
+        "line": 540,
+        "message": "Reg::Duplicate() argument 0 ('dst') must live in UB, but 'acc' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA1004",
+        "line": 554,
+        "message": "Reg::Cast() argument 1 ('src') must live in UB, but 'acc' is in REG (TPosition::?)"
+      },
+      {
+        "code": "AKA9001",
+        "line": 16,
+        "message": "could not determine the HardEvent route of 'AscendC::SetFlag<Event>(0)'"
+      },
+      {
+        "code": "AKA9001",
+        "line": 17,
+        "message": "could not determine the HardEvent route of 'AscendC::WaitFlag<Event>(0)'"
+      },
+      {
+        "code": "AKA3002",
+        "line": 346,
+        "message": "tensor 'sa' has an unresolvable base offset and byte size (offset=make_tensor(make_mem_ptr(reinterpret_cast</*c..., size=?); capacity, alignment and aliasing cannot be verified for it"
+      },
+      {
+        "code": "AKA3002",
+        "line": 350,
+        "message": "tensor 'sb' has an unresolvable base offset and byte size (offset=make_tensor(make_mem_ptr(reinterpret_cast</*c..., size=?); capacity, alignment and aliasing cannot be verified for it"
+      },
+      {
+        "code": "AKA1009",
+        "line": 358,
+        "message": "tensor 'at' has no resolvable memory domain, so its layout cannot be verified"
+      },
+      {
+        "code": "AKA1009",
+        "line": 359,
+        "message": "tensor 'bt' has no resolvable memory domain, so its layout cannot be verified"
+      },
+      {
+        "code": "AKA1009",
+        "line": 360,
+        "message": "tensor 'ct' has no resolvable memory domain, so its layout cannot be verified"
+      },
+      {
+        "code": "AKA2010",
+        "line": 366,
+        "message": "'ct' is written by Mmad on PIPE_M and read by Fixpipe on PIPE_FIX with no SetFlag/WaitFlag pair or global barrier ordering them; the pipelines run concurrently, so the read races the write"
+      },
+      {
+        "code": "AKA3002",
+        "line": 389,
+        "message": "tensor 'l0a' has an unresolvable base offset and byte size (offset=?, size=?); capacity, alignment and aliasing cannot be verified for it"
+      },
+      {
+        "code": "AKA3002",
+        "line": 390,
+        "message": "tensor 'l0b' has an unresolvable base offset and byte size (offset=?, size=?); capacity, alignment and aliasing cannot be verified for it"
+      },
+      {
+        "code": "AKA3002",
+        "line": 391,
+        "message": "tensor 'l0c' has an unresolvable base offset and byte size (offset=?, size=?); capacity, alignment and aliasing cannot be verified for it"
+      },
+      {
+        "code": "AKA3009",
+        "line": 242,
+        "message": "SIMT warp and SIMD vector operations share PIPE_V in this loop"
+      },
+      {
+        "code": "AKA3009",
+        "line": 291,
+        "message": "SIMT warp and SIMD vector operations share PIPE_V in this loop"
+      },
+      {
+        "code": "AKA3002",
+        "line": 477,
+        "message": "UB allocation is not statically bounded: arena"
+      }
+    ]
+  },
+  "e8_serving": {
+    "baseline": {
+      "fatal": 0,
+      "warning": 0,
+      "info": 0,
+      "total": 0,
+      "by_code": {}
+    },
+    "final": {
+      "fatal": 0,
+      "warning": 0,
+      "info": 0,
+      "total": 0,
+      "by_code": {}
+    },
+    "same_messages": true,
+    "final_sha256": "1ac7f66aa877af877a4e2ac68757336d589d9c48e40959e5bfb98fafbffdb86a",
+    "diagnostics": []
+  }
+}

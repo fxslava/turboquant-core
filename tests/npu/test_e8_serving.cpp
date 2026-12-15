@@ -6,13 +6,15 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <memory>
+#include <limits>
 #include <cstring>
 #include <string>
 #include <vector>
 
 namespace {
 using namespace tq_production;
-constexpr unsigned kKvHeads = 4, kGroup = 6, kMaximumContext = 256;
+constexpr unsigned kGroup = 6, kMaximumContext = 256;
 constexpr std::uint8_t kUntouched = 0xff;
 
 std::size_t aligned(std::size_t bytes)
@@ -28,8 +30,54 @@ void upload(camodel::GuardedDeviceBuffer& buffer, const std::vector<T>& values)
     buffer.upload();
 }
 
-int run(unsigned batch, unsigned context, unsigned splits, unsigned capacity, bool graph, bool invalid)
+// Independent unshifted double-precision softmax on the frozen packet patterns.
+// Append two exact-window rows with logits -1 and +1 and values -0.5 and +0.5.
+void check_stats(const Plan& plan, camodel::GuardedDeviceBuffer& stats,
+                 const std::vector<std::uint16_t>& actual, const std::vector<double>& expected)
 {
+    double max_error = 0, sum_error = 0, lse_error = 0, mixed_error = 0;
+    const auto count = plan.p.sequences * plan.heads();
+    std::vector<float> pairs(2 * count);
+    std::memcpy(pairs.data(), stats.host_payload(), pairs.size() * sizeof(float));
+    for (auto i = pairs.size(); i < stats.payload_bytes / sizeof(float); ++i)
+        require(stats.host[camodel::kGuardBytes / 4 + i] == camodel::kCanary, "stats padding modified");
+    for (unsigned index = 0; index < count; ++index) {
+        const auto seq = index / plan.heads(), head = index % plan.heads();
+        double maximum = -std::numeric_limits<float>::max(), mass = 0;
+        for (int row = 0; row < plan.lengths[seq]; ++row) {
+            std::array<float, kDim> key;
+            reconstruct(Mode::e8, plan.pattern_row(seq, row), head / plan.p.group, 0, key.data());
+            const double score = double(key[query_channel(seq, head)]) * query_value(seq, head) * kAttentionScale;
+            maximum = std::max(maximum, score);
+            mass += std::exp(score);
+        }
+        const double m = pairs[2 * index], d = pairs[2 * index + 1];
+        require(std::isfinite(m) && std::isfinite(d) && (mass ? d > 0 : d == 0), "invalid stats");
+        max_error = std::max(max_error, std::abs(m - maximum));
+        if (mass) {
+            sum_error = std::max(sum_error, std::abs(d / (mass * std::exp(-maximum)) - 1));
+            lse_error = std::max(lse_error, std::abs(m + std::log(d) - std::log(mass)));
+        }
+        const double prefix = d * std::exp(m);
+        const double window = std::exp(-1.) + std::exp(1.);
+        const double numerator = 0.5 * (std::exp(1.) - std::exp(-1.));
+        for (unsigned c = 0; c < kDim; ++c) {
+            const auto i = index * kDim + c;
+            const double merged = (prefix * tq_test::bf16_to_float(actual[i]) + numerator) / (prefix + window);
+            const double golden = (mass * expected[i] + numerator) / (mass + window);
+            require(std::isfinite(merged), "nonfinite window merge");
+            mixed_error = std::max(mixed_error, std::abs(merged - golden));
+        }
+    }
+    std::printf("stats max_abs=%.9g denom_rel=%.9g lse_abs=%.9g mixed_abs=%.9g\n",
+                max_error, sum_error, lse_error, mixed_error);
+    require(max_error < 1e-5 && sum_error < 2e-5 && lse_error < 2e-5 && mixed_error < 0.003,
+            "E8 stats or exact-window merge differs from unsplit golden");
+}
+
+int run(unsigned batch, unsigned context, unsigned splits, unsigned capacity, bool graph, bool invalid, bool compact, bool with_stats)
+{
+    const unsigned kKvHeads = compact ? 1 : 4;
     require(batch == 1 || batch == 4 || batch == 8, "batch must be 1, 4 or 8");
     require(context <= kMaximumContext, "simulation context exceeds four tiles per sequence");
     require(capacity > 0 && capacity <= 32, "capacity must be in [1,32]");
@@ -38,7 +86,7 @@ int run(unsigned batch, unsigned context, unsigned splits, unsigned capacity, bo
     const auto* model_capacity = std::getenv("TQ_CAMODEL_AIC_CORES");
     if (model_capacity) require(std::stoul(model_capacity) == capacity, "model topology differs from requested capacity");
     camodel::Session session(capacity);
-    const auto group_heads = batch == 8 ? 5 : kGroup;
+    const auto group_heads = compact || batch == 8 ? 5 : kGroup;
     Plan plan({"e8-serving-short", batch, std::max(1u, context), kKvHeads, group_heads, splits, false}, 64);
     if (context == 0) {
         std::fill(plan.lengths.begin(), plan.lengths.end(), 0);
@@ -93,7 +141,11 @@ int run(unsigned batch, unsigned context, unsigned splits, unsigned capacity, bo
     camodel::GuardedDeviceBuffer lengths(aligned(plan.lengths.size() * sizeof(plan.lengths[0])));
     camodel::GuardedDeviceBuffer device_query(aligned(query.size() * sizeof(query[0])));
     camodel::GuardedDeviceBuffer output(aligned(query.size() * sizeof(std::uint16_t)));
-    camodel::GuardedDeviceBuffer scratch(aligned(scratch_layout.bytes));
+    camodel::GuardedDeviceBuffer scratch(with_stats ? e8_serving::stats_scratch_bytes(scratch_layout)
+                                                     : scratch_layout.bytes);
+    std::unique_ptr<camodel::GuardedDeviceBuffer> stats;
+    if (with_stats)
+        stats = std::make_unique<camodel::GuardedDeviceBuffer>(aligned(batch * plan.heads() * 2 * sizeof(float)));
     const tq_testing::CapturedStreamRuntime runtime{
         nullptr,
         [](void*, void* stream) { return aclmdlRICaptureBegin(stream, ACL_MODEL_RI_CAPTURE_MODE_THREAD_LOCAL); },
@@ -126,7 +178,8 @@ int run(unsigned batch, unsigned context, unsigned splits, unsigned capacity, bo
         table.payload(), lengths.payload(), scratch.payload(), output.payload()};
     const auto launch = [&] {
         launch_e8_scatter(session.stream, &scatter, &scatter_buffers);
-        launch_e8_serving_decode(session.stream, &decode, &decode_buffers);
+        if (stats) launch_e8_serving_decode_stats(session.stream, &decode, &decode_buffers, stats->payload());
+        else launch_e8_serving_decode(session.stream, &decode, &decode_buffers);
     };
     Metrics result{};
     const auto verify_output = [&](const Plan& reference_plan, double value_gain, bool neutral) {
@@ -137,6 +190,11 @@ int run(unsigned batch, unsigned context, unsigned splits, unsigned capacity, bo
         auto expected = neutral ? std::vector<double>(query.size(), 0.0) : attention_reference(reference_plan, Mode::e8, false);
         for (auto& element : expected) element *= value_gain;
         tq_testing::require_e8_neutral_rows(actual, expected);
+        if (stats) {
+            stats->download();
+            stats->assert_guards();
+            check_stats(reference_plan, *stats, actual, expected);
+        }
         result = metrics(actual, expected);
         require(result.cosine >= 0.99999 && result.relative_l2 < 0.003,
             "E8 serving output differs from frozen unsplit golden");
@@ -222,12 +280,13 @@ int run(unsigned batch, unsigned context, unsigned splits, unsigned capacity, bo
 
 int main(int argc, char** argv) try
 {
-    require(argc >= 5 && argc <= 6, "usage: test_e8_serving B CONTEXT SPLITS AIC [graph|invalid|invalid-graph]");
+    require(argc >= 5 && argc <= 6, "usage: test_e8_serving B CONTEXT SPLITS AIC [stats|compact|compact-stats|graph|invalid|invalid-graph]");
     const auto mode = argc == 6 ? std::string(argv[5]) : std::string();
-    require(mode.empty() || mode == "graph" || mode == "invalid" || mode == "invalid-graph", "invalid test mode");
+    require(mode.empty() || mode == "stats" || mode == "compact-stats" || mode == "compact" || mode == "graph" || mode == "invalid" || mode == "invalid-graph", "invalid test mode");
     return run(static_cast<unsigned>(std::stoul(argv[1])), static_cast<unsigned>(std::stoul(argv[2])),
         static_cast<unsigned>(std::stoul(argv[3])), static_cast<unsigned>(std::stoul(argv[4])),
-        mode == "graph" || mode == "invalid-graph", mode == "invalid" || mode == "invalid-graph");
+        mode == "graph" || mode == "invalid-graph", mode == "invalid" || mode == "invalid-graph",
+        mode == "compact" || mode == "compact-stats", mode == "stats" || mode == "compact-stats");
 } catch (const std::exception& error) {
     std::fprintf(stderr, "E8 short serving failed: %s\n", error.what());
     return 1;

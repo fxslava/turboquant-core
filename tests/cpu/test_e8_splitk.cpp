@@ -238,6 +238,12 @@ void numerical(unsigned length, unsigned block, unsigned splits) {
             merge.partial = work.data() + 1 + e8::partial_offset(head, split, splits);
             ascend_micro::vector_merge_partials(merge);
         }
+        require(merge.maximum == (length ? reference_max : -std::numeric_limits<float>::max()),
+            "merged maximum differs from unsplit oracle");
+        require(std::abs(merge.sum - denominator) <= 2e-5L * denominator, "wrong shifted denominator");
+        if (length)
+            require(std::abs(merge.maximum + std::log(merge.sum) -
+                (reference_max + std::log(denominator))) < 1e-5L, "wrong log-sum-exp");
         for (unsigned c = 0; c < kDim; ++c) {
             const auto expected = denominator ? reference[c] / denominator : 0;
             const auto actual = merge.accumulator[c] / std::max(1.0f, merge.sum);
@@ -292,9 +298,9 @@ int main() try {
     cli();
     single_pass_reference();
     wave_v11_parity();
-    for (const unsigned length : {0u, 1u, 65u, 193u, 1025u})
+    for (const unsigned length : {0u, 1u, 17u, 31u, 32u, 33u, 63u, 64u, 65u, 129u, 193u, 1025u})
         for (const auto block : kBlocks)
-            for (const unsigned split : {1u, 8u, 32u, 64u}) numerical(length, block, split);
+            for (const unsigned split : {1u, 2u, 8u, 32u, 64u}) numerical(length, block, split);
     std::puts("E8 Split-K page coverage, FP32 merge, empty/odd tails, guards and launch validation PASS");
 } catch (const std::exception& error) {
     std::fprintf(stderr, "%s\n", error.what());

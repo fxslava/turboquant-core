@@ -1,0 +1,38 @@
+{
+  "bindings": {
+    "torch": "2.10.0+cpu",
+    "syntax_translation_units": 5,
+    "packet_meta_fake_fullgraph": "PASS",
+    "capacity_quotas_and_tiling": "PASS",
+    "public_capacity_stream_thread_transitions": "PASS",
+    "serving_meta_fake_fullgraph": "PASS",
+    "symbolic_known_shape_guards": "PASS",
+    "compiler_flags": [
+      "g++",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "/plugin",
+      "-I",
+      "/plugin/tests/host/turboquant/stubs",
+      "-isystem",
+      "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include",
+      "-isystem",
+      "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/include/torch/csrc/api/include",
+      "-D_GLIBCXX_USE_CXX11_ABI=1"
+    ],
+    "soc_version": "ascend950dt_9582",
+    "device_launches": 0
+  },
+  "pytest": [
+    "............................ss.s.s...................................... [ 78%]",
+    "....................                                                     [100%]",
+    "=========================== short test summary info ============================",
+    "SKIPPED [2] ../work/tests/ut/attention/test_turboquant_digital_twin.py:82: CUDA is unavailable",
+    "SKIPPED [1] ../work/tests/ut/attention/test_turboquant_digital_twin.py:172: CUDA is unavailable",
+    "SKIPPED [1] ../work/tests/ut/attention/test_turboquant_digital_twin.py:200: CUDA is unavailable",
+    "88 passed, 4 skipped, 14 warnings in 41.72s"
+  ]
+}

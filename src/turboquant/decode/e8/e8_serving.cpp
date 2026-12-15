@@ -106,24 +106,23 @@ __simt_vf__ __launch_bounds__(256) inline void Prepare(
 
 __simt_vf__ __launch_bounds__(256) inline void Gather(
     __gm__ const std::uint16_t* padded, __gm__ std::uint16_t* output,
+    __gm__ const float* padded_stats, __gm__ float* stats,
     std::uint32_t tokens, std::uint32_t heads, std::uint32_t kv_heads, std::uint64_t groups,
     std::uint32_t block, std::uint32_t grid) {
-    const DecodeLaunch launch{tokens, heads, kv_heads, 0, 0, 0, 0, 0, 0};
-    const ScratchLayout layout{0, 0, 0, 0, 0, 0, 0, groups, 0, 0};
-    const std::uint64_t thread = std::uint64_t{block} * kThreads + threadIdx.x;
-    const std::uint64_t stride = std::uint64_t{grid} * kThreads;
-    const auto group_heads = launch.heads / launch.kv_heads;
-    const auto elements = std::uint64_t{launch.tokens} * launch.heads * e8_decode::kChannels;
-    for (auto index = thread; index < elements; index += stride) {
-        const auto channel = index % e8_decode::kChannels;
-        const auto head = index / e8_decode::kChannels;
-        const auto token = head / launch.heads;
-        const auto query_head = head % launch.heads;
-        const auto lane = token * launch.kv_heads + query_head / group_heads;
-        const auto local_head = query_head % group_heads;
-        const auto padded_head = (lane * layout.groups + local_head / e8_decode::kHeads) *
-            e8_decode::kHeads + local_head % e8_decode::kHeads;
-        asc_stcg(output + index, ReadGlobal(padded + padded_head * e8_decode::kChannels + channel));
+    static_assert(kThreads == e8_decode::kChannels);
+    const auto channel = threadIdx.x;
+    const auto group_heads = heads / kv_heads;
+    const auto count = std::uint64_t{tokens} * heads;
+    for (std::uint64_t head = block; head < count; head += grid) {
+        const auto logical = static_cast<std::uint32_t>(head);
+        const auto lane = logical / group_heads;
+        const auto padded_head = lane * groups * e8_decode::kHeads + logical % group_heads;
+        if (stats && channel < 2) {
+            const auto offset = padded_head * e8_decode::kStatStride + channel * e8_decode::kStatBlock;
+            asc_stcg(stats + head * 2 + channel, ReadGlobal(padded_stats + offset));
+        }
+        asc_stcg(output + head * e8_decode::kChannels + channel,
+            ReadGlobal(padded + padded_head * e8_decode::kChannels + channel));
     }
     asc_threadfence();
 }
@@ -179,13 +178,14 @@ extern "C" __global__ __aicore__ void e8_prepare_serving(
 }
 
 extern "C" __global__ __aicore__ void e8_gather_serving(
-    GM_ADDR padded, GM_ADDR output, std::uint32_t tokens, std::uint32_t heads,
+    GM_ADDR padded, GM_ADDR output, GM_ADDR padded_stats, GM_ADDR stats, std::uint32_t tokens, std::uint32_t heads,
     std::uint32_t kv_heads, std::uint64_t groups) {
     KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_AIV_ONLY);
     AscendC::InitSocState();
     e8_serving::InvalidateInputs(padded);
     asc_vf_call<e8_serving::Gather>(dim3(256),
         reinterpret_cast<__gm__ const std::uint16_t*>(padded), reinterpret_cast<__gm__ std::uint16_t*>(output),
+        reinterpret_cast<__gm__ const float*>(padded_stats), reinterpret_cast<__gm__ float*>(stats),
         tokens, heads, kv_heads, groups, AscendC::GetBlockIdx(), AscendC::GetBlockNum());
     AscendC::SetFlag<AscendC::HardEvent::V_S>(0);
     AscendC::WaitFlag<AscendC::HardEvent::V_S>(0);
@@ -216,7 +216,7 @@ extern "C" __global__ __aicore__ void e8_prepare_serving(
     GM_ADDR, GM_ADDR, GM_ADDR, GM_ADDR, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t,
     std::uint32_t, std::uint32_t, std::uint32_t, std::uint64_t, std::uint64_t, std::uint64_t, std::uint64_t);
 extern "C" __global__ __aicore__ void e8_gather_serving(
-    GM_ADDR, GM_ADDR, std::uint32_t, std::uint32_t, std::uint32_t, std::uint64_t);
+    GM_ADDR, GM_ADDR, GM_ADDR, GM_ADDR, std::uint32_t, std::uint32_t, std::uint32_t, std::uint64_t);
 extern "C" __global__ __aicore__ void e8_scatter_packets(
     GM_ADDR, GM_ADDR, GM_ADDR, GM_ADDR, GM_ADDR, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t);
 
@@ -247,6 +247,11 @@ extern "C" void launch_e8_scatter(void* stream, const e8_serving::ScatterLaunch*
 
 extern "C" void launch_e8_serving_decode(void* stream, const e8_serving::DecodeLaunch* launch,
                                          const e8_serving::DecodeBuffers* buffers) {
+    launch_e8_serving_decode_stats(stream, launch, buffers, nullptr);
+}
+
+extern "C" void launch_e8_serving_decode_stats(void* stream, const e8_serving::DecodeLaunch* launch,
+                                               const e8_serving::DecodeBuffers* buffers, void* stats) {
     if (!launch || !buffers || !e8_serving::valid_geometry(*launch) || !buffers->query ||
         !buffers->key_packets || !buffers->value_packets || !buffers->block_table || !buffers->context_lengths ||
         !buffers->scratch || !buffers->output)
@@ -275,8 +280,10 @@ extern "C" void launch_e8_serving_decode(void* stream, const e8_serving::DecodeL
     const e8_decode::Buffers reader_buffers{buffers->key_packets, buffers->value_packets,
         scratch + layout.offsets, scratch + layout.query, scratch + layout.output, nullptr, nullptr, nullptr,
         scratch, actual.splits > 1 ? scratch + layout.workspace : nullptr};
-    launch_e8_fused_decode_fp32(stream, &reader, &reader_buffers);
+    auto* padded_stats = stats ? scratch + layout.bytes : nullptr;
+    launch_e8_fused_decode_stats(stream, &reader, &reader_buffers, padded_stats);
     e8_gather_serving<<<grid, nullptr, stream>>>(scratch + layout.output,
-        static_cast<std::uint8_t*>(buffers->output), actual.tokens, actual.heads, actual.kv_heads, layout.groups);
+        static_cast<std::uint8_t*>(buffers->output), padded_stats, static_cast<std::uint8_t*>(stats),
+        actual.tokens, actual.heads, actual.kv_heads, layout.groups);
 }
 #endif

@@ -31,6 +31,32 @@ into its own BF16 slice and skips the reducer; only split-k 1 produces complete
 attention in this mode. See the [long-context handoff matrix](../benchmarks/README.md#long-context-e8-handoff-on-ascend950pr_9599)
 for exact event-timed comparisons and packet compression accounting.
 
+## Optional FP32 softmax statistics
+
+`launch_e8_fused_decode_stats(stream, launch, buffers, stats)` accepts a
+32-byte aligned buffer with one 64-byte record per physical BF16 output
+head. Allocate `head_count(*launch) * (launch->single_pass ? launch->splits : 1)`
+records. Normal mode orders them by lane, group, then head within the group.
+Single-pass mode inserts the split dimension immediately before the head
+within the group. Each record holds the scaled maximum at FP32 index 0 and
+the sum of exponentials shifted by that maximum at index 8. Ignore all
+other lanes. A normal multi-split launch exports the merged state once.
+
+`launch_e8_serving_decode_stats(stream, launch, buffers, stats)` gathers just
+these two values into contiguous FP32 `[tokens, heads, 2]` in logical query
+order. Allocate `stats_scratch_bytes(scratch_layout(*launch))` bytes of
+scratch. The extra space is 64 bytes per padded output head, independent
+of split count. Use separate aligned allocations for scratch, output and
+statistics. The C interfaces take raw pointers and cannot check their sizes.
+Keep allocations live until the stream completes. A null statistics pointer
+uses the original scratch size and skips the additional transfers.
+
+For a nonempty prefix, `logZ = maximum + log(sum)`. An empty prefix has
+zero output, maximum `-FLT_MAX`, zero sum and logZ of negative infinity.
+For a nonempty exact window, the prefix weight is
+`sigmoid(prefix_logZ - window_logZ)`. Merge the contexts in a common basis.
+Handle two empty inputs explicitly to avoid subtracting two infinities.
+
 ## Standalone serving packet path
 
 `e8_serving.hpp` adds a live packet scatter and a decode adapter around the sealed
@@ -80,6 +106,10 @@ bash scripts/wsl_docker.sh --model-cores 32 bash \
   /workspace/turboquant-core/scripts/check_e8_serving_short.sh \
   /workspace/build/sim/bin/test_e8_serving_sim 32 /workspace/build/short-32
 ```
+
+The optional runner mode `stats` checks the exported statistics and an
+exact-window merge. For serial simulation, `compact` and `compact-stats`
+use one KV head and five query heads with the same packet and output checks.
 
 The runner checks exact scattered label and scale bytes, untouched packet rows,
 allocation canaries, output against the frozen unsplit E8 golden and stream
